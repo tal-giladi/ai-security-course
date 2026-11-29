@@ -30,6 +30,7 @@ contrasted. Sapien is the most course-aligned (extends lab-16 + the AgentDojo pa
 - When Neither Side Confirms (C-20261104-03): source audit + live SDK test of MCP servers and hosts — destructive tools often confirmed by neither side; large prevalence measurement, single preprint, no data release. Also relevant to hitl-approval-channel-integrity. Added 2026-11-08.
 - https://arxiv.org/abs/2611.19886 — risky fallback / nrepair (C-20261118-03): agents cross action boundaries when a tool fails and they substitute; tested on Claude Code and Codex; no code. Added 2026-11-22.
 - https://arxiv.org/abs/2611.24185 — SkillCFI (C-20261119-02): skill procedures compiled into a contract checked by a deterministic enforcer before each tool call; 'regime migration' evades monitors; no code. Added 2026-11-22.
+- Cross-reference: `research/accepted/gate-executor-parse-divergence.md` (ADD 2026-11-29, lesson 21.2): a gate's decision only binds if the executor runs the gate's parsed object; any stateful-policy extension here should assume single-parse dispatch. Added 2026-11-29.
 
 ## What would change the decision
 
@@ -47,3 +48,4 @@ guarantee box; do not teach all four.
 - 2026-11-08 — WAIT — strong prevalence evidence; due 2026-11-15 as scheduled — weekly/2026-W45.md — candidates C-20261104-03
 - 2026-11-15 — WAIT — due today; the cluster still broadens rather than converging on one lead gate with code and replication; CapLite (recorded on capability-flow-injection-defense) adds a schema-derived write gate in the same family; 17.2 and 22.2 already cover the structural core — weekly/2026-W46.md — candidates none (due review; cross-reference C-20261114-01)
 - 2026-11-22 — WAIT — two more single-preprint gate designs/failure modes, no code; date unchanged — next review 2026-12-20 — weekly/2026-W47.md — candidates C-20261118-03, C-20261119-02
+- 2026-11-29 — WAIT (cross-reference only, date unchanged) — 21.2 now teaches the precondition every authorization gate needs (no second reading); stateful-policy candidates unchanged — next review 2026-12-20 — weekly/2026-W48.md — candidates none

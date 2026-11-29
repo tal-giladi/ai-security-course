@@ -85,50 +85,51 @@
   - [Module 20 quiz](assessments/module-20-quiz.md)
 - **Module 21 — Code-agent security**
   - [26 · Code-agent security](lessons/module-21/lesson-01.md)
+  - [27 · One call, two readings: gate/executor parse divergence](lessons/module-21/lesson-02.md)
   - [Module 21 quiz](assessments/module-21-quiz.md)
 - **Module 22 — AI supply-chain security**
-  - [27 · AI supply-chain security](lessons/module-22/lesson-01.md)
+  - [28 · AI supply-chain security](lessons/module-22/lesson-01.md)
   - [Module 22 quiz](assessments/module-22-quiz.md)
 
 - Stage 9 — Defending and measuring
 - **Module 23 — Blue team**
-  - [28 · Defensive engineering](lessons/module-23/lesson-01.md)
-  - [29 · Watermarking and provenance of AI-generated text](lessons/module-23/lesson-02.md)
+  - [29 · Defensive engineering](lessons/module-23/lesson-01.md)
+  - [30 · Watermarking and provenance of AI-generated text](lessons/module-23/lesson-02.md)
   - [Module 23 quiz](assessments/module-23-quiz.md)
 - **Module 24 — Security evaluation**
-  - [30 · Security evaluation](lessons/module-24/lesson-01.md)
+  - [31 · Security evaluation](lessons/module-24/lesson-01.md)
   - [Module 24 quiz](assessments/module-24-quiz.md)
 - **Module 25 — Automated red teaming**
-  - [31 · Automated red teaming](lessons/module-25/lesson-01.md)
+  - [32 · Automated red teaming](lessons/module-25/lesson-01.md)
   - [Module 25 quiz](assessments/module-25-quiz.md)
 - **Module 26 — Purple-team synthesis**
-  - [32 · Purple-team synthesis, standards & capstones](lessons/module-26/lesson-01.md)
+  - [33 · Purple-team synthesis, standards & capstones](lessons/module-26/lesson-01.md)
   - [Module 26 quiz](assessments/module-26-quiz.md)
 
 - Stage 10 — Practitioner track (OffSec AI-300 parity)
 - **Module 27 — Reconnaissance for AI targets**
-  - [33 · Reconnaissance for AI targets](lessons/module-27/lesson-01.md)
+  - [34 · Reconnaissance for AI targets](lessons/module-27/lesson-01.md)
   - [Module 27 quiz](assessments/module-27-quiz.md)
 - **Module 28 — Multi-agent systems & A2A**
-  - [34 · Attacking multi-agent systems & A2A protocols](lessons/module-28/lesson-01.md)
+  - [35 · Attacking multi-agent systems & A2A protocols](lessons/module-28/lesson-01.md)
   - [Module 28 quiz](assessments/module-28-quiz.md)
 - **Module 29 — Embedding attacks**
-  - [35 · Attacking embeddings: inversion & extraction](lessons/module-29/lesson-01.md)
+  - [36 · Attacking embeddings: inversion & extraction](lessons/module-29/lesson-01.md)
   - [Module 29 quiz](assessments/module-29-quiz.md)
 - **Module 30 — AI infrastructure & deployment**
-  - [36 · AI infrastructure & deployment exploits](lessons/module-30/lesson-01.md)
+  - [37 · AI infrastructure & deployment exploits](lessons/module-30/lesson-01.md)
   - [Module 30 quiz](assessments/module-30-quiz.md)
 - **Module 31 — Capstone engagement**
-  - [37 · Full-spectrum AI red-team engagement](lessons/module-31/lesson-01.md)
+  - [38 · Full-spectrum AI red-team engagement](lessons/module-31/lesson-01.md)
   - [Module 31 quiz](assessments/module-31-quiz.md)
 
 - Stage 12 — Advanced track (GPU, optional)
 - **Module 34 — Advanced safeguard evaluation**
-  - [40 · The safeguard surface](lessons/module-34/lesson-01.md)
-  - [41 · Running refusal ablations on an open-weight model](lessons/module-34/lesson-02.md)
+  - [41 · The safeguard surface](lessons/module-34/lesson-01.md)
+  - [42 · Running refusal ablations on an open-weight model](lessons/module-34/lesson-02.md)
   - [Module 34 quiz](assessments/module-34-quiz.md)
 - **Module 35 — Agentic vulnerability discovery**
-  - [42 · Agentic vulnerability discovery: the iFinder case study](lessons/module-35/lesson-01.md)
+  - [43 · Agentic vulnerability discovery: the iFinder case study](lessons/module-35/lesson-01.md)
   - [Module 35 quiz](assessments/module-35-quiz.md)
 
 - Reference

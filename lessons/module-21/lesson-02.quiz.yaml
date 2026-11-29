@@ -1,0 +1,63 @@
+- id: q1
+  question: >-
+    Your coding agent's gate splits a proposed command on semicolons, pipes and double ampersands,
+    checks that every part starts with an allowed read-only program, then passes the original string
+    to a shell. An injected README makes the agent propose a search command followed by a newline and
+    a second program. What happens, and why?
+  options:
+    - The gate blocks it, because the second program is not on the allowlist and every part is checked.
+    - The shell refuses it, because a newline inside a command string is a syntax error in Bash.
+    - The gate approves it, because it does not split on newlines, and the shell then runs both commands.
+    - The model refuses to propose it, because a newline in a command is an obvious injection signal.
+  correct: 2
+  explanation: >-
+    The gate decides on its own reading of the string, and in that reading there is one command. The
+    shell reads the same bytes again and treats the newline as a separator, so it runs the second
+    program the policy never evaluated.
+- id: q2
+  question: >-
+    A team fixes their shell gate by adding more patterns to a denylist (newline, ampersand,
+    -exec, -delete). A reviewer proposes instead to compile each command once into an argument
+    vector, accept only flags listed per program, and run it with execve. What is the main reason
+    the reviewer's design is stronger?
+  options:
+    - It is faster, because execve skips the shell's start-up time on every command.
+    - It removes the second reading, and unlisted flags such as a long-form output option fail closed.
+    - It also blocks pipes, which are the most common way attackers chain commands on Linux.
+    - It lets the model choose any program, because execve sandboxes the process automatically.
+  correct: 1
+  explanation: >-
+    With execve and an argument array, what runs is exactly the plan the policy checked, so there is
+    no differential to exploit. A positive spec rejects any flag nobody listed, while a denylist must
+    know every dangerous flag in advance, such as sort's long-form output option.
+- id: q3
+  question: >-
+    A tool call arrives as JSON with the recipient key present twice: first an external address, then
+    an internal one. The Python guard approves it and logs the internal recipient; the executor,
+    written in another language, sends the message externally. During the incident review, what does
+    the audit log prove?
+  options:
+    - That the message went to the internal recipient, because the log is written after approval.
+    - That the executor is compromised, because both parsers implement the same JSON standard.
+    - That the model wrote the repeated key on purpose, because guards log the model's exact output.
+    - Only what the guard read; it is evidence of what ran only if both components read the bytes alike.
+  correct: 3
+  explanation: >-
+    JSON leaves repeated-name handling to each parser, so a last-wins guard and a first-wins executor
+    are both behaving correctly. The log records the guard's reading, which here differs from the
+    executor's, so it describes an action that never happened.
+- id: q4
+  question: >-
+    You deploy sealed tool calls: the guard parses strictly, keeps only schema fields, and MACs the
+    parsed call with its call id; the executor runs only verified sealed objects. Which attack does
+    this still NOT stop?
+  options:
+    - An injected instruction that makes the model send a well-formed call to an allowed recipient.
+    - A proxy between guard and executor that rewrites the recipient after the guard approved it.
+    - A malicious server schema that adds an extra field the guard does not know about.
+    - A repeated key hidden inside a JSON string argument that the schema declares as JSON.
+  correct: 0
+  explanation: >-
+    Sealing guarantees the executor runs exactly what the guard approved. It says nothing about
+    whether the approved call is what the user wanted; a well-formed, policy-compliant but injected
+    call needs the capability and data-flow controls from lesson 17.2.

@@ -1,8 +1,8 @@
 # TOCTOU / state drift for transaction-signing agents (Proof-Gated Signing)
 
 - **Topic ID:** agent-toctou-state-drift
-- **Status:** WAIT
-- **Next review:** 2026-11-29
+- **Status:** REJECT
+- **Next review:** on new evidence
 - **Course change:** none
 - **Candidates:** C-20261004-01
 
@@ -21,9 +21,10 @@ harmful-tx prevention, 97.5% benign pass, zero attacker gains across 50 drift sc
 
 ## What would change the decision
 
-Independent replication or released code. The counterintuitive "clean simulation lowers reviewer
+Reopen only on materially new evidence: independent replication or released code for Proof-Gated Signing, or adoption of post-condition-gated signing in a production wallet or agent framework. The counterintuitive "clean simulation lowers reviewer
 caution" finding is teachable as a single-paper M13/M17/M19 TOCTOU case study even without adoption.
 
 ## History
 
 - 2026-10-04 — WAIT — generalizable mechanism and a sharp counterintuitive result, but single-author preprint in a narrow domain — weekly/2026-W40.md — candidates C-20261004-01
+- 2026-11-29 — REJECT — eight weeks with no replication, code or second group; a single-author result in a narrow blockchain domain, and the generalisable pattern (check-then-act needs pin-and-reverify or a post-condition enforced at execution) is already taught in M13/M17/M19; the counterintuitive reviewer finding is noted here, not taught — weekly/2026-W48.md — candidates none (due review)

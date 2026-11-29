@@ -79,3 +79,19 @@
     - "An egress request to a host outside the allowlist, which `network_mode: none` blocks outright"
   correct: 1
   explanation: "Pinning makes the resolver's choice a constant, and the exercise deliberately shows a compromised pinned package still getting in, the residual the module forwards to provenance and behavioural vetting. The other three are closed by structural controls rather than by luck: no shell removes the execution hop, the policy and approval gate refuse that specific command, and no egress removes the route. The takeaway's ordering is the point, structural controls are the guarantees and filters are depth."
+- id: q10
+  question: >-
+    A security review of your coding agent finds a well-tuned command allowlist with an argument
+    denylist, maintained for months, in front of a gate that passes the approved string to a shell.
+    The team asks whether to keep extending the denylist. What do you recommend?
+  options:
+    - Keep extending it, since each new separator or flag closes one more known bypass.
+    - Replace it with a model-based judge that reads each command and explains whether it is safe.
+    - Parse once into a typed plan with per-program allowed flags, and run that plan without a shell.
+    - Remove the gate, since the sandbox already blocks egress and secrets in every case.
+  correct: 2
+  explanation: >-
+    The bypasses come from the shell reading the string differently from the gate, so every new
+    pattern leaves the next unlisted separator, substitution or flag open. Running the same parsed plan
+    the policy checked removes the second reading; the sandbox stays as the backstop, not the
+    replacement.

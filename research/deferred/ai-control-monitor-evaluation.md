@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2026-12-13
 - **Course change:** none
-- **Candidates:** C-20261103-07, C-20261106-06
+- **Candidates:** C-20261103-07, C-20261106-06, C-20261127-01
 
 ## Summary
 
@@ -14,6 +14,7 @@ Two critiques of how AI-control monitors are evaluated: simple features that nev
 
 - C-20261103-07 — Simple Features Beat Most AI Control Monitors (NeurIPS 2026 EvoRobust workshop; code and rebuilt dataset released).
 - C-20261106-06 — Stress Testing CoT Monitoring (preprint, no code, no quantified attack success).
+- https://arxiv.org/abs/2611.34934 — Griffin et al. (C-20261127-01): on an ex-production OpenAI agent monitor, the attack-policy choice moves the measured false-negative rate from 0.5% to 20.8% within one method and 6.4% to 23.0% across methods; all results are transfer from proxy monitors to a held-out GPT-5.4 monitor; proxy transcripts carry artefacts the monitor reacts to (author-stated). No code. Third independent critique of monitor evaluation. Added 2026-11-29.
 
 ## What would change the decision
 
@@ -22,3 +23,4 @@ Independent reproduction of the label-leakage result, and a placement decision: 
 ## History
 
 - 2026-11-08 — WAIT — methodologically strong and code-released, but the course does not yet teach AI-control monitoring and one workshop paper is not enough to build that prerequisite on — weekly/2026-W45.md — candidates C-20261103-07, C-20261106-06
+- 2026-11-29 — WAIT (evidence only, date unchanged) — a third, independent critique, the first on a monitor used in production, makes the 'report your attacker' point concrete; review on the existing date with the placement decision — next review 2026-12-13 — weekly/2026-W48.md — candidates C-20261127-01

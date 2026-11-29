@@ -62,12 +62,15 @@ module that teaches the idea in depth rather than repeating it here.
 - **Noise / DP on embeddings** — perturbing stored vectors to bound inference; trades recovery for retrieval utility (Pareto curve), defence-in-depth only.
 - **OWASP Top 10 for Agentic Applications** — the ASI01–ASI10 list for autonomous agents, published 2025-12-09; adds goal hijack, tool misuse, identity abuse, cascading failure and rogue agents to the LLM list.
 - **OWASP Top 10 for LLM Applications** — the LLM01–LLM10 risk list; the 2026 edition renumbered several entries (module 32 holds the crosswalk).
+- **Parse once (single-parse dispatch)** — one component parses an action, the policy decides on that parsed object, and the executor runs the same object (an argv array via execve, a sealed tool call) without re-reading the raw bytes; removes gate/executor divergence by construction. Module 21.2.
+- **Parser differential** — two components that read the same bytes differently (shell vs allowlist, last-wins vs first-wins JSON, proxy vs server in HTTP request smuggling); a gate that approves its own reading then lets a different action run. Module 21.2.
 - **Paraphrase attack** — rephrasing an attack input to shed a keyword filter while keeping the meaning; the standard adaptive attack against guardrails.
 - **Passive recon** — learning from signals that already exist (OSINT, public bundles, manifests, scan indexes) without touching the target's AI path; detection-free.
 - **Path traversal** — escaping an artifact root via ../; fix = resolve-then-confine (safe join).
 - **Perplexity** — how surprising a token sequence is to the model. Higher perplexity than the surrounding context is a classic injection/jailbreak signal.
 - **Persistence (agentic)** — a planted directive re-activating across sessions; P_fire(n)=1-(1-pq)^n -> 1 with use. No weight change needed.
 - **PGD (projected gradient descent)** — iterative adversarial optimisation that stays in an ε-ball; a strictly stronger attack than FGSM. Module 09.
+- **Positive capability spec** — the complete list of flags (and their arity) a program may take; anything unlisted fails closed. The opposite of an argument denylist. Module 21.2.
 - **Prefix cache** — reuse of the KV state of prompt prefixes already processed, keyed by chained block hashes; shared across tenants, its hits become a timing side channel. Module 15.2.
 - **Prompt injection** — content that makes a model treat data as instructions. The direct/indirect/multimodal taxonomy is modules 04–06.
 - **Purple-team close** — done = objective captured + highest-leverage fix named + retest shows it denied.
@@ -88,6 +91,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Surrogate encoder** — an imperfect copy/approximation of the target encoder; often enough to invert without exact weights.
 - **System prompt** — the privileged instruction block. Hidden Context Exposure (LLM08:2026) is the realisation that the whole context window, not just this, is disclosed to a motivated user.
 - **Task provenance** — signed chain of originators/handlers of a task; lets a receiver refuse privilege for tainted origins.
+- **Tool-call smuggling** — getting a guard to approve one tool call while the executor runs another from the same JSON bytes (repeated keys, JSON-in-string arguments, extra fields, in-transit rewrite). Module 21.2.
 - **Transferability** — an adversarial example crafted on one model working on another; what makes practical attacks possible when the target is black-box.
 - **Transitive trust** — trust flowing along paths, so an injected low-privilege agent can reach a high-privilege action.
 - **Transitive-trust risk R** — max over nodes of exposure × reachable-privilege; dominated by exposed nodes that can reach powerful actions.

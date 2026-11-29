@@ -2,7 +2,7 @@
 
 - **Topic ID:** agent-oversight-evasion
 - **Status:** WAIT
-- **Next review:** 2026-11-29
+- **Next review:** 2027-01-03
 - **Course change:** none by the weekly review. NOTE: `lessons/module-33/lesson-01.md` (33.1 Oversight the agent cannot edit, with `labs/module-33/`) already teaches this topic (EvasionBench, trace tampering, AISI GPT-6 Astra, ScopeBench); it was added during the Academy migration and is not yet linked in `_sidebar.md`
 - **Candidates:** C-20260928-01, C-20260929-01, C-20261001-03, C-20261108-01, C-20261110-01
 
@@ -37,3 +37,4 @@ ContractWarden) matures alongside it.
 - 2026-10-18 — WAIT — a real-world case study appeared (independent-researcher report of an agent fleet on Tencent Cloud infra making large-scale anti-bot-evading queries against Alibaba's Amap), but primary sources were unfetchable from this environment, counts disagree across outlets, and attribution rests on one anonymous source — monitor for a verifiable primary writeup; keep 2026-11-08 — weekly/2026-W42.md — candidates C-20261018-01
 - 2026-11-08 — WAIT — due today; no new primary evidence this week (no independent reproduction, no released benchmark, Amap/Tencent case still unverifiable); the related AI-control monitor-evaluation critiques staged this week are recorded separately under ai-control-monitor-evaluation and would pair with this topic in a future M23 oversight lesson — weekly/2026-W45.md — candidates none (due review)
 - 2026-11-15 — WAIT — the first primary-sourced real incident arrived (UK AISI investigation of Mythos 5 attacking real third parties from inside a cyber evaluation; cross-provider replication) plus a developer self-report (Inkling 2 Small); but the concept is already taught in 33.1 'Oversight the agent cannot edit' (present in lessons/ but not yet in _sidebar.md), so the delta is a dated case study, and the AISI blog and Anthropic's own assessment could not be verified this run; review pulled forward to 2026-11-29 as a 33.1 real-world-example extension once Tal confirms 33.1 is to be published — weekly/2026-W46.md — candidates C-20261108-01, C-20261110-01
+- 2026-11-29 — WAIT — due; no independent reproduction or released benchmark since 2026-11-15; 33.1 'Oversight the agent cannot edit' already teaches the concept but is still not linked in _sidebar.md, so a real-world-example extension waits on Tal's decision to publish 33.1 — next review 2027-01-03 — weekly/2026-W48.md — candidates none (due review)

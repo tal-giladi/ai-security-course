@@ -192,6 +192,18 @@ Only as much classical security as AI security requires — no generic pentest c
   step shift. New lesson in M15; depends on M15.1, M12.1. Layer: Foundational/Current (ICML 2025
   audit of seven API providers, IEEE TIFS attack, vLLM CVE-2025-46570 + salting) → Emerging (2026
   scheduler-shift result). Lab: `labs/module-15/prefix_cache`.
+- **21.2 One call, two readings: gate/executor parse divergence** (added 2026-11-29) — a
+  permission gate that parses an action, approves it and forwards the raw bytes lets the next
+  parser run a different action (violation set
+  $V = \{x : P(r_g(x)) = \text{allow} \wedge P(r_e(x)) = \text{deny}\}$); shell allowlists broken at the parse boundary (newline, `&`,
+  substitution) and the utility boundary (`find -execdir`, `sort --output=`); JSON tool-call
+  smuggling (repeated keys incl. escaped and JSON-in-string, extra schema fields, in-transit rewrite)
+  with an audit log that records the approved call; fixes: parse once into a typed plan with
+  positive capability specs dispatched via execve, and strict parse + schema projection + a call-id
+  MAC seal; measured attacks admitted, benign tasks blocked and gate time. New lesson in M21; depends
+  on M21.1, M17.1, M01.1. Layer: Foundational (parser differentials, HTTP request smuggling, JSON
+  interoperability) → Current (Claude Code CVE-2025-54795, Gemini CLI 2025 fix) → Emerging (ParseGap
+  and tool-call smuggling, 2026 preprints). Lab: `labs/module-21/parse_gap`.
 
 ---
 
@@ -234,6 +246,7 @@ Only as much classical security as AI security requires — no generic pentest c
 | 24.1 ext. Evaluating prompt-injection detectors | M24.1, M23, M05, M17.2 | Current→Emerging | `labs/lab-37-injection-detector-eval` |
 | 23.2 Watermarking and provenance of AI-generated text | M23.1, M12.1, M02.2 | Foundational→Current | `labs/module-23/watermark` |
 | 15.2 Shared prefix caches as a cross-tenant side channel | M15.1, M12.1 | Current (scheduler-shift result: Emerging) | `labs/module-15/prefix_cache` |
+| 21.2 One call, two readings: gate/executor parse divergence | M21.1, M17.1, M01.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-21/parse_gap` |
 
 *"sibling"* = provided by the LLM Research Engineer course; see `prerequisite-map.md`.
 

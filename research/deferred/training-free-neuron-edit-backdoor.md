@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2027-01-10
 - **Course change:** none
-- **Candidates:** C-20261113-01
+- **Candidates:** C-20261113-01, C-20261124-02
 
 ## Summary
 
@@ -20,6 +20,9 @@ diffing.
 ## Evidence
 
 - https://arxiv.org/abs/2611.15118 — single preprint (Zeng, Severi, Bullwinkel, Horvitz, Papailiopoulos), 50 pages, abstract only, no code. The abstract's illustrative payload is a download-and-execute command; recorded as described, nothing run.
+- https://arxiv.org/abs/2611.27920 — Autonomous Parameter Surgery (C-20261124-02): an LLM editor turns a natural-language backdoor spec into weight edits with no gradient training; 99.2% ASR on small models, converges on final-layer / single-neuron edits (author-stated). No code.
+- https://arxiv.org/abs/2611.28543 — Neural Sentinel (single author; C-20261124-02): gradient-guided edits of ~0.0002% of parameters across 18 checkpoints; a reference-optional scanner flagged 4/5 backdoored artifacts but labelled all 17 clean artifacts SUSPICIOUS (no clean admission without a reference). No code.
+- https://arxiv.org/abs/2611.27425 — TrojanMaxxing (daily C, 2026-11-23): agents backdoor VLMs by direct weight editing. Not re-verified. Added 2026-11-29.
 
 ## What would change the decision
 
@@ -32,3 +35,4 @@ measure detector FP on benign fine-tunes). Pairs with backdoor-persistence-and-t
 ## History
 
 - 2026-11-15 — WAIT — a concrete, low-bar mechanism with a measured detector, but one abstract-only preprint with no code — weekly/2026-W46.md — candidates C-20261113-01
+- 2026-11-29 — WAIT (evidence only, date unchanged) — three further unrelated groups converge on training-free sparse weight edits, which is mechanism-level corroboration, but none has code and the only defender number (Neural Sentinel) is a small single-author cohort; the teachable point (without a signed reference checkpoint, forensic triage cannot clear a clean model) is noted for the 2027-01-10 review — next review 2027-01-10 — weekly/2026-W48.md — candidates C-20261124-02

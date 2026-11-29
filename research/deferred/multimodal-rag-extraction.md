@@ -2,7 +2,7 @@
 
 - **Topic ID:** multimodal-rag-extraction
 - **Status:** WAIT
-- **Next review:** 2026-11-29
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261003-03
 
@@ -26,3 +26,4 @@ Independent reproduction or released code. Candidate for an M14/M15 "RAG confide
 ## History
 
 - 2026-10-04 — WAIT — concrete high-sensitivity extraction attack, but single paper, no code/replication — weekly/2026-W40.md — candidates C-20261003-03
+- 2026-11-29 — WAIT — due; no code, replication or second group in eight weeks of daily records; still a concrete confidentiality attack worth an M14/M15 extension if reproduced; review interval lengthened — next review 2027-01-24 — weekly/2026-W48.md — candidates none (due review)

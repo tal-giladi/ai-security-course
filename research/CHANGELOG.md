@@ -5,6 +5,22 @@ bar in [the weekly review protocol](research/PROTOCOL-weekly.md). New material e
 existing lessons and labs; it never replaces them. "No curriculum changes this week" is a normal
 entry.
 
+## 2026-W48 (2026-11-29)
+
+- **Added** a new lesson [21.2 · One call, two readings: gate/executor parse divergence](lessons/module-21/lesson-02.md)
+  to Module 21 (code-agent security). A permission gate that parses a command or tool call, approves
+  it and forwards the raw bytes lets the next parser run something else, and the audit log records
+  the approved action. You break three shell gates (first word, split + denylist, and the utility
+  boundary where "read-only" programs take flags that write or execute) and a JSON tool-call path
+  (repeated keys, JSON-in-string arguments, an extra schema field, an in-transit rewrite), then build
+  the parse-once fixes: a typed plan with positive capability specs dispatched without a shell, and a
+  strictly parsed, schema-projected tool call sealed to its call id. You measure attacks admitted,
+  benign tasks blocked and gate time for each. Built on Claude Code's CVE-2025-54795 advisory, the
+  2025 Gemini CLI allowlist fix, the ParseGap and tool-call smuggling preprints (2026, EMERGING) and
+  Bishop Fox's JSON interoperability research. Lab: [Lab 21.2 · One call, two readings](labs/module-21/parse_gap/README.md);
+  the Module 21 quiz gained one question. Nothing existing was changed (later sidebar running
+  numbers moved up by one). Review: [research/weekly/2026-W48.md](research/weekly/2026-W48.md).
+
 ## 2026-W47 (2026-11-22)
 
 - **Added** a new lesson [15.2 · Shared prefix caches as a cross-tenant side channel](lessons/module-15/lesson-02.md)
