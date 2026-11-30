@@ -83,6 +83,8 @@ evidence, not a release note.
 Organizations are **signals, not criteria**: a result from a small group can qualify with strong
 evidence; a result from a famous lab can be class B.
 
+**Where to check versions (the session's GitHub access only covers the course repos, so `gh api` and GitHub pages of other projects return 403):** do not use the GitHub API for outside projects. Use the public sites instead: atlas.mitre.org for MITRE ATLAS updates, PyPI (`pypi.org/project/<name>`) for tool versions (garak, PyRIT, promptfoo, ...), and NVD / the vendor's advisory page for CVEs. If a source is unreachable, say so in one line in the day's file rather than guessing.
+
 ## Classification
 
 | Class | Meaning | Where it goes |
