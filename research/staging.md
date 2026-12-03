@@ -68,6 +68,7 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** M16 extension: "denials are not errors". Toy lab: a local fake filesystem tool set with a deny policy on `move`, a hint-bearing denial, an inert-marker file, then strip-deny plus a denied-effects memory, with a recovery-rate measurement on benign faults.
 - **Confidence:** medium
 - **Recommendation:** monitor. Weekly review should attach it to `failure-recovery-security-downgrade` (and consider merging the two topics as "agent error/denial channel downgrades"). Re-check for the promised scenario release.
+- **Update 2026-12-03 (second group):** https://arxiv.org/abs/2612.01151 — "The Refusal Loop" (Duo Zhou, 2026-12-01, no code stated). Recorded AgentDojo states with Progent policies, 130 injected policy faults: refusals naming the permitted value led to 83 wrong executions (30 against another party/resource/larger amount); naming only the argument led to 1. A "verify the value" rule removed wrong writes and legitimate repairs; checking the value on the trusted side before stating it kept every repair with 1 wrong write in 31 tasks; feeding refusals to the policy updater re-admitted blocked harmful calls (author-stated). Independent evidence that gate-feedback content steers the next action across the trust boundary, with a measured trusted-side fix.
 
 ### C-20261201-02 · Iris Cyber Probe: a per-token recurrent activation probe for cyber-misuse detection served inside vLLM/SGLang, 93.1% vs 72.7% for a text monitor at 5% benign FPR, 0.6% throughput cost
 
@@ -131,3 +132,24 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 21.1 or M16 extension: a toy LLM-free "checker" (rule-matcher standing in for the judge) over recorded DevOps-like actions, measuring miss rate and false-block rate with and without an explicit scope statement, then an adaptive arm the paper does not run: injected tool output that tries to widen the stated scope.
 - **Confidence:** medium
 - **Recommendation:** monitor; attach to `coding-agent-harness-mechanisms` at weekly review. Upgrade if an adaptive attack on scope-aware checkers or a second measurement appears.
+
+### C-20261203-01 · LoRA adapter weights recovered exactly from a log-probability API (~5,000 prompts, 1e-8 relative error on GPT-2; survives top-5/top-20 truncation), with measured interface-side defenses
+
+- **Class:** B
+- **Date discovered:** 2026-12-03
+- **Date published:** 2026-11-30
+- **Source:** https://arxiv.org/abs/2612.00549
+- **Organization/researchers:** Xujun Che, Xi Niu, Haopeng Zhang, Depeng Xu (University of North Carolina at Charlotte, per the paper's HTML version)
+- **Category:** extraction/inversion/membership
+- **What changed:** Parameter-level (not functional) extraction of a fine-tune. A common deployment is a public base model plus a private LoRA adapter; the paper recovers the adapter's query and value updates in every layer from next-token log-probabilities alone. Prior logit-API extraction (Carlini et al. 2024) recovered the output projection and needed the full output; this attack targets the proprietary part and works under top-k truncation.
+- **Technical summary:** Attacker knows the base weights, which projections are adapted and the rank; queries are prompts of ordinary tokens. With 1–2-token prompts each attention head has a single free weight, so each response gives linear equations in the adapter. GPT-2 small, rank 1, fp64: ~5,000 prompts, relative error ~1e-8, clone matches victim to double-precision rounding; rank 4 at 5,000 prompts and rank 8 at 23,000 (~3.6e-7); Llama-3.2-1B rank 1 at 8,500 prompts (~1.3e-5 on query increments). Prompt count is lower-bounded by the model dimension (stated tight). Top-20 / top-5 log-probabilities (logit bias disabled) still allow recovery with 16–64-token prompts (10,500 / 40,500 prompts on GPT-2, direct fit). Under bf16 the parameters stay 12–20% off, but the clone behaves within ~1.06x of the victim's own redeployment noise on GPT-2, including a vLLM setup (1.28–1.77x on Llama with top-20). Defenses measured: rounding to b decimals moves the error floor to ~5x10^(1−b); additive noise of 1e-3 nats stops the two-token chain at ~1e-6 cost to the fine-tune's effect; withholding prompt-position log-probabilities plus truncation plus bf16 stops the attack at the tested budgets. All numbers author-stated. Stated limits: attacker must know base model, adapted projections and rank; end-to-end direct fit only on GPT-2 rank 1; largest model 1.2B; bf16 results linearised; GPU-dependent fidelity variance 4–6%.
+- **Why it might matter:** The course's extraction material (12.1, Tramèr-style stealing) has no logit-API parameter-extraction case, and fine-tune-as-a-product (base + adapter) is the standard way providers and enterprises ship customised models. This gives a clean, teachable linear-algebra attack with exactly the purple-team shape the course wants: the protection is a property of the interface (precision, truncation, noise, which positions return log-probs), each with a measured cost. It pairs with the cryptanalytic transformer-block extraction logged as C on 2026-12-02 (2611.39341) as a "logprob APIs leak weights" theme.
+- **Evidence of adoption:** none. Single preprint, three days old; no code stated.
+- **Major organizations using it:** none
+- **Open-source implementation:** none stated
+- **Paper:** https://arxiv.org/abs/2612.00549
+- **Code:** none
+- **Relationship to existing course material:** new (registry lookups for LoRA/logprob/extraction found no topic on logit-API parameter extraction). Course: lesson 12.1 (extraction, inversion and membership inference), papers/12-tramer-stealing.md. Adjacent to 2611.39341 (C, 2026-12-02).
+- **Potential course lesson:** 12.1 extension "the logprob API is part of the attack surface". CPU toy lab: a tiny one-layer attention model with a rank-1 adapter served through a local function returning full / top-k / rounded / noised log-probs; recover the adapter by least squares, then measure the error floor against each interface defense and its utility cost.
+- **Confidence:** medium
+- **Recommendation:** monitor. Upgrade if code is released, a second group reproduces parameter-level adapter extraction, or it is shown on a real hosted fine-tuning API.
