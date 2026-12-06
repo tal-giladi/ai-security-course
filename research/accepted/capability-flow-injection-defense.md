@@ -4,7 +4,7 @@
 - **Status:** ADD
 - **Next review:** on new evidence
 - **Course change:** `lessons/module-17/lesson-02.md` (new lesson 17.2, added 2026-10-11); `labs/lab-33-capability-flow/`; `_sidebar.md`; `curriculum/course-outline.md`; `references/standards-map.md`
-- **Candidates:** C-20261005-02, C-20261008-03, C-20261106-07, C-20261114-01
+- **Candidates:** C-20261005-02, C-20261008-03, C-20261106-07, C-20261114-01, C-20261202-01, C-20261205-02
 
 ## Summary
 
@@ -22,6 +22,8 @@ The architectural family of prompt-injection defenses: plan isolation (Dual LLM:
 - Teaching adoption (search result, not fetched — host unreachable from this environment): CaMeL listed as a reading on the MIT 6.858 (2026) course site.
 - SecureGARD (C-20261106-07): ontology-guided governance with a waiting state for tool-using agents; incremental over the taught CaMeL-family content; single preprint, no code. Added 2026-11-08.
 - https://arxiv.org/abs/2611.17115 — CapLite: model-written security artifacts admit attacks on 11–14 of 15 small open-weight models; schema-derived write gate blocks all attacks in 13,935 AgentDojo episodes at 29.0% utility under attack (preprint, no code). Added 2026-11-15.
+- https://arxiv.org/abs/2611.41839 — Flowsh (FIDES line; C-20261202-01): IFC for an agent's shell (Bubblewrap + eBPF read tracking failing closed + OverlayFS staging + labelling egress proxy); 0% ASR without approvals, 5.8–22.5x fewer approvals than a sandbox, at 17–34% time, +17–55% tokens and ~8–10 points task completion (author-stated, no code). Candidate 17.2 extension "IFC below the planner". Added 2026-12-06.
+- https://arxiv.org/abs/2612.05556 — DP-Bits (C-20261205-02): per-source bit budget on how much untrusted data can steer a plan-isolated planner via priced multiple-choice guidance; adaptive attacks break unbounded hint-based planners (abstract-level, no per-suite numbers, no code). Added 2026-12-06.
 
 ## What would change the decision
 
@@ -33,3 +35,4 @@ n/a — ADDed. Independent reproduction of branch steering or a released STEER-B
 - 2026-10-18 — ADD stands; new comparative evidence noted for a future 17.2 extension (not edited this week): SA-CUA (arXiv:2610.18508) claims to beat the taught CaMeL-CUA on utility at 0% ASR; Kairos (arXiv:2610.18457) mediates effects at the boundary for unmodified agents (AgentDojo 47.0%→2.7% at undefended utility); "authority envelope" (arXiv:2610.15138) enforces task-scope service-side for browser-agent OAuth/webhook flows. Deferred to a comparison update once numbers/code are verified — weekly/2026-W42.md — candidates C-20261015-05, C-20261015-06, C-20261015-07
 - 2026-11-08 — ADD — no course change: incremental variant of the taught capability-flow defense — weekly/2026-W45.md — candidates C-20261106-07
 - 2026-11-15 — ADD — supporting evidence only, no course change: small-model planners fail to write sound CaMeL/Progent-style artifacts, and a schema-derived write-integrity gate is proposed; single preprint, no code; candidate 17.2 extension if reproduced or released — weekly/2026-W46.md — candidates C-20261114-01
+- 2026-12-06 — ADD — supporting evidence only, no course change: shell-level IFC (Flowsh) and a bounded-influence answer to plan isolation's utility cost (DP-Bits); both single preprints without code; candidates for a 17.2 extension if reproduced or released — weekly/2026-W49.md — candidates C-20261202-01, C-20261205-02

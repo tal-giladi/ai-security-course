@@ -1,8 +1,8 @@
 # Statistical detection of weight exfiltration via covert token choices on a compromised inference server
 
 - **Topic ID:** weight-exfiltration-detection
-- **Status:** WAIT
-- **Next review:** 2026-12-06
+- **Status:** REJECT
+- **Next review:** n/a
 - **Course change:** none
 - **Candidates:** C-20261009-06
 
@@ -16,8 +16,9 @@ An anytime-valid e-process over prompt-level evidence, calibrated on trusted tra
 
 ## What would change the decision
 
-Detection-rate/capacity numbers, code, and a second group working the same threat model. Would fit M30 or 12.1.
+Reopen on detection-rate and capacity numbers, released code, or a second group working the compromised-inference-server threat model.
 
 ## History
 
 - 2026-10-11 — WAIT — elegant guarantee framing but no numbers yet and a niche threat model — weekly/2026-W41.md — candidates C-20261009-06
+- 2026-12-06 — REJECT — eight weeks with no quantitative results, code or second group; a niche threat model; the covert-channel class itself is taught via the accepted egress topic — weekly/2026-W49.md — no new candidate

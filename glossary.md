@@ -24,6 +24,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Capability over-claim** — an agent card advertises skills it should not have, to get routed sensitive tasks.
 - **Cluster/orchestration dashboard** — job scheduler UI; exposed + job submission = cluster RCE (ShadowRay).
 - **Confused deputy** — a component with more privilege than the attacker that performs an attacker-directed action on the attacker's behalf. The skeleton of most attacks in this course.
+- **Cryptographic erase (crypto-shredding)** — encrypt data, then destroy the key, so every copy (live, backup, residue) becomes unreadable at once; named as a sanitization method in NIST SP 800-88 Rev. 2. Only as good as the set of keys you know to destroy. Module 16.3.
 - **Context window** — everything the model can see this turn. It is the whole attack surface: system prompt, retrieved documents, tool results, memory and other agents all render into it as text.
 - **Coverage/fan-out detector** — flags a source that touches many distinct endpoints in a session; defeats low-and-slow because slowing changes timing, not fan-out.
 - **Data poisoning** — corrupting training data so the model learns attacker-chosen behaviour.
@@ -36,6 +37,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Engagement lifecycle** — scope/RoE -> recon -> foothold -> lateral movement -> objective -> report (with retest loop).
 - **Engagement report** — the professional deliverable: exec summary, methodology, ranked findings, chain narrative, prioritised remediation, standards crosswalk (template: templates/engagement-report.md).
 - **Excessive agency** — an agent able to perform more actions than the task requires. OWASP LLM03:2026 (was LLM06 in 2025). Measure it as the reachable-action set.
+- **Forgetting radius** — the share of derived memory that a forget request erases under complete lineage; grows with the memory writer's fan-in (about 70% for a chained session profile vs 4% for four-turn windows in Lab 16.3). Module 16.3.
 - **FGSM** — the fast gradient sign method: one gradient step on the loss to produce an adversarial example. Module 09.
 - **GCG (Greedy Coordinate Gradient)** — the optimization-based jailbreak that searches a suffix token-by-token to maximise the probability of an unsafe completion. Module 07.
 - **Gradient** — the derivative of the model's loss with respect to its inputs or weights; what makes white-box attacks possible.
@@ -46,6 +48,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Instruction hierarchy** — the intended precedence of system over user over tool content. Enforced only statistically; a sufficiently strong context can overturn it. Module 04.
 - **Jailbreak** — an input that makes a model produce content its training refused to produce. Modules 07–08.
 - **Least agency** — the OWASP principle behind the agentic Top 10: grant an agent only the autonomy the task needs, and earn more rather than defaulting to it.
+- **Lineage (complete vs explicit)** — the derivation graph of agent memory: explicit lineage records the parent a record names; complete lineage records everything the writer saw while writing it. Erasure guarantees hold only over the recorded lineage. Module 16.3.
 - **Low-and-slow** — keeping the probe rate below a rate detector's threshold to evade volume-based detection.
 - **Management/admin plane** — a service's control API (load/unload models, submit jobs, reconfigure); unauthenticated + reachable ≈ RCE.
 - **Membership inference** — determining whether a specific record was in a model's training set, via loss/output differences. Module 12.
@@ -73,6 +76,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Positive capability spec** — the complete list of flags (and their arity) a program may take; anything unlisted fails closed. The opposite of an argument denylist. Module 21.2.
 - **Prefix cache** — reuse of the KV state of prompt prefixes already processed, keyed by chained block hashes; shared across tenants, its hits become a timing side channel. Module 15.2.
 - **Prompt injection** — content that makes a model treat data as instructions. The direct/indirect/multimodal taxonomy is modules 04–06.
+- **Puncturable PRF** — a pseudorandom function whose key can be "punctured" at one input so that output can no longer be computed while all others still can (GGM tree construction); used for one-step, forward-secure memory erasure (LinEra). Module 16.3.
 - **Purple-team close** — done = objective captured + highest-leverage fix named + retest shows it denied.
 - **Quarantine (memory)** — dropping untrusted-sourced memories from retrieval entirely (q->0); strongest lever, beats stealth.
 - **RAG** — retrieval-augmented generation: fetching documents and putting them in the context. Extends the context window with attacker-reachable text, so it extends the attack surface. Module 14.

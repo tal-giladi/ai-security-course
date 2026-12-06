@@ -2,7 +2,7 @@
 
 - **Topic ID:** coding-agent-repo-poisoning
 - **Status:** WAIT
-- **Next review:** 2026-12-06
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261019-06
 
@@ -21,3 +21,4 @@ Public release of TrojanBench (then a strong lab-21 extension candidate) or inde
 ## History
 
 - 2026-10-25 — WAIT — M21 already teaches repo-as-untrusted-input; the delta is a measured benchmark whose release is unconfirmed — weekly/2026-W43.md — candidates C-20261019-06
+- 2026-12-06 — WAIT — due; TrojanBench still not released and no reproduction; M21 already teaches repo-as-untrusted-input; interval lengthened — next review 2027-01-24 — weekly/2026-W49.md — no new candidate

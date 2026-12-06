@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2026-12-20
 - **Course change:** none
-- **Candidates:** C-20260928-02, C-20260930-06, C-20261003-01, C-20261001-04, C-20261005-03, C-20261008-04, C-20261019-04, C-20261021-01, C-20261026-06, C-20261028-03, C-20261104-03, C-20261118-03, C-20261119-02
+- **Candidates:** C-20260928-02, C-20260930-06, C-20261003-01, C-20261001-04, C-20261005-03, C-20261008-04, C-20261019-04, C-20261021-01, C-20261026-06, C-20261028-03, C-20261104-03, C-20261118-03, C-20261119-02, C-20261204-02
 
 ## Summary
 
@@ -31,6 +31,7 @@ contrasted. Sapien is the most course-aligned (extends lab-16 + the AgentDojo pa
 - https://arxiv.org/abs/2611.19886 — risky fallback / nrepair (C-20261118-03): agents cross action boundaries when a tool fails and they substitute; tested on Claude Code and Codex; no code. Added 2026-11-22.
 - https://arxiv.org/abs/2611.24185 — SkillCFI (C-20261119-02): skill procedures compiled into a contract checked by a deterministic enforcer before each tool call; 'regime migration' evades monitors; no code. Added 2026-11-22.
 - Cross-reference: `research/accepted/gate-executor-parse-divergence.md` (ADD 2026-11-29, lesson 21.2): a gate's decision only binds if the executor runs the gate's parsed object; any stateful-policy extension here should assume single-parse dispatch. Added 2026-11-29.
+- https://arxiv.org/abs/2612.03586 — SemFW (C-20261204-02): signed per-task passport + local-model inspector + destination-argument provenance for MCP calls; in-scope misuse 100% → ≤4.2% at 85.3–88.2% benign pass-through; provenance cuts inspector false alarms 32.4% → 6.9%; Tamarin shows a PoP not covering the body lets an observed proof authorize a different call (author-stated). Code https://github.com/instabaines/semantic-firewall-mcp (MIT; not run). Added 2026-12-06.
 
 ## What would change the decision
 
@@ -49,3 +50,4 @@ guarantee box; do not teach all four.
 - 2026-11-15 — WAIT — due today; the cluster still broadens rather than converging on one lead gate with code and replication; CapLite (recorded on capability-flow-injection-defense) adds a schema-derived write gate in the same family; 17.2 and 22.2 already cover the structural core — weekly/2026-W46.md — candidates none (due review; cross-reference C-20261114-01)
 - 2026-11-22 — WAIT — two more single-preprint gate designs/failure modes, no code; date unchanged — next review 2026-12-20 — weekly/2026-W47.md — candidates C-20261118-03, C-20261119-02
 - 2026-11-29 — WAIT (cross-reference only, date unchanged) — 21.2 now teaches the precondition every authorization gate needs (no second reading); stateful-policy candidates unchanged — next review 2026-12-20 — weekly/2026-W48.md — candidates none
+- 2026-12-06 — WAIT — a fifth design, the first in the cluster with released code and a formal model; own corpus, single group, clean-task completion untested; the body-binding point is already taught in 21.2 (sealed calls); date unchanged — weekly/2026-W49.md — candidates C-20261204-02

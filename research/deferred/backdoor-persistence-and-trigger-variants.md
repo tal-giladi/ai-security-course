@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2027-01-03
 - **Course change:** none
-- **Candidates:** C-20261007-02, C-20261007-03, C-20261008-06, C-20261021-06, C-20261103-02, C-20261106-08, C-20261107-03, C-20261111-02
+- **Candidates:** C-20261007-02, C-20261007-03, C-20261008-06, C-20261021-06, C-20261103-02, C-20261106-08, C-20261107-03, C-20261111-02, C-20261130-01
 
 ## Summary
 
@@ -20,6 +20,7 @@ A same-week cluster of three structurally different backdoor mechanisms: Persist
 - Interactive backdoors in proactive dialogue systems (C-20261106-08): three variants, data- and model-level defenses shown insufficient; sensitive (counseling) domain; single preprint, no code. Added 2026-11-08.
 - Scaling activation inversion (C-20261107-03): interpretability method that recovers LoRA backdoor triggers more often than corpus search; no quantified recovery rate in the abstract; detection-side evidence only. Added 2026-11-08.
 - https://arxiv.org/abs/2611.12807 — Suppression is not erasure: projection/Fine-Pruning/ANP/SVD defenses on backdoored LoRA adapters (Qwen2.5 0.5B–7B and others) drop ASR to 0 but rebound to 91.7–100% within one epoch of 5-sample fine-tuning (preprint, no code). Added 2026-11-15.
+- https://arxiv.org/abs/2611.35190 — clean RL amplifies a dormant SFT backdoor (attacker-oracle tool call ~0% → 40–98% in-distribution) on Qwen3-8B and Claude Haiku 4.5; Llama Guard 3 and an LLM auditor miss it (author-stated; no code; internal poison-count inconsistency). A new mechanism (amplification), not a reproduction of PersistBD. Added 2026-12-06.
 
 ## What would change the decision
 
@@ -32,3 +33,4 @@ Independent reproduction of any one mechanism, or a measured defense. The most t
 - 2026-11-08 — WAIT — three new single-preprint variants (no code); date unchanged — weekly/2026-W45.md — candidates C-20261103-02, C-20261106-08, C-20261107-03
 - 2026-11-15 — WAIT — a measured 'static ASR is not erasure' result for weight-editing backdoor defenses (rebound to 91.7–100% after 5-sample reactivation); single preprint, no code; scheduled review 2026-11-22 unchanged — weekly/2026-W46.md — candidates C-20261111-02
 - 2026-11-22 — WAIT — due; no new evidence this week (no replication, code or adoption found in the week's daily records), so the stated condition is still unmet — next review 2027-01-03 — weekly/2026-W47.md — no new candidate
+- 2026-12-06 — WAIT — new mechanism (post-training as amplifier) from a different group, still no defense with measured cost or code; date unchanged — weekly/2026-W49.md — candidates C-20261130-01

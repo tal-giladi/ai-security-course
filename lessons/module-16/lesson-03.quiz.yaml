@@ -1,0 +1,59 @@
+- id: q1
+  question: >-
+    A user asks an assistant to forget a message containing their locker code. The team deletes the
+    message and every record whose lineage names it, using a complete lineage graph. An auditor later
+    receives a copy of all storage, including last night's backup. What does the auditor most likely find?
+  options:
+    - Nothing, because closure over complete lineage removes every record derived from the message.
+    - Only embeddings of the message, because closure handles text records but not vector indexes.
+    - The code in the backup, because closure deletes live records and never touches existing backups.
+    - Only a tombstone flag, because deletion in agent memory frameworks marks records instead of removing them.
+  correct: 2
+  explanation: >-
+    Provenance-aware closure is correct for the live store but backups, replicas and residue still hold
+    plaintext. In the lab the backup returns 6 of 6 secrets. Reaching every copy at once is what
+    cryptographic erase (destroying keys) is for.
+- id: q2
+  question: >-
+    Your memory writer summarises each session and also reads the previous summary to keep a running
+    profile. You crypto-shred the keys of the forgotten turn and of every record whose explicit parent
+    is that turn. Why can the secret still be recovered?
+  options:
+    - The next session's profile copied the summary text, but its explicit parents are only its own turns.
+    - Per-record keys are derived from one master key, so an attacker can recompute every destroyed key.
+    - The secret was split into two components, and component records are never covered by shredding.
+    - HMAC-based encryption is malleable, so ciphertext in the backup can be decrypted without its key.
+  correct: 0
+  explanation: >-
+    The guarantee is about the lineage you record. The writer saw the previous summary, so under the
+    complete rule it is a parent; under the explicit rule the profile has no edge back to the turn,
+    keeps its key and leaks. Complete lineage closes this path.
+- id: q3
+  question: >-
+    With complete lineage and LinEra-style keys, forgetting 1% of turns erases about 70% of derived
+    memory in a design with a chained session profile. What is the best way to reduce this cost
+    without weakening the guarantee?
+  options:
+    - Switch to the explicit lineage rule, which only erases the records that quote the forgotten turn.
+    - Keep the key of each forgotten turn in a separate escrow so lost memory can be decrypted again.
+    - Skip lineage for summaries, since summaries compress the data and rarely contain exact values.
+    - Use a low fan-in writer, such as short windows without chaining, and re-derive from surviving turns.
+  correct: 3
+  explanation: >-
+    The forgetting radius follows the writer's fan-in. Short unchained windows cut it to about 4% in
+    the lab (LinEra reports 73.0% vs 3.8%), and re-running the writer on surviving turns restores benign
+    memory. Explicit lineage, escrow or exempting summaries all reopen the leak.
+- id: q4
+  question: >-
+    A vendor says its LinEra-style memory makes forgotten data unrecoverable even to someone who later
+    steals all storage and the current keys. Which situation is outside that guarantee?
+  options:
+    - The attacker reads ciphertext of a descendant summary from an old backup after the puncture.
+    - A background job writes memory records directly without registering the inputs it read as parents.
+    - The attacker holds the current GGM frontier and tries to derive the punctured leaf's key from it.
+    - A derived record has three parents and only one of them is the forgotten turn.
+  correct: 1
+  explanation: >-
+    Puncturing protects every record whose recorded ancestry contains the turn, including old backups
+    and multi-parent records, against an attacker with the current state. A write path that does not
+    record its inputs creates records whose keys never depend on the turn, so they stay readable.

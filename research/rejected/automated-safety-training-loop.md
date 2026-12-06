@@ -1,8 +1,8 @@
 # Recursive red-team-then-align training loops (ReSI)
 
 - **Topic ID:** automated-safety-training-loop
-- **Status:** WAIT
-- **Next review:** 2026-12-06
+- **Status:** REJECT
+- **Next review:** n/a
 - **Course change:** none
 - **Candidates:** C-20261011-02
 
@@ -16,8 +16,9 @@ Each round red-teams the current model, fine-tunes on what broke it and keeps on
 
 ## What would change the decision
 
-Code and an independent evaluation; relevance is mostly to model developers — would be a 25.1 extension (automated red teaming feeding training).
+Reopen only on released code plus an independent evaluation showing the loop generalises beyond the authors' four models; even then it is a model-developer topic, a short 25.1 note at most.
 
 ## History
 
 - 2026-10-11 — WAIT — model-training-side defense, single preprint, overlaps 25.1's automated red-teaming loop — weekly/2026-W41.md — candidates C-20261011-02
+- 2026-12-06 — REJECT — eight weeks without code, replication or a second group; relevance is mostly to model developers and 25.1 already teaches the automated red-teaming loop that feeds training — weekly/2026-W49.md — no new candidate

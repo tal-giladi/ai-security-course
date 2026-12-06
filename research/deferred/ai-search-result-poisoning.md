@@ -2,7 +2,7 @@
 
 - **Topic ID:** ai-search-result-poisoning
 - **Status:** WAIT
-- **Next review:** 2026-12-06
+- **Next review:** 2027-01-17
 - **Course change:** none
 - **Candidates:** C-20261023-01, C-20261121-03
 
@@ -24,3 +24,4 @@ Independent replication or a measured answer-side defense (source diversity, cit
 
 - 2026-10-25 — WAIT — peer-reviewed and now standard-named (cited in F.2), but attack-only from one group; a lesson needs a measured defense — weekly/2026-W43.md — candidates C-20261023-01
 - 2026-11-22 — WAIT — first in-the-wild measurement of an operating attacker (second group), still no measured answer-side defense; date unchanged — next review 2026-12-06 — weekly/2026-W47.md — candidates C-20261121-03
+- 2026-12-06 — WAIT — due; no replication or measured answer-side defense since 2026-11-22 — next review 2027-01-17 — weekly/2026-W49.md — no new candidate

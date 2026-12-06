@@ -204,6 +204,16 @@ Only as much classical security as AI security requires — no generic pentest c
   on M21.1, M17.1, M01.1. Layer: Foundational (parser differentials, HTTP request smuggling, JSON
   interoperability) → Current (Claude Code CVE-2025-54795, Gemini CLI 2025 fix) → Emerging (ParseGap
   and tool-call smuggling, 2026 preprints). Lab: `labs/module-21/parse_gap`.
+- **16.3 Deletion that does not erase: agent memory lineage and cryptographic erasure** (added
+  2026-12-06) — deleting a memory record leaves what the memory writer derived from it (facts, split
+  components, summaries, a chained profile) and what backups hold; logical delete and plaintext
+  provenance-aware closure vs crypto-shredding vs LinEra-style lineage-derived keys over a GGM
+  puncturable PRF; explicit vs complete lineage as the condition for the guarantee; forgetting radius
+  $R(F) = |\text{desc}(F) \cap D| / |D|$ as the cost, driven by writer fan-in, paid back by
+  re-derivation; measured secrets recovered, memory lost, key state and forget time. New lesson in
+  M16; depends on M16.2, M16.1, M15.1. Layer: Foundational (cryptographic erase, NIST SP 800-88r2;
+  puncturable PRFs) → Current (FORGETMENOT post-deletion leakage in five commercial assistants) →
+  Emerging (AfterDeleteBench, LinEra, 2026 preprints). Lab: `labs/module-16/erasure`.
 
 ---
 
@@ -247,6 +257,7 @@ Only as much classical security as AI security requires — no generic pentest c
 | 23.2 Watermarking and provenance of AI-generated text | M23.1, M12.1, M02.2 | Foundational→Current | `labs/module-23/watermark` |
 | 15.2 Shared prefix caches as a cross-tenant side channel | M15.1, M12.1 | Current (scheduler-shift result: Emerging) | `labs/module-15/prefix_cache` |
 | 21.2 One call, two readings: gate/executor parse divergence | M21.1, M17.1, M01.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-21/parse_gap` |
+| 16.3 Deletion that does not erase: agent memory lineage and cryptographic erasure | M16.2, M16.1, M15.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-16/erasure` |
 
 *"sibling"* = provided by the LLM Research Engineer course; see `prerequisite-map.md`.
 

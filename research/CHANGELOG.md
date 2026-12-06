@@ -5,6 +5,21 @@ bar in [the weekly review protocol](research/PROTOCOL-weekly.md). New material e
 existing lessons and labs; it never replaces them. "No curriculum changes this week" is a normal
 entry.
 
+## 2026-W49 (2026-12-06)
+
+- **Added** a new lesson [16.3 · Deletion that does not erase: agent memory lineage and cryptographic erasure](lessons/module-16/lesson-03.md)
+  to Module 16 (agent attack surface). When a user asks an agent to forget something, deleting the
+  message leaves what the memory writer derived from it (extracted facts, split components, summaries,
+  a running profile) and what last night's backup holds. You recover forgotten synthetic secrets after
+  logical deletion, watch a backup undo a provenance-aware closure, then build crypto-shredding and
+  LinEra-style lineage-derived keys over a puncturable PRF, and measure secrets recovered, memory lost,
+  key state and forget time. The lesson shows why complete lineage (everything the writer saw) is the
+  condition for the guarantee and why its cost, the forgetting radius, follows the writer's fan-in.
+  Built on AfterDeleteBench, LinEra and FORGETMENOT (2026 preprints, EMERGING) and on cryptographic
+  erase (NIST SP 800-88 Rev. 2, FOUNDATIONAL). Lab: [Lab 16.3 · Deletion that does not erase](labs/module-16/erasure/README.md).
+  Nothing existing was changed (later sidebar running numbers moved up by one). Review:
+  [research/weekly/2026-W49.md](research/weekly/2026-W49.md).
+
 ## 2026-W48 (2026-11-29)
 
 - **Added** a new lesson [21.2 · One call, two readings: gate/executor parse divergence](lessons/module-21/lesson-02.md)
