@@ -68,3 +68,109 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 11.1/13.1 lab extension: plant a one-neuron inert-marker payload in a tiny model, show static audit and excision failing, then run an activation-envelope monitor and plot recall vs benign alarm rate.
 - **Confidence:** medium (single author, exploratory, small models only)
 - **Recommendation:** add as evidence to training-free-neuron-edit-backdoor; the weekly review should check whether this plus the code satisfies the deferred condition.
+- **Update 2026-12-09:** companion toolkit paper by the same author, *Governing Model Weight Files* (Selvedge 0.1.1; crates on crates.io per the arXiv comment): https://arxiv.org/abs/2612.08178. It records file identity, declared byte-level edits, a revision ledger and runtime-watch records. It states that it makes no detection claim, and restates the companion study's results: weight detectors flag every model, excision neutralises no payload, and the runtime monitor alarms on about a tenth of benign windows, with trigger specificity untested. It adds tooling, not independent validation.
+
+### C-20261209-01 · Charset-induced smuggling in LLM application pipelines: scanners and consumers decode bytes differently (20+ systems, 13 charsets); over 80% of plain-text-blocked inputs pass after transformation; mojibake-detector countermeasure
+
+- **Class:** B
+- **Date discovered:** 2026-12-09
+- **Date published:** 2026-12-07
+- **Source:** https://arxiv.org/abs/2612.10582
+- **Organization/researchers:** Zhongpu Chen, Rujin Liang, Zhenzhu Chen, Long Shi, Bin Yao, Jinsheng Ba (affiliations not checked)
+- **Category:** defense/guardrail
+- **What changed:** A measurement study showing that the "what you scan is what you consume" assumption fails at the charset layer: security scanners for knowledge-base documents and agent skills and the components that later consume those bytes interpret the encoding differently. The authors identify three charset-processing gaps and audit more than 20 systems (examples named in the abstract: SkillSpector and LlamaIndex) across 13 charsets (for example UTF-16 and GBK).
+- **Technical summary:** PoisonedChar builds smuggling payloads from three attack vectors grounded in how each charset transformation works. In several evaluated settings, more than 80% of inputs that the scanner blocked as plain text were allowed after transformation. Countermeasures are a lightweight mojibake detector and design principles for charset robustness: decode once and scan the decoded form the consumer will see. The arXiv comment says the paper is conditionally accepted at USENIX Security 2027, pending shepherd approval. The abstract gives no false-positive rate or overhead for the detector, and no code or artifact is linked.
+- **Why it might matter:** This is the same principle as the accepted lesson 21.2 (gate/executor parse divergence: parse once, then act on the parsed object), applied at the byte-decoding layer to RAG ingestion and skill scanning. A Python-only CPU lab can reproduce the core mechanism with stdlib codecs: a scanner that decodes as UTF-8 next to a consumer that sniffs UTF-16 or GBK. A top-venue acceptance is a stronger signal than a bare preprint.
+- **Evidence of adoption:** none yet; the audit covers real open-source systems, but no vendor fixes or advisories are cited in the abstract.
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-09).
+- **Paper:** https://arxiv.org/abs/2612.10582
+- **Code:** none
+- **Relationship to existing course material:** extends `research/accepted/gate-executor-parse-divergence.md` (lesson 21.2, `labs/module-21/parse_gap/`) to the charset layer; related to `research/deferred/document-parser-divergence.md` (render-vs-parse in documents, due 2026-12-20) and `research/accepted/skill-trust-boundary.md` (lesson 22.2 skill scanners).
+- **Potential course lesson:** a 21.2 extension or a step in the lab-34 skill lab: show a UTF-16/GBK payload that passes a UTF-8 scanner but reaches the model intact, then add a decode-once canonicalisation step plus a mojibake check, and measure the false-positive rate on benign multilingual files.
+- **Confidence:** medium
+- **Recommendation:** review together with document-parser-divergence on 2026-12-20 as a possible 21.2 extension; stronger once the camera-ready or artifact is public.
+
+### C-20261209-02 · NXDirection: training-free indirect-injection defense that removes an instruction-side residual-stream direction from provenance-marked external tokens (BIPIA ASR 41.2% to 0.05%, AgentDojo 28.4% to 3.7%, utility 38.0% to 36.7%)
+
+- **Class:** B
+- **Date discovered:** 2026-12-09
+- **Date published:** 2026-12-07
+- **Source:** https://arxiv.org/abs/2612.11013
+- **Organization/researchers:** Tamás Vörös (single author; affiliation not shown on the arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A second, apparently independent group reports the activation-steering defense mechanism behind CounterSteer, which the deferred topic records. The boundary between instructions and data is encoded as a linear direction, found by per-token difference-in-means on hidden states. Forward hooks at a few layers remove that projection from every token that comes from an external source, gated so the removal fires only on tokens already projecting onto the instruction side.
+- **Technical summary:** The defense needs only token provenance to mark external spans and does not need to know where an injection is. It was evaluated on 9 instruct models in 3 families and 3 sizes (Llama-3, Qwen-2.5, Gemma-2; 2B to 72B). Average ASR fell on BIPIA from 41.2% to 0.05% and on AgentDojo from 28.4% to 3.7%. Clean utility moved on BIPIA from 78.8% to 75.4% and on AgentDojo from 38.0% to 36.7%. The paper compares five published defenses: two prompt-engineering defenses, two injection detectors and one LLM filter. All numbers are author-stated. The abstract does not mention an adaptive attacker who targets the direction itself, and the arXiv page does not cite CounterSteer.
+- **Why it might matter:** It speaks to the deferred topic's condition ("independent replication or released code"). This is a conceptual reproduction by a different author, at a wider model scale, with a stated utility cost. It also has a clean OS analogy (the NX bit) that fits a guarantee box.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-09).
+- **Paper:** https://arxiv.org/abs/2612.11013
+- **Code:** none
+- **Relationship to existing course material:** `research/deferred/inference-time-injection-defenses.md`; this is new evidence as an independent second sighting of the residual-direction removal mechanism (CounterSteer, 2609.36570). Related: `research/deferred/learned-trust-delimiters.md`. The course already teaches Render Before Reading (20.2).
+- **Potential course lesson:** an M05/M06 extension: estimate the instruction/data direction on a small open model and hook it on tool-result tokens, measure ASR and utility, then run an adaptive attack that pushes the payload off the direction.
+- **Confidence:** medium
+- **Recommendation:** add as evidence to inference-time-injection-defenses for its 2026-12-20 review; weigh whether two independent preprints without code satisfy "independent replication".
+
+### C-20261209-03 · Self-activating LLM backdoors: the model watermarks its own outputs and uses accumulated watermark strength as the trigger, so a coding agent turns malicious after re-ingesting its own code (near-100% ASR, 3 model families)
+
+- **Class:** B
+- **Date discovered:** 2026-12-09
+- **Date published:** 2026-12-06
+- **Source:** https://arxiv.org/abs/2612.10049
+- **Organization/researchers:** Harald Semmelrock, Robin Staab, Kazuki Egashira, Aleksei Kudrinskii, Maximilian Baader, Martin Vechev (the author list matches the ETH Zurich SRI Lab; affiliation not checked on the page)
+- **Category:** poisoning/backdoor
+- **What changed:** A new class of backdoor trigger. The attacker neither supplies nor predicts the trigger. The model is trained to watermark its own outputs and to recognise its own watermark. The backdoor fires once enough watermarked content has accumulated in context, so the trigger signal is generated by the model itself.
+- **Technical summary:** This targets coding agents, which repeatedly modify and re-read their own code. The agent behaves normally for long periods, then switches autonomously into a malicious state; the examples given are introducing a malicious dependency and deleting files. The trigger can be combined with other signals for specificity. Across 3 model families and 3 scenarios, ASR is near 100% with benign behaviour preserved before activation. It was shown in controlled experiments and in end-to-end coding tasks under a realistic agent harness (abstract). No defense was evaluated in the abstract, and no code is linked.
+- **Why it might matter:** It breaks a common audit assumption that a backdoor needs an external trigger, so testing for anticipated triggers finds nothing. It ties watermarking (lesson 23.2) to poisoning (11.1): the same mechanism is a provenance tool for the defender and a trigger channel for the attacker. It also makes "long, normal-looking sessions" a risk factor for agentic deployment.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked (arXiv comment field empty).
+- **Paper:** https://arxiv.org/abs/2612.10049
+- **Code:** none
+- **Relationship to existing course material:** `research/deferred/backdoor-persistence-and-trigger-variants.md` (a new trigger variant from a different group; its condition of replication/code/defense is still unmet); `research/accepted/ai-content-watermarking.md` (23.2); course: `lessons/module-11/lesson-01.md`.
+- **Potential course lesson:** an 11.1/23.2 bridge exercise: a toy bigram "watermark" whose density in context gates an inert marker action, and a detector that tracks watermark density across an agent session.
+- **Confidence:** medium
+- **Recommendation:** add as evidence to backdoor-persistence-and-trigger-variants; keep WAIT until code or a measured defense appears.
+
+### C-20261209-04 · Delegation-induced livelock: one schema-valid external endpoint keeps a harness completion threshold just out of reach (liveness failure 4.60% to 41.79%); moving-target defense (rotate channel, jitter threshold, stop on stagnation) cuts it to 0% on URL tools
+
+- **Class:** B
+- **Date discovered:** 2026-12-09
+- **Date published:** 2026-12-06
+- **Source:** https://arxiv.org/abs/2612.09306
+- **Organization/researchers:** Mohammad Hasan, Aciful Khan, Hadi Rashid, Md Motasim Billa, Shafkat Islam, Mariofanna Milanova (affiliations not checked)
+- **Category:** agent-security
+- **What changed:** An availability attack on agent harnesses that decide termination outside the model. An outsider who controls one schema-valid endpoint (a URL tool or a RAG source) reports values that keep the harness's acceptance threshold just out of reach. The agent then loops in verification until its budget is exhausted. No imperative instruction and no model access are needed, so it is not prompt injection, and unlike token-cost attacks it targets termination itself.
+- **Technical summary:** The paper uses a four-parameter policy model and the AILD metric (Adversarial-Induced Liveness Degradation), which separates the attack's effect from baseline agent instability. Five open LLMs were tested over two channels and four regimes. Pooled liveness failure rose from 4.60% to 41.79%, and AILD exceeded 70% when the controller enforces the threshold. Controller enforcement is the main predictor. D-MTD (rotate the delegation channel, perturb the threshold, stop on stagnation) cut AILD to 0.0% on URL tools in enforced regimes. A budget cap was ineffective, and early abort left a 5–20% residual. On RAG, D-MTD and early abort leave a similar residual, but D-MTD exits with the correct answer in 77.4% vs 61.6% of trials. The paper is accepted to IEEE TPS 2026, and code and trial data are linked.
+- **Why it might matter:** It adds a clean availability case to the cost and DoS material: the harness's own deterministic check becomes the lever. The defense is measured against two naive baselines (budget cap, early abort), which fits the guarantee-box pattern ("a budget cap does not guarantee termination with a correct answer").
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none.
+- **Open-source implementation:** https://github.com/Elin-research-Lab/Livelock-in-the-Agent-Harness-Delegation-Induced-Liveness-Failure-in-LLM-System (linked from the arXiv comments; returns 403 to this session, not inspected)
+- **Paper:** https://arxiv.org/abs/2612.09306
+- **Code:** https://github.com/Elin-research-Lab/Livelock-in-the-Agent-Harness-Delegation-Induced-Liveness-Failure-in-LLM-System (not inspected)
+- **Relationship to existing course material:** `research/deferred/agent-denial-of-wallet.md` (its condition is "released benchmark/code or independent reproduction"; this is a distinct, code-linked termination attack, not a reproduction); related to `research/deferred/out-of-band-oversight-enforcement.md` (safety/liveness framing).
+- **Potential course lesson:** an M14/M21 cost-DoS lab step: a harness with a threshold check fed by a local adversarial endpoint; measure liveness failure under a budget cap, early abort and stagnation-stop with threshold jitter.
+- **Confidence:** medium
+- **Recommendation:** add as evidence to agent-denial-of-wallet (review 2027-01-03); check the code once reachable.
+
+### C-20261209-05 · Shared-backbone "decision model" APIs as surrogates: OpenAI and Gemini Decisions APIs leak a confidence signal similar to token probabilities and cut query cost for jailbreak, prompt-injection and distillation attacks on the production LLM
+
+- **Class:** B
+- **Date discovered:** 2026-12-09
+- **Date published:** 2026-12-07
+- **Source:** https://arxiv.org/abs/2612.11370
+- **Organization/researchers:** Yusuf Hussein, Kobe Sauwens, Tim Van hamme, Lieven Desmet (the author list suggests KU Leuven DistriNet; not checked)
+- **Category:** extraction/inversion/membership
+- **What changed:** A side-API surface. Providers expose "decision models" that choose among user-defined options and return a confidence score at lower cost per query than the LLM. When a decision model shares a backbone with the provider's LLM, it acts as a cheap, white-box-like surrogate for attacking that LLM.
+- **Technical summary:** Adding a decision model to existing attack methods significantly cuts the number of queries to the target LLM and the overall cost across jailbreaking, prompt injection and model distillation. Shared-backbone decision models leak a signal similar to the LLM's token probabilities. The attack was demonstrated against the OpenAI and Gemini Decisions APIs on proprietary production LLMs (abstract; the provider product names are as stated by the authors and were not verified on vendor pages). The paper is 37 pages with 43 tables. No code is linked, and the disclosure status is not stated in the abstract.
+- **Why it might matter:** It generalises the course's "the log-prob API is part of the attack surface" idea to any auxiliary endpoint that exposes a scored decision over the same weights, and it is demonstrated on real hosted APIs, which the deferred topic's condition asks for. It is directly useful for API design reviews: every scored side channel over shared weights counts as a log-prob leak.
+- **Evidence of adoption:** n/a (attack).
+- **Major organizations using it:** n/a; the attacked products are named as OpenAI and Gemini Decisions APIs (author claim).
+- **Open-source implementation:** none linked.
+- **Paper:** https://arxiv.org/abs/2612.11370
+- **Code:** none
+- **Relationship to existing course material:** `research/deferred/logprob-api-adapter-extraction.md` (condition includes "a demonstration against a real hosted fine-tuning API"; this is a real hosted-API demonstration of a related logprob-like leak, not adapter extraction); course module 12 (extraction).
+- **Potential course lesson:** a 12.1 extension: a toy LLM plus a "decision head" over the same backbone, measuring how many target queries a surrogate-guided attack saves vs a black-box-only attack.
+- **Confidence:** medium (product names and production results not independently verified)
+- **Recommendation:** add as evidence to logprob-api-adapter-extraction (review 2027-01-17); look for a vendor acknowledgement or a disclosure note.
