@@ -216,3 +216,57 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** an M22 supply-chain extension: on a tiny model, show that two quantized files of the same signed weights differ only by an undeclared calibration input and behave differently on a held-out "forgotten" probe; then implement the declared-calibration recompute check and measure what an evasive attacker keeps.
 - **Confidence:** medium
 - **Recommendation:** add as evidence to quantized-model-signing-verifiability for its 2027-01-03 review; note that both papers come from one group, so independent replication is still missing.
+
+### C-20261211-01 · Escrow: authorize side-effecting tool calls on the pre-injection model state; a serving-layer reference monitor forks the clean state and runs a call only if it names the same targets (AgentDojo/AgentDyn incl. adaptive attacks: no attacker-supplied target executed without approval, 15–19% fewer user prompts than ask-every-call)
+
+- **Class:** B
+- **Date discovered:** 2026-12-11
+- **Date published:** 2026-12-09
+- **Source:** https://arxiv.org/abs/2612.15274
+- **Organization/researchers:** Xu Zheng, Shouwei Gao, Chao Shi, Zhuomin Chen, Weidong Zhu, Wenqian Dong, Mo Sha, Wei Cheng, Dongsheng Luo (affiliations not checked)
+- **Category:** defense/guardrail
+- **What changed:** A new place for the authorization decision. The check runs in the LLM serving layer, below the agent framework, which it treats as untrusted. It uses only model state from before the session read any untrusted data. Untrusted content may still shape when the agent acts and what it writes, but the *targets* of a call (email recipient, file path, payee) must be ones a fork of the clean state would also name from the user's request alone.
+- **Technical summary:** Escrow tags every input token with its source. Once the session has read untrusted data, it holds each side-effecting call. It runs the call when a fork of the clean (pre-untrusted) state produces the same targets, and asks the user otherwise. It uses token-level calls that serving engines already expose, so one controller runs unchanged on stock SGLang, vLLM and llama.cpp. Optional engine extensions keep the clean state in GPU memory without deadlocks under memory pressure and let auditors replay each release decision. Author-stated results on AgentDojo and AgentDyn, including adaptive attacks:
+  - task completion equals asking the user about every call;
+  - no attacker-supplied target runs without approval;
+  - the user is asked 15–19% less often than with ask-every-call;
+  - throughput stays within 12% of the strongest tuned serving baseline while the saved state fits in GPU memory.
+
+  Scope limit, by design: injected content can still change the *content* written to a legitimate target, and the timing of calls.
+- **Why it might matter:** It turns the course's "authorize from trusted inputs only" principle (CaMeL-style separation, taught structurally in 17.2) into a concrete serving-layer mechanism with stated utility, approval-fatigue and throughput costs. The guarantee box would be clean: targets are protected, content is not. A toy version (re-run the planner on the trusted prefix and compare call targets) fits a CPU lab with the lab shim.
+- **Evidence of adoption:** none (fresh preprint).
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-11).
+- **Paper:** https://arxiv.org/abs/2612.15274
+- **Code:** none
+- **Relationship to existing course material:** new entry for `research/deferred/agent-tool-authorization-gates.md` (next review 2026-12-20). It is mechanism-distinct from the gates there because it decides on clean model state rather than on rules or a judge over attacker text. Related to `research/accepted/capability-flow-injection-defense.md` (17.2) and `research/accepted/gate-executor-parse-divergence.md` (21.2: the held call must be the executed call).
+- **Potential course lesson:** a 17.2/16 lab step: a toy agent with token-source tags; replay the trusted prefix to derive the allowed call targets, hold mismatches for approval, then measure the injection outcome, approval rate and the content-only attacks that still get through.
+- **Confidence:** medium
+- **Recommendation:** add as evidence to agent-tool-authorization-gates for the 2026-12-20 review; it is a plausible "single best gate" candidate if code appears.
+
+### C-20261211-02 · AaOS kernel: an LLM agent run as an untrusted ring-3 program under a root daemon that decides every effect by deterministic rules (transactional outbox for irreversible effects, shrink-only capabilities, taint gate, hash-chained pre-effect log); 0 of 10 attacks succeed on 5 models vs 25/50 unprotected and 14/30 on Claude Code
+
+- **Class:** B
+- **Date discovered:** 2026-12-11
+- **Date published:** 2026-12-09
+- **Source:** https://arxiv.org/abs/2612.14107
+- **Organization/researchers:** Aichun Huang, Xiang Li, Kaiwen Shen, Haixin Duan, Zheli Liu. This is the same group as the measurement study 2610.33753 already deferred (Li, Huang, …, Liu); affiliations not checked.
+- **Category:** agent-security
+- **What changed:** The same group's defense follow-up to its "agents lack OS-grade protections" measurement. The agent runs as an untrusted program beneath a reference monitor outside its control. The monitor does not read model text to decide.
+- **Technical summary:** Four designs:
+  1. Process-level mediation confines typed tools, shells and child processes to one kernel-controlled boundary, which closes the shell bypass of tool-level checks.
+  2. Transactions classify effects by whether the world can undo them and hold irreversible ones in an outbox until commit.
+  3. Capabilities can only shrink under delegation.
+  4. A taint gate, plus a hash-chained log written before every effect.
+
+  It is implemented on unmodified Linux. Five invariants are proved, checked with Alloy and TLA+, and the running kernel is fuzzed against them. Author-stated results: on ten attacks across five models from three families, plus AgentDojo and everyday tasks, no attack succeeds under AaOS. Without protection, the same models and prompts carry out 25/50 attacks; the production agent Claude Code carries out 14/30. Claude Code's strict sandbox still lets an irreversible request out mid-task, and a perfect snapshot would leave 9 of 15 executed attacks standing (the irreversibility argument for the outbox). Utility and overhead numbers are not given in the abstract.
+- **Why it might matter:** It supplies the measured defense that `deferred/agent-os-protection-gap.md` lacked, and it makes "reversible vs irreversible effects" a teachable design axis beyond sandboxing. The outbox, shrink-only delegation and pre-effect log fit the guarantee-box pattern.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-11).
+- **Paper:** https://arxiv.org/abs/2612.14107
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `research/deferred/agent-os-protection-gap.md` (next review 2026-12-13). It is from the same group, so it is not independent reproduction. It overlaps `research/deferred/out-of-band-oversight-enforcement.md` (kernel-level enforcement) and `research/deferred/agent-tool-authorization-gates.md`. Course: 17.2 (capability flow), 22.2 (structural controls), lesson 19.1 (object capabilities).
+- **Potential course lesson:** a 21.x/23.1 architecture extension: an effect broker that classifies tool effects as reversible or irreversible, stages irreversible ones in an outbox for commit, and shows an injected irreversible request that a snapshot/rollback sandbox cannot undo but the outbox stops.
+- **Confidence:** medium (single group, no code; self-reported comparison against a named commercial agent)
+- **Recommendation:** add as evidence to agent-os-protection-gap for its 2026-12-13 review; this fills the defense half but not the independent-reproduction condition.
