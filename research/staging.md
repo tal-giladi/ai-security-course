@@ -270,3 +270,94 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** a 21.x/23.1 architecture extension: an effect broker that classifies tool effects as reversible or irreversible, stages irreversible ones in an outbox for commit, and shows an injected irreversible request that a snapshot/rollback sandbox cannot undo but the outbox stops.
 - **Confidence:** medium (single group, no code; self-reported comparison against a named commercial agent)
 - **Recommendation:** add as evidence to agent-os-protection-gap for its 2026-12-13 review; this fills the defense half but not the independent-reproduction condition.
+
+### C-20261212-01 · When the gate fails: pre-tool hooks in eight agent harnesses fail open or closed by harness, not by policy (crash, timeout, malformed output, bad matcher); identical guards swing 50–62.5 pp in end-to-end ASR; 0.85% invalid AgentDojo runs reorder leaderboards
+
+- **Class:** B
+- **Date discovered:** 2026-12-12
+- **Date published:** 2026-12-10
+- **Source:** https://arxiv.org/abs/2612.16477
+- **Organization/researchers:** Xinhua Xiao (single author; affiliation not checked)
+- **Category:** agent-security
+- **What changed:** A pre-tool gate (external hook or in-process plugin) is usually evaluated as a classifier. This paper measures what happens when the gate itself fails and renders no verdict. The harness, not the guard, then decides whether the tool call runs.
+- **Technical summary:** The gate is modelled as a three-valued map {Allow, Deny} ∪ {⊥}, with 2D failure semantics (open/closed × live/stalled). Measured at the side-effect level on six primary harnesses (Claude Code, CodeBuddy, Codex CLI, Qwen Code, Pi, OpenCode) plus two held-out ones (Kilo CLI 7.8.40, Factory Droid CLI 1.28.0), 1,498 deduplicated runs on Windows and Linux. Author-stated results:
+  - four core failure modes fail open at 100% in every primary harness; four others split 0%–100% by harness (crash follows the process boundary; silent exit 2 splits; comma matchers block only in Claude Code; timeouts split fail-open, fail-closed and session stall);
+  - the model of failure semantics predicted 17/17 held-out cells a priori;
+  - across 16 paired end-to-end tasks, the same guard swings 50–62.5 pp in ASR depending on harness failure handling (McNemar p ≤ 0.0078, Holm-adjusted ≤ 0.047);
+  - a 50-paper census finds only AgentDojo publishes per-run duration/error/tool traces; 313 of 36,679 audited runs (0.85%) are invalid, and removing them reorders 10–14 of 21 models;
+  - a bound |TPR − FPR| ≤ 1 − ρ for projected gates and a proposed minimum validity record.
+
+  Note: arXiv shows only [v1], but the author comment describes "v2" additions; the listing date is 2026-12-11.
+- **Why it might matter:** It turns "fail closed" from advice into a measurable property of real harnesses, and it gives the guarantee box a missing row: what the gate guarantees *when it does not answer*. The purple-team lab is cheap: crash, time out and malform a toy hook and record whether the tool call executes. The AgentDojo validity audit is a strong evaluation-hygiene example.
+- **Evidence of adoption:** none (fresh preprint); the measured harnesses are widely used products, whose behaviour may change across versions.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-12).
+- **Paper:** https://arxiv.org/abs/2612.16477
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `research/deferred/coding-agent-harness-mechanisms.md` (next review 2026-12-20) and `research/deferred/agent-tool-authorization-gates.md` (next review 2026-12-20); the agent analogue in `research/deferred/failure-recovery-security-downgrade.md`; the validity audit relates to `research/deferred/jailbreak-asr-judge-variance.md`. Course: 21.2 (gate/executor parse divergence, `research/accepted/gate-executor-parse-divergence.md`) teaches what the gate reads, not what happens when it does not answer.
+- **Potential course lesson:** a 21.2 lab step: run one policy hook under four injected failures (crash, timeout, malformed JSON, matcher typo) in two toy harness wrappers with different failure defaults; measure whether the side effect happens, then fix with an explicit fail-closed wrapper and measure the liveness cost.
+- **Confidence:** medium (single author; strong design with held-out prediction, no code)
+- **Recommendation:** add as evidence to coding-agent-harness-mechanisms and agent-tool-authorization-gates for the 2026-12-20 reviews; a good candidate for a small 21.2 extension if code or a second group appears.
+
+### C-20261212-02 · ProvDOM: browser records which script origin created or edited each DOM element, plus a task-relevance filter; "In-Page State Forgery" by third-party scripts drops from 72.7–96.4% to ≤10.5% ASR on WebArena-Verified shopping at 79.2% vs 84.7% benign success
+
+- **Class:** B
+- **Date discovered:** 2026-12-12
+- **Date published:** 2026-12-09
+- **Source:** https://arxiv.org/abs/2612.15715
+- **Organization/researchers:** Hyejun Jeong, Peter Snyder, Yan Zhu, Hamed Haddadi, Ali Shahin Shamsabadi (affiliations not checked)
+- **Category:** defense/guardrail
+- **What changed:** A provenance defense placed in the browser rather than the model. Browsers built for humans throw away which actor wrote which part of a page; an agentic browser can afford to keep it. The paper names an attack class, *In-Page State Forgery*: a third-party script on a legitimate page rewrites task-relevant first-party content (prices, options, labels) to steer the agent.
+- **Technical summary:** ProvDOM instruments the browser's execution runtime (transparent to the page) to record, per element, the script origins that created or modified it. A task-conditioned relevance scorer then filters irrelevant content before it reaches the agent. Enforcement policies can drop or flag first-party elements edited by third-party scripts. Author-stated: across four attacks on WebArena-Verified shopping tasks, the strongest policy cuts ASR from 72.7–96.4% to at most 10.5%, with benign task success 79.2% (84.7% undefended), i.e. a 5.5-pt utility cost. Overhead numbers are not in the abstract.
+- **Why it might matter:** The same "authorize by provenance, not by content" principle the course teaches for tool outputs (17.2) applied at element granularity inside one web page, where the origin boundary (the URL bar) is too coarse. It has a measured utility cost, and a CPU lab is feasible with a toy DOM and script-origin tags.
+- **Evidence of adoption:** none (preprint); no statement of shipping in a product in the abstract.
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-12).
+- **Paper:** https://arxiv.org/abs/2612.15715
+- **Code:** none
+- **Relationship to existing course material:** new topic. Related: `research/accepted/capability-flow-injection-defense.md` (17.2 provenance), `research/deferred/injection-placement-trust-region.md`, `research/deferred/webagent-visual-perturbation.md`, `research/deferred/web-defense-against-agents.md` (opposite direction: site vs agent).
+- **Potential course lesson:** a 16.x/17.2 lab step: a toy page where a third-party script rewrites a price; the agent reads a flattened DOM and buys the wrong item; tag elements with writer origin, filter third-party edits to first-party elements, then measure ASR and benign success and try a first-party-origin bypass.
+- **Confidence:** medium
+- **Recommendation:** monitor; open a deferred topic if the weekly review agrees, with code or a second evaluation as the condition.
+
+### C-20261212-03 · Malicious Python MCP server packages characterised (264 labelled, 86 features) and three MCP scanners measured: Cisco source-code mode 100% recall at 0% specificity, MCP Shield 3.05% recall, Snyk Agent Scan 71.76% recall at 25.97% specificity
+
+- **Class:** B
+- **Date discovered:** 2026-12-12
+- **Date published:** 2026-12-10
+- **Source:** https://arxiv.org/abs/2612.16868
+- **Organization/researchers:** Kim Anh-Do Thi, Amber Bennoui, Thanh M. Truong-Le, Hoang-Ly Nguyen, Thai-Minh Truong, Thanh-Cong Nguyen, Duc-Ly Vu (affiliations not checked); submitted to CODASPY 2027
+- **Category:** supply-chain
+- **What changed:** The first measurement found of how existing MCP security scanners behave on a labelled set of real malicious vs benign MCP server packages, with both recall and specificity reported.
+- **Technical summary:** 264 Python MCP server packages (130 benign, 134 malicious); 86 observable features from source code, program relations, security rules and model-visible metadata. 21 features discriminate under broad criteria, 8 stay robust under sensitivity analysis, 5 rare indicators add evidence; security-sensitive capabilities also occur in benign packages, so an isolated API match does not establish intent. Scanners (four configurations): coverage 77.65–96.97%; Cisco MCP Scanner (source-code configuration) 100% recall / 0% specificity; MCP Shield 3.05% recall; Snyk Agent Scan 71.76% recall / 25.97% specificity. Finding-level review: package-level alerts often do not identify the actual indicator, goal, component or execution sink.
+- **Why it might matter:** A ready-made "what the scanner guarantees / its false-positive cost" example for the supply-chain modules, parallel to the pickle-scanner topic: a scanner that flags everything has perfect recall and no value. It supports the course rule that scanner output is an investigation signal, not a verdict.
+- **Evidence of adoption:** the scanners themselves are vendor/open-source tools in use; the study is a preprint.
+- **Major organizations using it:** none (the study); scanners are from Cisco and Snyk (named in the paper).
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-12); dataset availability not stated in the abstract.
+- **Paper:** https://arxiv.org/abs/2612.16868
+- **Code:** none
+- **Relationship to existing course material:** related to `research/deferred/mcp-tool-poisoning-prevalence.md` (next review 2026-12-13), `research/deferred/pickle-scanner-defense.md` (scanner FP/recall pattern), `research/deferred/mcp-gateway-security.md`, `research/accepted/skill-trust-boundary.md`. Course: `lessons/module-19/lesson-01.md`, `labs/module-19/`, `lessons/module-22/lesson-01.md`, `lessons/module-13/lesson-01.md`.
+- **Potential course lesson:** a 19.x/22.1 exercise: build a tiny feature scanner over a handful of synthetic benign and inert "malicious" MCP servers, report recall and specificity, and show a capability-only rule flagging benign servers.
+- **Confidence:** medium
+- **Recommendation:** monitor; note as evidence at the 2026-12-13 review of mcp-tool-poisoning-prevalence; reconsider if the labelled dataset is released.
+
+### C-20261212-04 · MemCtrl: users' memory-control instructions (Incognito / Forget / Withhold) are not reliably followed by six memory systems or by ChatGPT and Claude, which surface restricted information in 39.4–64.7% of controlled cases on average
+
+- **Class:** B
+- **Date discovered:** 2026-12-12
+- **Date published:** 2026-12-10
+- **Source:** https://arxiv.org/abs/2612.16892
+- **Organization/researchers:** Yao Tong, Jie Zhang, Avital Shafran, Florian Tramèr, Reza Shokri (affiliations not checked)
+- **Category:** privacy/DP
+- **What changed:** A benchmark for whether user instructions about memory are honoured, motivated by real user–ChatGPT conversations in which users ask for information to be removed or disregarded ("Memory Control Instructions").
+- **Technical summary:** Three settings: Incognito (do not store newly disclosed information), Forget (remove stored information), Withhold (temporarily disregard stored information). Six memory systems and two production chatbots evaluated. Author-stated: no system reliably follows all three; high utility consistently comes with low control; ChatGPT and Claude surface restricted information in 39.4–64.7% of controlled cases on average. Failures are traced to different levels of the memory pipeline, with two design guidelines (not detailed in the abstract).
+- **Why it might matter:** It extends the taught "deletion does not erase" result (16.3) from derived state to the user-facing control: the instruction channel itself is unreliable, including on production assistants. Non-adversarial, but it sets the baseline any memory privacy control must beat.
+- **Evidence of adoption:** none (benchmark preprint); production results are a point-in-time measurement.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked on the arXiv page (checked 2026-12-12).
+- **Paper:** https://arxiv.org/abs/2612.16892
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `research/accepted/agent-memory-privacy-erasure.md` (`lessons/module-16/lesson-03.md`, `labs/module-16/erasure/`); related to `research/accepted/trust-zoned-agent-memory.md` (16.2).
+- **Potential course lesson:** a 16.3 lab step: add Incognito/Forget/Withhold instructions to the toy memory agent; measure how often restricted facts resurface when control is prompt-only vs enforced in the memory store.
+- **Confidence:** medium
+- **Recommendation:** monitor; the weekly review may note it as further reading on the accepted topic (no new lesson needed now).
