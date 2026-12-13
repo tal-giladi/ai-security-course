@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2027-01-03
 - **Course change:** none
-- **Candidates:** C-20261007-02, C-20261007-03, C-20261008-06, C-20261021-06, C-20261103-02, C-20261106-08, C-20261107-03, C-20261111-02, C-20261130-01
+- **Candidates:** C-20261007-02, C-20261007-03, C-20261008-06, C-20261021-06, C-20261103-02, C-20261106-08, C-20261107-03, C-20261111-02, C-20261130-01, C-20261208-02, C-20261209-03
 
 ## Summary
 
@@ -21,6 +21,8 @@ A same-week cluster of three structurally different backdoor mechanisms: Persist
 - Scaling activation inversion (C-20261107-03): interpretability method that recovers LoRA backdoor triggers more often than corpus search; no quantified recovery rate in the abstract; detection-side evidence only. Added 2026-11-08.
 - https://arxiv.org/abs/2611.12807 — Suppression is not erasure: projection/Fine-Pruning/ANP/SVD defenses on backdoored LoRA adapters (Qwen2.5 0.5B–7B and others) drop ASR to 0 but rebound to 91.7–100% within one epoch of 5-sample fine-tuning (preprint, no code). Added 2026-11-15.
 - https://arxiv.org/abs/2611.35190 — clean RL amplifies a dormant SFT backdoor (attacker-oracle tool call ~0% → 40–98% in-distribution) on Qwen3-8B and Claude Haiku 4.5; Llama Guard 3 and an LLM auditor miss it (author-stated; no code; internal poison-count inconsistency). A new mechanism (amplification), not a reproduction of PersistBD. Added 2026-12-06.
+- https://arxiv.org/abs/2612.07614 — persistence through clean Think-SFT by data design (CoT justification + distributional inoculation; post-SFT ASR 0.12 → 0.77 → 0.96 on OLMo-3); no code, no defense (C-20261208-02). Added 2026-12-13.
+- https://arxiv.org/abs/2612.10049 — self-activating backdoors: the model watermarks its own outputs and fires once enough self-watermarked content accumulates (coding agents; near-100% ASR, 3 families); no code, no defense (C-20261209-03). Added 2026-12-13.
 
 ## What would change the decision
 
@@ -34,3 +36,4 @@ Independent reproduction of any one mechanism, or a measured defense. The most t
 - 2026-11-15 — WAIT — a measured 'static ASR is not erasure' result for weight-editing backdoor defenses (rebound to 91.7–100% after 5-sample reactivation); single preprint, no code; scheduled review 2026-11-22 unchanged — weekly/2026-W46.md — candidates C-20261111-02
 - 2026-11-22 — WAIT — due; no new evidence this week (no replication, code or adoption found in the week's daily records), so the stated condition is still unmet — next review 2027-01-03 — weekly/2026-W47.md — no new candidate
 - 2026-12-06 — WAIT — new mechanism (post-training as amplifier) from a different group, still no defense with measured cost or code; date unchanged — weekly/2026-W49.md — candidates C-20261130-01
+- 2026-12-13 — WAIT (evidence only, date unchanged) — two more mechanisms from different groups, still no reproduction, code or measured defense — next review 2027-01-03 — weekly/2026-W50.md — candidates C-20261208-02, C-20261209-03

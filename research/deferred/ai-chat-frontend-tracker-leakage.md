@@ -2,7 +2,7 @@
 
 - **Topic ID:** ai-chat-frontend-tracker-leakage
 - **Status:** WAIT
-- **Next review:** 2026-12-13
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261028-01
 
@@ -21,3 +21,4 @@ Publication of the platform list or measurement code, or a second study. Strong 
 ## History
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261028-01
+- 2026-12-13 — WAIT — due; no new evidence in six weeks (no platform list, code or second study); still classic web privacy applied to AI products — next review 2027-01-24 — weekly/2026-W50.md — no new candidate

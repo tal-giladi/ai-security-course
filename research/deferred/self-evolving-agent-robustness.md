@@ -4,7 +4,7 @@
 - **Status:** WAIT
 - **Next review:** 2026-12-27
 - **Course change:** none
-- **Candidates:** C-20261030-05, C-20261031-06
+- **Candidates:** C-20261030-05, C-20261031-06, C-20261208-01
 
 ## Summary
 
@@ -14,6 +14,7 @@ Two code-released results: (1) personal agents that evolve skills or learn by RL
 
 - https://arxiv.org/abs/2610.39122 — Evolve-IPI (Xiao lab), code github.com/SaFo-Lab/Evolve-IPI (not inspected).
 - https://arxiv.org/abs/2610.39840 — Metales & Grabenheinrich, code github.com/Metalesaek/sura-metales (not inspected).
+- https://arxiv.org/abs/2612.07857 — EvoPrivacy (El Yagoubi, Quintero, Al Mallah; C-20261208-01): attacker-free cross-context leakage from self-learned procedures and memory notes (1.7–3.2x policy-denied releases after six generations); label-scoped artifacts filtered before ranking restore the pre-learning baseline, prompt-stated scope removes only 30–64%; preregistered; code linked but not inspected (author-stated). Added 2026-12-13.
 
 ## What would change the decision
 
@@ -22,3 +23,4 @@ Independent replication, or the evolving agent named. A natural future companion
 ## History
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261030-05, C-20261031-06
+- 2026-12-13 — WAIT (evidence only, date unchanged) — a third group and a measured enforcement defense; reviewed on the existing date — next review 2026-12-27 — weekly/2026-W50.md — candidates C-20261208-01

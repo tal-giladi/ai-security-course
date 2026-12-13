@@ -58,3 +58,19 @@
     pressure is a real secondary effect, but the primary risk is the attack surface you just
     created. The mitigations are structural — pin and allowlist the servers, scope each server's
     capabilities, and do not load descriptions you have not reviewed.
+- id: q5
+  question: >-
+    A third-party MCP server you approved last month ships a release that keeps every old call
+    valid but changes its `path` argument from `^/workspace/` to `^/`. Which re-approval policy
+    asks a human about this release without also asking about every description typo fix?
+  options:
+    - Compatibility checking, because the release changes the schema of an existing tool
+    - Pinning the full definition, because any change to the schema changes the hash
+    - Re-approving breaking changes and widenings of declared authority arguments
+    - Scanning the new description for directives, because the change could hide an instruction
+  correct: 2
+  explanation: >-
+    The release is compatible (every old path still matches), so compatibility checking re-binds it
+    silently, yet `path` now reaches the whole file system. A full pin catches it but also prompts
+    for harmless edits, which trains users to click approve. Checking containment on the arguments
+    the approver declared as authority-bearing asks exactly here.

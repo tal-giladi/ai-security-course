@@ -2,7 +2,7 @@
 
 - **Topic ID:** near-target-injection-evaluation
 - **Status:** WAIT
-- **Next review:** 2026-12-13
+- **Next review:** 2027-01-17
 - **Course change:** none
 - **Candidates:** C-20261026-03, C-20261104-06, C-20261106-05
 
@@ -24,3 +24,4 @@ A dataset release or independent replication. If either arrives, cluster with ja
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261026-03
 - 2026-11-08 — WAIT — two benchmark-critique preprints (one with code) strengthen the "benchmarks overstate defense robustness" theme now taught in the 24.1 extension; date unchanged — weekly/2026-W45.md — candidates C-20261104-06, C-20261106-05
+- 2026-12-13 — WAIT — due; no dataset release or replication; still a candidate for a later evaluation-validity cluster with jailbreak-asr-judge-variance — next review 2027-01-17 — weekly/2026-W50.md — no new candidate

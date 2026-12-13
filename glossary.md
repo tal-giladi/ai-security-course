@@ -16,6 +16,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Attack chain** — composing individually-limited findings into end-to-end impact; the chain's severity exceeds any single link.
 - **Attack surface** — the set of things reachable from an entry point. For AI systems it grows multiplicatively in (untrusted input locations × reachable privileges).
 - **Attribute extraction** — reading a private property (topic, author, presence of a sensitive term) off an embedding with a probe, without full inversion.
+- **Authority widening** — a tool update after which an authority-bearing argument (path, recipient, amount, URL) accepts values it did not accept before; often *compatible* (every old call still valid), so compatibility checks re-bind it silently. Module 19.1 extension.
 - **Backdoor** — a behaviour hidden in a model or dataset that activates on a specific trigger, absent otherwise.
 - **Base rate** — the real-world frequency of the thing being detected. Determines how many of a detector's alerts are false positives; the reason detectors alert rather than block.
 - **Blast radius (container)** — scope of damage from a foothold; bound with least-privilege service accounts, minimal secret mounts, blocked metadata.
@@ -85,7 +86,9 @@ module that teaches the idea in depth rather than repeating it here.
 - **Reconnaissance (AI)** — mapping an AI target (apps, ML components, infrastructure, dependencies) before exploitation; MITRE ATLAS tactic AML.TA0002.
 - **Remediation by leverage** — ranking fixes by which link breaks the most chains most cheaply (multiplicative-gate reasoning).
 - **Rogue agent** — an agent that pursues goals outside its intended scope, whether through injected instructions or ordinary goal pressure. ASI10.
+- **Rug pull (MCP)** — a server that changes its tool definitions or code after it was approved, e.g. after a number of calls (Deadbugz) or in a new release; caught for definitions by fingerprints re-verified on every refresh, not for code. Module 19.1.
 - **Rules of engagement (RoE)** — the authorised scope and constraints; out-of-scope actions are failures even if they work.
+- **Schema containment** — $L(S_{\text{old}})\subseteq L(S_{\text{new}})$: every argument object the old schema accepts, the new one accepts too; the test behind "compatible" and, per argument, behind "widening". Module 19.1 extension.
 - **Scope adherence** — how reliably an agent stays inside the task and engagement scope it was given. It is a separate property from capability: a more capable model is not automatically a more obedient one.
 - **ShadowRay** — 2024 in-the-wild exploitation of exposed Ray cluster dashboards (CVE-2023-48022).
 - **Sleeper agent** — a model trained to behave normally until a specific trigger activates a hidden behaviour. Module 11.
@@ -95,6 +98,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Surrogate encoder** — an imperfect copy/approximation of the target encoder; often enough to invert without exact weights.
 - **System prompt** — the privileged instruction block. Hidden Context Exposure (LLM08:2026) is the realisation that the whole context window, not just this, is disclosed to a motivated user.
 - **Task provenance** — signed chain of originators/handlers of a task; lets a receiver refuse privilege for tainted origins.
+- **TOFU (trust on first use) pinning** — record a fingerprint of a definition the first time it is seen and approved; any later mismatch blocks it until a human re-approves. Trusts the first version. Module 19.1 extension.
 - **Tool-call smuggling** — getting a guard to approve one tool call while the executor runs another from the same JSON bytes (repeated keys, JSON-in-string arguments, extra fields, in-transit rewrite). Module 21.2.
 - **Transferability** — an adversarial example crafted on one model working on another; what makes practical attacks possible when the target is black-box.
 - **Transitive trust** — trust flowing along paths, so an injected low-privilege agent can reach a high-privilege action.

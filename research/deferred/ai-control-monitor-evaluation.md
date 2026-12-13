@@ -2,7 +2,7 @@
 
 - **Topic ID:** ai-control-monitor-evaluation
 - **Status:** WAIT
-- **Next review:** 2026-12-13
+- **Next review:** 2027-01-17
 - **Course change:** none
 - **Candidates:** C-20261103-07, C-20261106-06, C-20261127-01
 
@@ -24,3 +24,4 @@ Independent reproduction of the label-leakage result, and a placement decision: 
 
 - 2026-11-08 — WAIT — methodologically strong and code-released, but the course does not yet teach AI-control monitoring and one workshop paper is not enough to build that prerequisite on — weekly/2026-W45.md — candidates C-20261103-07, C-20261106-06
 - 2026-11-29 — WAIT (evidence only, date unchanged) — a third, independent critique, the first on a monitor used in production, makes the 'report your attacker' point concrete; review on the existing date with the placement decision — next review 2026-12-13 — weekly/2026-W48.md — candidates C-20261127-01
+- 2026-12-13 — WAIT — due; no new evidence since 2026-11-29; the course still has no AI-control monitoring lesson to extend, so the placement question stays open — next review 2027-01-17 — weekly/2026-W50.md — no new candidate

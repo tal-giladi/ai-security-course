@@ -5,6 +5,22 @@ bar in [the weekly review protocol](research/PROTOCOL-weekly.md). New material e
 existing lessons and labs; it never replaces them. "No curriculum changes this week" is a normal
 entry.
 
+## 2026-W50 (2026-12-13)
+
+- **Added** an advanced extension to [19.1 · MCP security](lessons/module-19/lesson-01.md):
+  "Tool definitions that change after approval". 19.1 told you to pin servers and re-verify them; this
+  section makes that precise. A server can turn hostile only after a few calls in *your* session
+  (the Deadbugz campaign), so a review in another session never sees it: re-verify fingerprints on
+  every refresh and quarantine changed tools. A release can keep every old call valid and still widen
+  an authority argument (a path prefix, a recipient list, an amount limit): decide re-approval by
+  schema containment over declared authority arguments, which asks far less often than pinning every
+  byte and misses nothing compatibility checking misses. And a changed handler is invisible to any
+  definition pin, so pair pins with a package hash, a no-egress sandbox or 17.2's flow control. Built
+  on the Deadbugz report (vendor, 2026), ETUDE and SchemaCaps (2026 papers, EMERGING), and on TOFU
+  fingerprinting as recommended by the OWASP MCP Top 10 controls (CURRENT). Lab:
+  [Lab 19.1 extension · MCP rug pulls](labs/module-19/rugpull/README.md). One quiz question was added to
+  19.1; nothing existing was changed. Review: [research/weekly/2026-W50.md](research/weekly/2026-W50.md).
+
 ## 2026-W49 (2026-12-06)
 
 - **Added** a new lesson [16.3 · Deletion that does not erase: agent memory lineage and cryptographic erasure](lessons/module-16/lesson-03.md)

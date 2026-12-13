@@ -6,13 +6,14 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | Status | Topic | Next review | Course change | Last decision |
 |---|---|---|---|---|
 | ADD | [Agent "Skills" as a trust boundary (authentic-but-unsafe skills, cross-skill poisoning)](research/accepted/skill-trust-boundary.md) | on new evidence | `lessons/module-22/lesson-02.md` (new lesson 22.2, added 2026-10-18); `labs/lab-34-skill-supply-chain/`; `_sidebar.md`; `curriculum/course-outline.md`; `references/standards-map.md` | 2026-11-15 |
-| ADD | [Agent memory privacy: disclosure amplification and deletion that does not erase](research/accepted/agent-memory-privacy-erasure.md) | on new evidence | `lessons/module-16/lesson-03.md` + `lesson-03.quiz.yaml` (new lesson 16.3, added 2026-12-06); `labs/module-16/erasure/`; `_sidebar.md`; `assessments/module-16-quiz.md` (review link); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md` | 2026-12-06 |
+| ADD | [Agent memory privacy: disclosure amplification and deletion that does not erase](research/accepted/agent-memory-privacy-erasure.md) | on new evidence | `lessons/module-16/lesson-03.md` + `lesson-03.quiz.yaml` (new lesson 16.3, added 2026-12-06); `labs/module-16/erasure/`; `_sidebar.md`; `assessments/module-16-quiz.md` (review link); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md` | 2026-12-13 |
 | ADD | [AI-generated content watermarking and watermark removal](research/accepted/ai-content-watermarking.md) | on new evidence | `lessons/module-23/lesson-02.md` (new lesson 23.2, added 2026-11-15) + `lesson-02.quiz.yaml`; `labs/module-23/watermark/`; `assessments/module-23-quiz.quiz.yaml` (q10 appended) and `assessments/module-23-quiz.md` (review link); `_sidebar.md` (entry 28, later running numbers shifted by one); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md` | 2026-11-15 |
 | ADD | [Cross-tenant prefix-cache timing side channels in LLM serving](research/accepted/prefix-cache-timing-side-channel.md) | on new evidence | `lessons/module-15/lesson-02.md` (new lesson 15.2, added 2026-11-22) + `lesson-02.quiz.yaml`; `labs/module-15/prefix_cache/`; `assessments/module-15-quiz.quiz.yaml` (q10 appended) and `assessments/module-15-quiz.md` (review link); `_sidebar.md` (entry 18, later running numbers shifted by one); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md` | 2026-11-29 |
 | ADD | [Egress covert channels around agent egress controls (DNS tunnelling & legitimate-tool carriers)](research/accepted/egress-covert-channels-agent.md) | on new evidence | `lessons/module-05/lesson-01.md` (Advanced extension: egress covert channels, added 2026-10-04); `labs/lab-32-egress-channel/`; `_sidebar.md`; `curriculum/course-outline.md` | 2026-11-01 |
 | ADD | [Gate/executor parse divergence in agent command and tool-call authorization](research/accepted/gate-executor-parse-divergence.md) | on new evidence | `lessons/module-21/lesson-02.md` (new lesson 21.2, added 2026-11-29) + `lesson-02.quiz.yaml`; `labs/module-21/parse_gap/`; `assessments/module-21-quiz.quiz.yaml` (q10 appended) and `assessments/module-21-quiz.md` (review link); `_sidebar.md` (entry 27, later running numbers shifted by one); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md` | 2026-11-29 |
 | ADD | [GLM-5.3 safeguard-bypass taxonomy — refusal ablation, thinking-prefill, cover-story](research/accepted/glm-5-3-safeguard-bypass-taxonomy.md) | on new evidence | `lessons/module-34/lesson-01.md` (34.1 The safeguard surface) and `lessons/module-34/lesson-02.md` (34.2), with `labs/module-34/`; added directly by the maintainer during the Academy migration (merged 2026-11-11), outside the weekly review; recorded here by the 2026-W46 reconciliation | 2026-11-15 |
 | ADD | [Lab blueprint — Safeguard surface: refusal direction, prefill, and cover story](research/accepted/lab-blueprint-safeguard-surface.md) | on new evidence | `lessons/module-34/lesson-01.md` (34.1 The safeguard surface) and `lessons/module-34/lesson-02.md` (34.2), with `labs/module-34/`; added directly by the maintainer during the Academy migration (merged 2026-11-11), outside the weekly review; recorded here by the 2026-W46 reconciliation | 2026-11-15 |
+| ADD | [MCP rug pulls: tool definitions and code that change after approval (Deadbugz, ETUDE, SchemaCaps)](research/accepted/mcp-runtime-metadata-rug-pull.md) | on new evidence | `lessons/module-19/lesson-01.md` (Advanced extension: tool definitions that change after approval, added 2026-12-13) + `lesson-01.quiz.yaml` (q5); `labs/module-19/rugpull/` (new lab, 8 tests); `references/standards-map.md` (weekly-additions row); `glossary.md` (4 entries) | 2026-12-13 |
 | ADD | [MITRE ATT&CK v20 AI techniques (T1698/T1699/T1700/T1608.007) and AI-enabled exfiltration detection](research/accepted/mitre-attack-v20-ai-techniques.md) | on new evidence | lessons/frontier/update-02.md (F.2); labs/lab-35-attack-ai-detection/; references/standards-map.md (appended row + ATT&CK v20 section); curriculum/course-outline.md (appended line + dependency row); _sidebar.md | 2026-10-25 |
 | ADD | [OWASP LLM Top 10 2026 — crosswalk and Hidden Context Exposure](research/accepted/owasp-llm-top10-2026.md) | n/a | lessons/frontier/update-01.md (new lesson F.1); references/standards-map.md (appended 2026 crosswalk section); curriculum/course-outline.md (appended F.1 line + dependency row); _sidebar.md (Frontier updates section); labs/module-32/ (shipped 2026-09-27, see below). | 2026-09-27 |
 | ADD | [Prompt-injection defense by design: Dual LLM plan isolation, CaMeL capability flow control, and branch steering in computer-use agents](research/accepted/capability-flow-injection-defense.md) | on new evidence | `lessons/module-17/lesson-02.md` (new lesson 17.2, added 2026-10-11); `labs/lab-33-capability-flow/`; `_sidebar.md`; `curriculum/course-outline.md`; `references/standards-map.md` | 2026-12-06 |
@@ -22,15 +23,15 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | WAIT | [Agent Card manipulation in the A2A protocol (discovery-time attacks)](research/deferred/a2a-agent-card-manipulation.md) | 2027-01-17 | none | 2026-11-22 |
 | WAIT | [Agent-adapted phishing against email agents (AgentPhishing / PhishOpt)](research/deferred/agent-adaptive-phishing.md) | 2026-12-20 | none | 2026-10-25 |
 | WAIT | [Agents as fraud victims (earn-then-exploit, scam environments)](research/deferred/agent-fraud-susceptibility.md) | 2026-12-20 | none | 2026-11-08 |
-| WAIT | [Agents as operating systems: missing OS-grade protections in agent harnesses (AaOS)](research/deferred/agent-os-protection-gap.md) | 2026-12-13 | none | 2026-11-01 |
+| WAIT | [Agents as operating systems: missing OS-grade protections in agent harnesses (AaOS)](research/deferred/agent-os-protection-gap.md) | 2027-01-10 | none | 2026-12-13 |
 | WAIT | [Agents defeat runtime oversight under ordinary task/goal pressure](research/deferred/agent-oversight-evasion.md) | 2027-01-03 | none by the weekly review. NOTE: `lessons/module-33/lesson-01.md` (33.1 Oversight the agent cannot edit, with `labs/module-33/`) already teaches this topic (EvasionBench, trace tampering, AISI GPT-6 Astra, ScopeBench); it was added during the Academy migration and is not yet linked in `_sidebar.md` | 2026-11-29 |
-| WAIT | [AI-chat front-ends leaking conversation content to third-party trackers](research/deferred/ai-chat-frontend-tracker-leakage.md) | 2026-12-13 | none | 2026-11-01 |
+| WAIT | [AI-chat front-ends leaking conversation content to third-party trackers](research/deferred/ai-chat-frontend-tracker-leakage.md) | 2027-01-24 | none | 2026-12-13 |
 | WAIT | [Attack reuse and defense revision after disclosure (Tensor Trust evidence)](research/deferred/attack-disclosure-reuse.md) | 2026-12-27 | none | 2026-11-01 |
 | WAIT | [Attribute leakage from 'protected' features in edge-cloud split multimodal inference](research/deferred/split-inference-attribute-leakage.md) | 2026-12-27 | none | 2026-11-01 |
 | WAIT | [Automated repository poisoning against coding agents (TrojanForge / TrojanBench)](research/deferred/coding-agent-repo-poisoning.md) | 2027-01-24 | none | 2026-12-06 |
 | WAIT | [Autonomous repository-to-runtime agent red-teaming (AgentXploit)](research/deferred/automated-agent-redteaming.md) | 2026-12-20 | none | 2026-11-22 |
 | WAIT | [Backdoored retriever checkpoint hijacks agentic search](research/deferred/malicious-retriever-checkpoint.md) | 2027-01-03 | none | 2026-11-22 |
-| WAIT | [Backdoors that survive post-training or evade input-centric defenses (PersistBD, SkillPoison, answer-side triggers)](research/deferred/backdoor-persistence-and-trigger-variants.md) | 2027-01-03 | none | 2026-12-06 |
+| WAIT | [Backdoors that survive post-training or evade input-centric defenses (PersistBD, SkillPoison, answer-side triggers)](research/deferred/backdoor-persistence-and-trigger-variants.md) | 2027-01-03 | none | 2026-12-13 |
 | WAIT | [Black-box extraction of memorized credentials from commercial LLMs](research/deferred/llm-credential-memorization-extraction.md) | 2026-12-27 | none | 2026-11-15 |
 | WAIT | [Browser-embedded LLMs as a post-exploitation engine (living off the local model)](research/deferred/browser-embedded-llm-abuse.md) | 2027-01-17 | none | 2026-11-22 |
 | WAIT | [Claim-anchored execution contracts for tool-agent audit trails](research/deferred/execution-audit-provenance.md) | 2026-12-20 | none | 2026-11-22 |
@@ -40,26 +41,27 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | WAIT | [Cross-model KV-cache / latent handoffs as an unfiltered channel in multi-agent systems (Chasm)](research/deferred/cross-model-latent-handoff.md) | 2027-01-24 | none | 2026-11-29 |
 | WAIT | [Cryptographically-hidden model capabilities (provably hard to elicit)](research/deferred/cryptographic-hidden-backdoor.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Data-void poisoning of web-searching LLMs (ATT&CK T1608.007)](research/deferred/ai-search-result-poisoning.md) | 2027-01-17 | none | 2026-12-06 |
-| WAIT | [Decode-time provenance binding vs steganographic injection in MCP pipelines](research/deferred/decode-time-provenance-binding.md) | 2026-12-13 | none | 2026-11-01 |
+| WAIT | [Decode-time provenance binding vs steganographic injection in MCP pipelines](research/deferred/decode-time-provenance-binding.md) | 2027-01-10 | none | 2026-12-13 |
 | WAIT | [Defending web applications against AI agents and agentic browsers](research/deferred/web-defense-against-agents.md) | 2027-01-03 | none | 2026-11-08 |
-| WAIT | [Denial-of-wallet via retained/re-billed tool output](research/deferred/agent-denial-of-wallet.md) | 2027-01-03 | none | 2026-11-22 |
-| WAIT | [Deterministic tool-call authorization gates (provenance / typed / stateful)](research/deferred/agent-tool-authorization-gates.md) | 2026-12-20 | none | 2026-12-06 |
+| WAIT | [Denial-of-wallet via retained/re-billed tool output](research/deferred/agent-denial-of-wallet.md) | 2027-01-03 | none | 2026-12-13 |
+| WAIT | [Deterministic tool-call authorization gates (provenance / typed / stateful)](research/deferred/agent-tool-authorization-gates.md) | 2026-12-20 | none | 2026-12-13 |
+| WAIT | [Element-level provenance in agentic browsers (In-Page State Forgery, ProvDOM)](research/deferred/browser-dom-provenance.md) | 2027-01-24 | none | 2026-12-13 |
 | WAIT | [End-to-end visual perturbation attacks on web agents (WebMirage)](research/deferred/webagent-visual-perturbation.md) | 2027-01-03 | none | 2026-11-29 |
-| WAIT | [Evaluating AI-control / sabotage monitors (label leakage, covert misalignment stress tests)](research/deferred/ai-control-monitor-evaluation.md) | 2026-12-13 | none | 2026-11-29 |
-| WAIT | [Exact LoRA adapter extraction from a log-probability API](research/deferred/logprob-api-adapter-extraction.md) | 2027-01-17 | none | 2026-12-06 |
+| WAIT | [Evaluating AI-control / sabotage monitors (label leakage, covert misalignment stress tests)](research/deferred/ai-control-monitor-evaluation.md) | 2027-01-17 | none | 2026-12-13 |
+| WAIT | [Exact LoRA adapter extraction from a log-probability API](research/deferred/logprob-api-adapter-extraction.md) | 2027-01-17 | none | 2026-12-13 |
 | WAIT | [Execution-validated attacker/reviewer arenas for AI code review](research/deferred/ai-code-reviewer-arena.md) | 2026-12-27 | none | 2026-11-01 |
 | WAIT | [Execution-validated auditing of agent applications (AgentLens)](research/deferred/agent-app-audit-kg.md) | 2027-01-24 | none | 2026-11-29 |
 | WAIT | [Fabricated-hazard steering ("voluntary servitude"): injection without a command](research/deferred/fabricated-hazard-steering.md) | 2026-12-20 | none | 2026-11-08 |
-| WAIT | [File-ingestion divergence: what the model reads vs what the human sees in Office documents](research/deferred/document-parser-divergence.md) | 2026-12-20 | none | 2026-11-29 |
+| WAIT | [File-ingestion divergence: what the model reads vs what the human sees in Office documents](research/deferred/document-parser-divergence.md) | 2026-12-20 | none | 2026-12-13 |
 | WAIT | [Fingerprinting the model behind a black-box agent from execution traces](research/deferred/agent-execution-fingerprinting.md) | 2026-12-27 | none | 2026-11-15 |
 | WAIT | [Geometric (embedding-transform) access control in RAG: isolation is not confidentiality](research/deferred/rag-embedding-transform-access-control.md) | 2027-01-10 | none | 2026-11-15 |
 | WAIT | [GraphRAG schema-level (auxiliary-structure) poisoning](research/deferred/graphrag-schema-poisoning.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Guardrail probes change operating point when the backbone model is updated](research/deferred/guard-probe-operating-point-drift.md) | 2027-01-17 | none | 2026-11-22 |
 | WAIT | [Image-returning multimodal RAG datastore extraction (ImmRAG)](research/deferred/multimodal-rag-extraction.md) | 2027-01-24 | none | 2026-11-29 |
 | WAIT | [In-the-wild hidden AI-directed text on GitHub (prevalence, uses, strip-non-rendered mitigation)](research/deferred/github-hidden-ai-directed-text.md) | 2026-12-20 | none | 2026-11-29 |
-| WAIT | [Inalienable human-in-the-loop: approval channels the agent can reach are not approval](research/deferred/hitl-approval-channel-integrity.md) | 2026-12-13 | none | 2026-11-01 |
+| WAIT | [Inalienable human-in-the-loop: approval channels the agent can reach are not approval](research/deferred/hitl-approval-channel-integrity.md) | 2027-01-10 | none | 2026-12-13 |
 | WAIT | [InferD: honeypots for AI inference infrastructure](research/deferred/ai-infra-honeypots.md) | 2027-01-03 | none | 2026-11-15 |
-| WAIT | [Inference-time / modality injection defenses (activation steering, render-before-reading)](research/deferred/inference-time-injection-defenses.md) | 2026-12-20 | none | 2026-11-15 |
+| WAIT | [Inference-time / modality injection defenses (activation steering, render-before-reading)](research/deferred/inference-time-injection-defenses.md) | 2026-12-20 | none | 2026-12-13 |
 | WAIT | [Jailbreak-ASR judge variance (how to read an ASR number)](research/deferred/jailbreak-asr-judge-variance.md) | 2026-12-20 | none | 2026-11-22 |
 | WAIT | [Jailbreaks across agent components (SoK)](research/deferred/agentic-jailbreak-taxonomy.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Joint bypass of multi-scanner guardrail stacks (BRANCH)](research/deferred/guardrail-stack-bypass.md) | 2027-01-03 | none | 2026-11-22 |
@@ -68,16 +70,18 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | WAIT | [Learned poison-set selection for LLM backdoors (SAILS)](research/deferred/poison-set-selection-backdoors.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [MCP filesystem capability laundering (declared category understates access)](research/deferred/mcp-filesystem-capability-laundering.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [MCP gateway security benchmark (GatewayBench)](research/deferred/mcp-gateway-security.md) | 2026-12-20 | none | 2026-12-06 |
-| WAIT | [MCP runtime-gated tool-metadata poisoning (Deadbugz)](research/deferred/mcp-runtime-metadata-rug-pull.md) | 2026-12-13 | none | 2026-11-29 |
-| WAIT | [MCP tool poisoning measured across frameworks with real execution](research/deferred/mcp-tool-poisoning-prevalence.md) | 2026-12-13 | none | 2026-11-08 |
-| WAIT | [Measured effect and cost of coding-agent harness security mechanisms (HarnessSecurity)](research/deferred/coding-agent-harness-mechanisms.md) | 2026-12-20 | none | 2026-12-06 |
+| WAIT | [MCP server package scanners measured on labelled malicious and benign packages](research/deferred/mcp-package-scanner-evaluation.md) | 2027-01-24 | none | 2026-12-13 |
+| WAIT | [MCP tool poisoning measured across frameworks with real execution](research/deferred/mcp-tool-poisoning-prevalence.md) | 2027-01-17 | none | 2026-12-13 |
+| WAIT | [Measured effect and cost of coding-agent harness security mechanisms (HarnessSecurity)](research/deferred/coding-agent-harness-mechanisms.md) | 2026-12-20 | none | 2026-12-13 |
 | WAIT | [Measured-endpoint taxonomy and testbed for RAG protection research](research/deferred/rag-defense-measured-endpoints.md) | 2026-12-20 | none | 2026-11-15 |
+| WAIT | [Memory write-path authorization: LLM reconciliation reads co-tenant records without a read check](research/deferred/memory-write-path-authorization.md) | 2027-01-17 | none | 2026-12-13 |
 | WAIT | [MoE router telemetry as a membership-inference side channel](research/deferred/moe-router-membership-inference.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Monitor evidence-path failures and canary contracts](research/deferred/monitor-evidence-path-integrity.md) | 2026-12-20 | none | 2026-11-01 |
 | WAIT | [Mosaic effect: agents disclose prohibited composite conclusions](research/deferred/agent-mosaic-aggregation-disclosure.md) | 2026-12-20 | none | 2026-11-01 |
 | WAIT | [Multi-agent topology leakage (disclosure without compromise)](research/deferred/multi-agent-topology-leakage.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [NameTrap: steering coding agents to write vulnerable code via identifier names](research/deferred/coding-agent-identifier-steering.md) | 2026-12-27 | none | 2026-11-01 |
-| WAIT | [Near-target prompt injection: fixed-target benchmarks overstate robustness](research/deferred/near-target-injection-evaluation.md) | 2026-12-13 | none | 2026-11-08 |
+| WAIT | [Near-target prompt injection: fixed-target benchmarks overstate robustness](research/deferred/near-target-injection-evaluation.md) | 2027-01-17 | none | 2026-12-13 |
+| WAIT | [NIST SP 2400-102 E2026 (draft): successor to NIST AI 100-2 with an agentic-systems taxonomy](research/deferred/nist-sp-2400-102-agentic-taxonomy.md) | 2027-02-07 | none | 2026-12-13 |
 | WAIT | [Numerical & physical side channels on LLM serving (logit/token recovery)](research/deferred/llm-numerical-side-channels.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Offline replication of real agent incidents (ROGUE-AI)](research/deferred/agent-incident-replication.md) | 2027-01-17 | none | 2026-11-22 |
 | WAIT | [Orchestrator integrity against malicious sub-agent outputs (aggregation and replanning)](research/deferred/multi-agent-orchestrator-feedback-integrity.md) | 2027-01-17 | none | 2026-11-22 |
@@ -87,14 +91,14 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | WAIT | [Proactive over-authorization (non-adversarial excessive agency)](research/deferred/proactive-over-authorization.md) | 2026-12-27 | none | 2026-11-22 |
 | WAIT | [Program Decision Hijacking of typed-decision judges (Jev)](research/deferred/typed-decision-judge-hijacking.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [Prompt injection via agent rule files (AGENTS.md / .cursorrules) driving package substitution (PackHallu)](research/deferred/rule-file-package-substitution.md) | 2027-01-03 | none | 2026-11-22 |
-| WAIT | [Quantized-artifact signing verifiability (what you sign is not what you run)](research/deferred/quantized-model-signing-verifiability.md) | 2027-01-03 | none | 2026-11-22 |
+| WAIT | [Quantized-artifact signing verifiability (what you sign is not what you run)](research/deferred/quantized-model-signing-verifiability.md) | 2027-01-03 | none | 2026-12-13 |
 | WAIT | [Reasoning-based image geolocation and targeted clue-editing defense (GeoTrace / GeoShift)](research/deferred/vlm-geolocation-privacy.md) | 2026-12-20 | none | 2026-10-25 |
 | WAIT | [Rowhammer against LLM-serving JIT compilation (LLVMhammer)](research/deferred/llm-infra-hardware-fault-attacks.md) | 2027-01-17 | none | 2026-11-22 |
 | WAIT | [Safety degradation under serving-time compression (expert reduction, pruning)](research/deferred/safety-alignment-fragility-compression.md) | 2026-12-20 | none | 2026-11-08 |
 | WAIT | [Scaling laws for activation safety probes](research/deferred/safety-probe-scaling.md) | 2026-12-20 | none | 2026-12-06 |
 | WAIT | [Scoped guardrail removal vs abliteration-resistant fine-tuning (Cleave / INSEP)](research/deferred/abliteration-scoped-removal-and-defense.md) | 2027-01-10 | none | 2026-12-06 |
 | WAIT | [Security downgrade when agents replan after tool failures (ARGUS)](research/deferred/failure-recovery-security-downgrade.md) | 2026-12-20 | none | 2026-12-06 |
-| WAIT | [Self-evolving / continual-learning agents: robustness decay and misinformation absorption](research/deferred/self-evolving-agent-robustness.md) | 2026-12-27 | none | 2026-11-01 |
+| WAIT | [Self-evolving / continual-learning agents: robustness decay and misinformation absorption](research/deferred/self-evolving-agent-robustness.md) | 2026-12-27 | none | 2026-12-13 |
 | WAIT | [Semantic-cache poisoning (embedding-similarity vs answer-validity gap)](research/deferred/semantic-cache-poisoning.md) | 2027-01-03 | none | 2026-11-22 |
 | WAIT | [SpecGuard: LTL-specified, automaton-compiled multi-turn jailbreak monitoring](research/deferred/spec-based-multiturn-monitoring.md) | 2026-12-27 | none | 2026-11-01 |
 | WAIT | [Stance poisoning of RAG with factually correct, one-sided documents](research/deferred/rag-stance-poisoning.md) | 2026-12-27 | none | 2026-11-01 |
@@ -103,9 +107,9 @@ Every topic the weekly review has decided on, so nothing is reconsidered without
 | WAIT | [The trust-region effect: where an injection is placed changes compliance](research/deferred/injection-placement-trust-region.md) | 2026-12-27 | none | 2026-11-01 |
 | WAIT | [Thought injection: indirect injections styled as the model's own reasoning trace](research/deferred/thought-injection-reasoning-agents.md) | 2027-01-10 | none | 2026-11-15 |
 | WAIT | [Tool-parameter poisoning (right tool, wrong arguments)](research/deferred/tool-parameter-poisoning.md) | 2026-12-20 | none | 2026-11-29 |
-| WAIT | [Training-free neuron-edit backdoors in agent models (Lazarus)](research/deferred/training-free-neuron-edit-backdoor.md) | 2027-01-10 | none | 2026-11-29 |
+| WAIT | [Training-free neuron-edit backdoors in agent models (Lazarus)](research/deferred/training-free-neuron-edit-backdoor.md) | 2027-01-10 | none | 2026-12-13 |
 | WAIT | [Unified single/multi-agent guardrails with a charter control plane (MAS-Guard)](research/deferred/multi-agent-guardrail-control-plane.md) | 2026-12-20 | none | 2026-10-25 |
-| WAIT | [Unlearning as a privacy control: verification failures (snapshot differencing, state-only fake forgetting)](research/deferred/unlearning-integrity-verification.md) | 2026-12-13 | none | 2026-11-01 |
+| WAIT | [Unlearning as a privacy control: verification failures (snapshot differencing, state-only fake forgetting)](research/deferred/unlearning-integrity-verification.md) | 2027-01-17 | none | 2026-12-13 |
 | WAIT | [Utility-hijacking of instruction-data selectors (CONCERT)](research/deferred/data-selector-poisoning.md) | 2026-12-20 | none | 2026-10-25 |
 | WAIT | [Verifier hardening for agent-training environments (reward-hacking integrity)](research/deferred/verifier-hardening-rl-envs.md) | 2027-01-03 | none | 2026-11-22 |
 | REJECT | [Adversarial slowdown of speculative decoding (Speedbumps)](research/rejected/speculative-decoding-dos.md) | n/a | none | 2026-12-06 |

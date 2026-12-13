@@ -2,7 +2,7 @@
 
 - **Topic ID:** hitl-approval-channel-integrity
 - **Status:** WAIT
-- **Next review:** 2026-12-13
+- **Next review:** 2027-01-10
 - **Course change:** none
 - **Candidates:** C-20261028-07
 
@@ -21,3 +21,4 @@ Replication or adoption (a wallet/agent platform requiring out-of-band approval)
 ## History
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261028-07
+- 2026-12-13 — WAIT — due; no replication or platform adoption in six weeks; the result still breaks a taught mitigation, so it keeps a short interval — next review 2027-01-10 — weekly/2026-W50.md — no new candidate
