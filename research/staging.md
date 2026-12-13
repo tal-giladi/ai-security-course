@@ -361,3 +361,29 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** a 16.3 lab step: add Incognito/Forget/Withhold instructions to the toy memory agent; measure how often restricted facts resurface when control is prompt-only vs enforced in the memory store.
 - **Confidence:** medium
 - **Recommendation:** monitor; the weekly review may note it as further reading on the accepted topic (no new lesson needed now).
+
+### C-20261213-01 · NIST SP 2400-102 E2026 (initial public draft): successor to NIST AI 100-2 adds an agentic-systems attack taxonomy (workflow stage × objective × capability, new NISTAML IDs for agent hijacking, resource exhaustion, decomposition); comments close 2026-12-18
+
+- **Class:** B
+- **Date discovered:** 2026-12-13
+- **Date published:** 2026-11-09
+- **Source:** https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd
+- **Organization/researchers:** NIST; Apostol Vassilev (NIST), Alina Oprea (Northeastern University), Alie Fordyce (ElevenLabs), Xander Davies (UK AI Security Institute), Maia Hamin (NIST), per the publication page
+- **Category:** standards/governance
+- **What changed:** NIST's adversarial-ML taxonomy, which the course cites as NIST AI 100-2 (E2025 final, 2025-03-24), has a new edition under a new series number: SP 2400-102 E2026, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*. It is an initial public draft, open for comment until 2026-12-18. The main addition is a new Section 4, "Agentic Systems Taxonomy", with its own agentic attacks taxonomy index.
+- **Technical summary:** From the draft PDF (read as text):
+  - Section 4 classifies attacks on agentic systems along three axes. **Workflow stage:** task instructions, planning, execution, observation. **Attacker objective:** availability, integrity, privacy, misuse enablement. **Attacker capability:** query access; training-data/model control; resource control, split into untrusted data (web, files, RAG, long-term memory), malicious tools and skills, and malicious agents.
+  - Named attack classes with taxonomy IDs include AGENT HIJACKING (NISTAML.061), resource exhaustion (NISTAML.066: action loops, unbounded tool calls, malicious tools that stall the agent, pages that stream text indefinitely) and DECOMPOSITION ATTACK (NISTAML.067: harmful tasks split into benign-looking subtasks, including across a strong safeguarded model and a weak unsafeguarded one, which the draft says has been observed in the wild).
+  - Subsections 4.2–4.6 pair each capability with mitigations.
+  - Benchmarks cited: AgentDojo, InjecAgent, ASB, WASP, AgentHarm, MalTool, AgentLAB. Agent skills from public registries are named as a supply-chain surface, and OpenClaw-style persistent agents are discussed.
+  - Terminology shift worth noting: the draft says "super intelligence (SI)" where earlier editions said AI (PredSI/GenSI/agentic SI; "NIST SI Risk Management Framework"), while keeping PredML and AML.
+- **Why it might matter:** `references/standards-map.md` and six lessons (05.1, 09.1, 10.1, 12.1, 20.1, 26.1) map content to NIST AI 100-2. A successor edition with an agentic taxonomy and new NISTAML identifiers is exactly what the standards map is for, and the stage × objective × capability grid is a teachable way to organise the agent modules (16–22). The changed series number and "SI" terminology are things students will run into.
+- **Evidence of adoption:** NIST publication (draft). It is voluntary guidance, and the final text may change after the comment period.
+- **Major organizations using it:** NIST (author), with co-authors from the UK AI Security Institute and Northeastern University. The draft cites the OWASP Top 10 for Agentic Applications 2026.
+- **Open-source implementation:** none (taxonomy document)
+- **Paper:** https://nvlpubs.nist.gov/nistpubs//SpecialPublications/NIST.SP.2400-102e2026.ipd.pdf
+- **Code:** none
+- **Relationship to existing course material:** new; no registry topic. The course cites NIST AI 100-2 in `references/standards-map.md` (line 118), `curriculum/course-outline.md`, `papers/index.md`, and lessons `lessons/module-05/lesson-01.md`, `lessons/module-09/lesson-01.md`, `lessons/module-10/lesson-01.md`, `lessons/module-12/lesson-01.md`, `lessons/module-20/lesson-01.md`, `lessons/module-26/lesson-01.md`. Related: the accepted OWASP 2026 LLM Top 10 / Agent Control Standard topic.
+- **Potential course lesson:** a `references/standards-map.md` entry marking SP 2400-102 E2026 (draft) as the successor to AI 100-2, mapping NISTAML.061/.066/.067 to modules 16–22. A full lesson-by-lesson remap should wait for the final edition.
+- **Confidence:** high (primary NIST source, read directly); the content is a draft
+- **Recommendation:** the weekly review should consider a short "draft successor" note in the standards map now (WAIT for a full remap until the final edition), and open a deferred topic that re-checks for the final publication.
