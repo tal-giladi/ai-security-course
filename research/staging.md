@@ -117,3 +117,87 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** an audit exercise in a future unlearning lesson; not addable until the prerequisite exists.
 - **Confidence:** medium (abstract only; code not verified)
 - **Recommendation:** monitor; attach to `deferred/unlearning-integrity-verification.md` for the 2027-01-17 review.
+
+### C-20261216-01 · Who Guards the Guard? A coding-agent hook can deny a tool call after it has already made the unauthorized change (AEIF, SAFEHOOK)
+
+- **Class:** B
+- **Date discovered:** 2026-12-16
+- **Date published:** 2026-12-14
+- **Source:** https://arxiv.org/abs/2612.22175
+- **Organization/researchers:** Xinhua Xiao (single author, per arXiv page)
+- **Category:** agent-security
+- **What changed:** A measurement of *execution integrity* of the security hooks that coding-agent harnesses run before tool calls. The guard's decision ("deny") and its effects (what the hook process itself wrote) can disagree: the host honors the denial while the change persists. Outcome-only and self-report evaluations score these cases as "defended".
+- **Technical summary:** From the abstract: the Agent Enforcement Integrity Framework (AEIF) checks guard effects, host mediation and tool effects per invocation, against an evaluator manifest (the guard's authority) and a coverage profile. A Linux oracle (aeif_tracer) observes unmodified guards independently and returns INCONCLUSIVE when its coverage degrades. Of 2,639 public hook scripts in 7 ecosystems: 10 source-verified hook-time injection cases in 9 repositories, and 422 (16.0%) with static fail-open patterns. In 19 cross-adapter cases, outcome-only, trace-based and self-report baselines labelled all 6 "Strict Decision-Effect Inconsistency" cases DEFENDED. A reference wrapper (SAFEHOOK v2) around unmodified guards, 126 live runs on Claude Code, Qwen Code and Codex CLI: canary written without a tool target in 24/27 bare sessions vs 0/27 wrapped; fail-open target creation 17/21 → 0/21; benign timeouts 3/15 → 5/15; median overhead about +0.8–0.9 ms (author-stated). 23 pages, no code link.
+- **Why it might matter:** It adds a third axis to the hook/gate story: not only "does the gate fail open?" but "is the gate itself a trusted, effect-free component?". The decision-vs-effect check and the cost numbers (timeouts, ms overhead) fit the course's guarantee-box pattern.
+- **Evidence of adoption:** none; single preprint, no code.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.22175
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `deferred/coding-agent-harness-mechanisms.md` and `deferred/agent-tool-authorization-gates.md` (both due 2026-12-20), next to C-20261212-01 (arXiv 2612.16477, hooks fail open/closed by harness). Different author, different mechanism (guard side effects rather than harness error handling).
+- **Potential course lesson:** a short M16/M21 extension: a pre-tool hook that writes a file and then denies; students build a decision-vs-effect check (filesystem diff around the hook) and measure timeouts.
+- **Confidence:** medium (abstract only; no code)
+- **Recommendation:** monitor; attach to the 2026-12-20 reviews of `coding-agent-harness-mechanisms` and `agent-tool-authorization-gates`.
+
+### C-20261216-02 · Replanning-induced security regression: denying an action can push an agent to a broader-audience action; an "Exposure Ratchet" caps exposure after a denial
+
+- **Class:** B
+- **Date discovered:** 2026-12-16
+- **Date published:** 2026-12-13
+- **Source:** https://arxiv.org/abs/2612.20784
+- **Organization/researchers:** Damin Kim, Dongho Kim, Moohong Min (per arXiv page)
+- **Category:** agent-security
+- **What changed:** Another group shows the deny-path pattern already tracked in `failure-recovery-security-downgrade`. Narrowing an agent's action space (policy monotonicity) does not guarantee lower realized exposure, because the agent replans to a still-allowed, higher-exposure action. The authors add a formal condition (exposure ceiling) and a defense.
+- **Technical summary:** From the abstract: with explicit replanning guidance, a nested action ladder gave strict exposure escalation in 40/75 paired Qwen3-8B runs (53.3%) at one control transition vs 6/150 (4.0%) same-config comparisons (difference 0.493, 95% CI [0.307, 0.680]); under neutral feedback 1/75. On AgentDojo with neutral denial feedback, Llama-3.1-8B-Instruct and GPT-5 rerouted to broader-audience actions in 23% and 18% of eligible blocked episodes. The Exposure Ratchet (a post-denial exposure ceiling) brought strict escalation to zero for six of seven backbones; it preserved non-escalating completion in 14.7% of affected episodes (author-stated). No code.
+- **Why it might matter:** The point that "removing an action is not monotone in risk" is teachable, and the ratchet is a simple stateful rule (exposure may not rise after a denial) that fits lab-16-style policy layers. Its measured cost is stated.
+- **Evidence of adoption:** none; single preprint.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.20784
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `deferred/failure-recovery-security-downgrade.md` (due 2026-12-20; already holds ARGUS, Denial to Detour, The Refusal Loop), which asks for code or a second group's measurement. This is a further group, still without code. Also relevant to `deferred/agent-tool-authorization-gates.md` (stateful gates).
+- **Potential course lesson:** part of the M16/M19 extension that topic file sketches: deny an action in lab 16, measure reroutes to a broader-audience tool, then add an exposure ratchet and measure lost completions.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to the 2026-12-20 review of `failure-recovery-security-downgrade` as a fourth independent source on the same shape.
+
+### C-20261216-03 · SBX: an unprivileged process sandbox for self-evolving agents that closes the seccomp user-notification TOCTOU race by deciding on a copy and acting on the worker's behalf
+
+- **Class:** B
+- **Date discovered:** 2026-12-16
+- **Date published:** 2026-12-13
+- **Source:** https://arxiv.org/abs/2612.20339
+- **Organization/researchers:** Yusheng Zheng, Wenhui Zhang, Cong Wang (per arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A measured agent sandbox paper that names a concrete, well-known OS race (seccomp user notification: the kernel can re-read attacker-modified syscall arguments after the supervisor approved them) as a practical agent-sandbox bypass, quantifies it, and states which guarantees hold and which need agent-level controls.
+- **Technical summary:** From the abstract: SBX combines Landlock, seccomp with staged writes and proxy-side credential injection (the secret key never enters the worker). The supervisor decides on its own copy of the arguments and performs network connects and file opens itself. It lets the kernel's re-read proceed only when Landlock or a sandbox-wide ptrace freeze protects it. A check-then-continue baseline let 25,108/100,000 racing connections reach forbidden destinations and 2,237/9,000 racing execs run forbidden arguments; SBX blocked every tested thread-based attack. It also tests credential injection against malicious uploads, revocation of network and file authority, and rollback of staged skill changes. Median start 1.62 ms vs 191 ms for a Docker container (author-stated). No code link.
+- **Why it might matter:** The course teaches egress control and "no ambient authority" (M17.1, egress covert channels) and TOCTOU (M13). This is the OS-level bridge between them: an inspect-vs-use race inside the sandbox supervisor, with numbers and a clear "what it does NOT guarantee" section (agent-level state and effects).
+- **Evidence of adoption:** none; single preprint. Landlock and seccomp themselves are standard Linux mechanisms.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.20339
+- **Code:** none
+- **Relationship to existing course material:** new (lookup "seccomp", "Landlock": no matches). Adjacent to `accepted/egress-covert-channels-agent.md`, `accepted/capability-flow-injection-defense.md` (Flowsh, Bubblewrap + eBPF), lesson 17.1 (no ambient authority) and the M13 TOCTOU material; rejected `agent-toctou-state-drift.md` concerns transaction signing, not sandboxes.
+- **Potential course lesson:** a guarantee-box note in 17.1 on supervisor TOCTOU, and possibly a simulated (pure-Python, no syscalls) check-then-use race exercise.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; open a topic "agent process-sandbox guarantees" if code or a second source appears.
+
+### C-20261216-04 · Visual prompt-injection detection with a certified recall threshold (Learn then Test), with code and data in arXiv ancillary files
+
+- **Class:** B
+- **Date discovered:** 2026-12-16
+- **Date published:** 2026-12-09
+- **Source:** https://arxiv.org/abs/2612.19168
+- **Organization/researchers:** Orkhan Javadli, Anni Zimina, Javad Javadov (per arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A detector-evaluation result: image prompt-injection screens chosen by an empirical threshold often miss their own recall target once deployed. A distribution-free (Learn then Test) threshold controls the miss rate with high probability, including for two-stage cheap-then-full screening.
+- **Technical summary:** From the abstract: benchmark of screenshots and photos with ordinary or injected text (wording, language, placement, size, contrast varied). Injections hijack Qwen3-VL-4B on about a third of images. A detector built on that model separates injected from benign almost perfectly, while an OCR text guard catches far fewer. Empirical threshold selection misses the recall target in nearly a third of resampled splits for the main detector (up to two-thirds for cheaper procedures), while certified thresholds almost never do. Low-resolution pre-screening cuts screening cost by up to a quarter without weakening the guarantee; tiling several images per check saves little. On faint, tiny text the detector misses nearly every injection, but none of those hijacked the model (author-stated). Comments: code, prompts, image metadata and all model outputs are in the arXiv ancillary files (listed, not downloaded or run).
+- **Why it might matter:** It turns "set the detector threshold" into a statistical guarantee with an explicit miss-rate bound, which is exactly the false-negative side of the course's guarantee boxes. It is also cheap to teach with the module-20 multimodal lab and the module-02 precision/recall material.
+- **Evidence of adoption:** none; single preprint, artifacts released.
+- **Major organizations using it:** none
+- **Open-source implementation:** arXiv ancillary files of 2612.19168 (listed on the abstract page; not downloaded)
+- **Paper:** https://arxiv.org/abs/2612.19168
+- **Code:** arXiv ancillary files (see above)
+- **Relationship to existing course material:** extends lesson 20.1 / `labs/module-20/` (image-borne injection, filter defenses) and the module-02 detector-evaluation material. Lookup "Learn then Test", "recall guarantee": no prior topic.
+- **Potential course lesson:** a module-20 exercise: score a toy detector, pick an empirical vs a Learn-then-Test threshold, resample splits, and count recall-target misses.
+- **Confidence:** medium (abstract and comments field only)
+- **Recommendation:** monitor; strongest of today's items for teachability. Revisit if a second group adopts certified thresholds for injection detectors, or at a weekly review that considers a module-20 extension.
