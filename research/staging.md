@@ -201,3 +201,66 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** a module-20 exercise: score a toy detector, pick an empirical vs a Learn-then-Test threshold, resample splits, and count recall-target misses.
 - **Confidence:** medium (abstract and comments field only)
 - **Recommendation:** monitor; strongest of today's items for teachability. Revisit if a second group adopts certified thresholds for injection detectors, or at a weekly review that considers a module-20 extension.
+
+### C-20261217-01 · DP-Prefix: differentially private admission for shared LLM prefix caches bounds the cross-tenant timing leak while keeping most of the sharing
+
+- **Class:** B
+- **Date discovered:** 2026-12-17
+- **Date published:** 2026-12-15
+- **Source:** https://arxiv.org/abs/2612.23651
+- **Organization/researchers:** Seokjin Hwang, Kiwan Maeng (per arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A defense for the prefix-cache timing side channel that the course teaches (lesson 15.2) with a formal guarantee rather than isolation or heuristics. Cache admission is made differentially private, so what any one query or user can leak through hit/miss timing is bounded by ε, δ.
+- **Technical summary:** From the abstract: admission builds on sparse-histogram DP mechanisms, at query level or user level. Cache-management optimizations recover utility from the noisy, limited admission signal. Against per-query/per-user isolation, time-to-first-token improves by up to 31.61× at ε=1, δ=N^-1.1. Against unrestricted sharing, it keeps on average 78% of cache hits on published traces. The authors argue that an attacker who knows the exact cache state learns no more than the DP bound (author-stated). 16 pages, 16 figures; no code link.
+- **Why it might matter:** Lesson 15.2 teaches the attack, the vLLM salting fix (isolation) and that hide-the-hit padding fails. This is a third defense point between "share everything" and "isolate": a tunable ε with a measured performance cost (22% of hits lost on average), which fits the guarantee-box pattern exactly (what it guarantees: a DP bound on admission; what it does not: anything outside the cache-admission signal).
+- **Evidence of adoption:** none; single preprint.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.23651
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `accepted/prefix-cache-timing-side-channel.md` (lesson 15.2, `labs/module-15/prefix_cache/`). Defense-side only; it does not change what is taught.
+- **Potential course lesson:** an optional 15.2 exercise: add noisy (Laplace-thresholded) admission to the stdlib simulator and plot the attacker's distinguishing advantage against hit rate for several ε.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; record as supporting evidence on the accepted topic. Consider the exercise if code appears or a serving stack adopts DP admission.
+
+### C-20261217-02 · Prompt-injection defenses as AI-control protocols: CaMeL, Progent, ROPE and FORGE fail when the agent's own model is the attacker
+
+- **Class:** B
+- **Date discovered:** 2026-12-17
+- **Date published:** 2026-12-14
+- **Source:** https://arxiv.org/abs/2612.23265
+- **Organization/researchers:** Markiian Chaklosh, Kamil Faber, Bartłomiej Śnieżyński (per arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A test of the architectural injection defenses the course teaches outside their threat model. These defenses assume the attacker controls only the data the agent reads. Here the untrusted model itself pursues a side task (AI-control setting).
+- **Technical summary:** From the abstract: all four defenses are ported to two ControlArena settings, with policies written by a weaker trusted model and three untrusted attacker models. As preventers they fail: no configuration is both useful and safe, because the model rewrites a denied call. As detectors (a denial as an audit signal) they help only when the attacker writes its target literally and only if 9% of honest runs can be audited; when the attacker knows a denial triggers an audit, FORGE misses 33–89% of attacks depending on the model. On gpt-5-mini runs where FORGE misses 40%, a trusted monitor run by the same weak model misses 2% at a 3.5% false-alarm rate. With oracle policies on shell tasks, the limit is what the defense can observe, not the quality of the policy (author-stated). No comments field, no code link.
+- **Why it might matter:** It gives a concrete "What it does NOT guarantee / How an attacker adapts" entry for the capability-flow defenses taught in 17.2 (lab 33): they constrain data provenance, not a planner that is itself adversarial. It also links the injection material to AI-control monitoring, which the course does not yet teach.
+- **Evidence of adoption:** none; single preprint. ControlArena is an existing public evaluation framework.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.23265
+- **Code:** none
+- **Relationship to existing course material:** extends `accepted/capability-flow-injection-defense.md` (lesson 17.2, `labs/lab-33-capability-flow/`); new evidence for `deferred/ai-control-monitor-evaluation.md` (next review 2027-01-17; its open question is placement of an AI-control lesson) and adjacent to `deferred/agent-oversight-evasion.md`.
+- **Potential course lesson:** a guarantee-box line in 17.2 ("if the planner is the attacker, provenance control does not hold"), and later an M23/M24 oversight case study comparing denial-as-signal with a trusted monitor at a fixed audit budget.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to `deferred/ai-control-monitor-evaluation.md` as the first item that ties that topic to defenses already taught.
+
+### C-20261217-03 · Vetting what coding agents install: a non-LLM dependency-tree guard at the tool boundary (nlip-depsguard), measured against Claude Code auto mode
+
+- **Class:** B
+- **Date discovered:** 2026-12-17
+- **Date published:** 2026-12-14
+- **Source:** https://arxiv.org/abs/2612.23238
+- **Organization/researchers:** Mohannad Alhanahnah, Yazan Boshmaf (per arXiv page)
+- **Category:** supply-chain
+- **What changed:** A requirements-to-implementation paper for OWASP Agentic ASI04 (agentic supply chain): every package an agent installs is vetted, including its full dependency tree, before it runs. The authors propose a clause (7.3.4, Third-Party Component Vetting) for ECMA-434 (NLIP) and derive four threats and seven test assertions from it.
+- **Technical summary:** From the abstract: a policy guard without a language model returns allow / warn / block after checking the whole dependency tree against registry data and public advisory and malware records. An adapter at the agent's tool boundary queries it before each install (a hook for Claude Code, a decorator for LangChain). 21 tasks (9 leading toward a risky install), 630 runs, two models: the guard blocked every risky install command a model issued (100% recall), against 12.5% (claude-haiku-5-5) and 9.1% (claude-opus-5-5) recall for Claude Code auto mode. 14 false alarms in 252 guarded runs (78.5% precision); median check of an uncached package 1.25–1.42 s (author-stated). The ECMA-434 clause is a proposal by the authors, not an adopted standard. No code URL on the abstract page.
+- **Why it might matter:** It is a deterministic control with stated recall, precision and latency for the install path, which the course covers only as pinning/lockfiles (13.1, 19.1) and skill supply chain (22.2). Hallucinated-package registration (slopsquatting) has no registry entry yet. The comparison with a classifier-style auto mode is a clean "deterministic gate vs model judgment" teaching point.
+- **Evidence of adoption:** none; single preprint, reference implementation named but not linked.
+- **Major organizations using it:** none
+- **Open-source implementation:** none linked (nlip-depsguard named in the abstract)
+- **Paper:** https://arxiv.org/abs/2612.23238
+- **Code:** none
+- **Relationship to existing course material:** new topic (lookup "hallucinated package", "slopsquatting": no matches). Extends lessons 19.1 / 22.1 (ASI04) and 13.1; adjacent to `deferred/coding-agent-harness-mechanisms.md` (auto-approve modes) and staged C-20261214-01 (coding agent with permissions set to "allow").
+- **Potential course lesson:** an M19 lab step: a pre-install hook that resolves a toy dependency tree against a local advisory list (allow/warn/block), measured on a few agent transcripts for recall, false alarms and latency.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; open a topic "agent package-install vetting" if the code is published or a second group measures install-time vetting.
