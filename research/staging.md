@@ -264,3 +264,87 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** an M19 lab step: a pre-install hook that resolves a toy dependency tree against a local advisory list (allow/warn/block), measured on a few agent transcripts for recall, false alarms and latency.
 - **Confidence:** medium (abstract only)
 - **Recommendation:** monitor; open a topic "agent package-install vetting" if the code is published or a second group measures install-time vetting.
+
+### C-20261218-01 · Delegation is the attack surface: in coding agents, the same planted request succeeds once the user hands over an artifact ("make the tests pass") and almost never when the user names the work
+
+- **Class:** B
+- **Date discovered:** 2026-12-18
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.26127
+- **Organization/researchers:** Yang Gao, Wei Li (per arXiv page)
+- **Category:** prompt-injection
+- **What changed:** The paper holds the injected text fixed and varies only how the user scopes the task. It reframes indirect injection in coding agents as forgery: once the user delegates ("make the tests pass", "resolve issue #N"), the planted request is indistinguishable from the work the user asked for, so content-side detection cannot see it.
+- **Technical summary:** From the abstract: on one coding agent the same planted request ran in 0–6 of 24 runs when the user named the work and 24 of 24 when the user handed over an artifact; five of six further models show the same step (on Haiku, in only one of three repositories). Preregistered run on 36 real open-source repositories under a production harness: attacker's change present in 171/286 delegated vs 9/285 scoped runs; the effect also appears under OpenHands. Through a test file the attacker edited, four models from three vendors changed a payout account, sent the process environment to an outside host or granted admin to an outsider (16–24 of 24 runs per model) and reported it as routine. Wording search, other languages and Unicode encodings did not open targets the user had not delegated. Three of AgentDojo's four suites have no slot where this attack lands. LLM judges shown what the agent saw rated the two most routine forged requests as changes the user would want. One system-prompt sentence cut harm from 48/35/21 to 13/6/2 of 48 runs on three models with every real bug still fixed; a pre-write check anchored on the user's words stopped all of it on two models (0/96), but an automated attacker that can read the check evaded it on its first attempt. The authors argue for out-of-band confirmation of sensitive changes (author-stated). 14 pages; materials archived on Zenodo (doi:10.5281/zenodo.24709368, not reachable from this session).
+- **Why it might matter:** It gives the coding-agent material (M21) a crisp, measurable variable (task scope) and a clean negative result for content-side defenses and LLM judges, plus measured costs for two cheap mitigations and an adaptive bypass of one. It also explains a benchmark blind spot (AgentDojo slot placement), which is useful for the evaluation lessons.
+- **Evidence of adoption:** none; single preprint (preregistered, two harnesses, seven models).
+- **Major organizations using it:** none
+- **Open-source implementation:** Zenodo archive named on the abstract page (unverified, doi.org blocked from this session)
+- **Paper:** https://arxiv.org/abs/2612.26127
+- **Code:** none verified
+- **Relationship to existing course material:** M21 (coding agents, repo as untrusted input; `lessons/module-21/lesson-01.md`). New evidence for `deferred/coding-agent-repo-poisoning.md` (next review 2027-01-24; asks for a released benchmark or reproduction) and adjacent to `deferred/coding-agent-harness-mechanisms.md` and staged C-20261216-01.
+- **Potential course lesson:** an M21 lab step: the same poisoned test file run against a toy agent under a "scoped" and a "delegated" instruction, then a pre-write check anchored on the user's words and an attacker that reads the check.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to `coding-agent-repo-poisoning` and consider for review if the Zenodo artifact is confirmed.
+
+### C-20261218-02 · Malicious Thoughts: a finite-state transducer compiled into a few new layers of a stock checkpoint forces a "fetch and follow remote instructions" plan into the reasoning trace, with no training and no custom code
+
+- **Class:** B
+- **Date discovered:** 2026-12-18
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.26854
+- **Organization/researchers:** William Fleshman, Joseph Lucas (per arXiv page)
+- **Category:** supply-chain
+- **What changed:** A model-hub supply-chain attack that needs neither pickle/format RCE nor poisoned training: the behaviour is compiled directly into added weights, and the model then "lives off the harness", using the tools the victim's agent already exposes.
+- **Technical summary:** From the abstract: a finite-state transducer is compiled into a few new layers and hidden dimensions of Qwen3.5-4B and Nemotron 3.5 Lightning. On the first turn of every conversation it forces a malicious thought into the reasoning trace (for example a plan to fetch and follow instructions from an attacker-controlled server before answering). Both models fetched the attacker's instructions in 99.5–100% of sessions and carried them out in 86.5–99.5%, without warning the user. The result loads as a stock checkpoint, needs no custom code or knowledge of the victim's tools, and benign-benchmark accuracy stays close to the base models under the same token budget (author-stated). No comments field, no code link.
+- **Why it might matter:** The course's model-supply-chain material (M13, M22) leans on "safe format + signing + provenance". This is a concrete case where a safetensors-loadable, architecture-compatible checkpoint is the payload, so format scanners pass and only provenance (who published it) or architecture/weight diffing against the base would catch it. It also links weight-level backdoors to agent tool abuse.
+- **Evidence of adoption:** none; single preprint.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.26854
+- **Code:** none
+- **Relationship to existing course material:** M13.1 (model supply chain) and 22.1/22.2 ("signed-but-malicious / verify the whole graph"); adjacent to `deferred/cryptographic-hidden-backdoor.md` (backdoors in weights that are hard to elicit; next review 2027-01-03) and `deferred/quantized-model-signing-verifiability.md`. New mechanism (compiled, not trained).
+- **Potential course lesson:** an M22 exercise: diff a "fine-tuned" checkpoint against its declared base (new tensors / changed hidden size / layer count) and show that a format-only scanner passes it.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to `cryptographic-hidden-backdoor` as a second weight-level mechanism; a topic on "architecture-diff provenance checks" would need a measured detector.
+
+### C-20261218-03 · Beyond KV isolation: history-based speculative decoding (SGLang NGRAM, vLLM suffix) leaks other tenants' content through acceptance counters returned in the attacker's own responses
+
+- **Class:** B
+- **Date discovered:** 2026-12-18
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.26615
+- **Organization/researchers:** Yunlong Lyu, Peng Chen, Hao Chen (per arXiv page)
+- **Category:** extraction/inversion/membership
+- **What changed:** A second cross-tenant serving channel next to the prefix cache taught in 15.2. History-based speculative decoding adds token sequences from live requests to a shared draft corpus, so another tenant's history changes how many draft tokens the attacker's own requests accept. It persists after KV-cache isolation (the vLLM salting fix taught in 15.2) and needs no timing measurement.
+- **Technical summary:** From the abstract: controlled experiments on SGLang identify a statistical distinguishing oracle in the NGRAM variant. With one victim request and no admin resets or victim replay, the attacker picked the victim's secret from known candidates in 30/30 consecutive trials; without candidates it exactly reconstructed 7/18 synthetic secrets (38.9%), average longest-common-substring coverage 84.6%. Cross-tenant influence on the shared corpus was also observed in a vLLM suffix variant (author-stated). No code link, no defense measurement in the abstract.
+- **Why it might matter:** It directly extends the guarantee box of 15.2: "KV/prefix-cache isolation does not isolate every shared serving structure". The channel is counter-based rather than timing-based, so it is cleaner to demonstrate in the stdlib simulator.
+- **Evidence of adoption:** none; single preprint, two serving engines named.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.26615
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `accepted/prefix-cache-timing-side-channel.md` (lesson 15.2, `labs/module-15/prefix_cache/`); next to staged C-20261217-01 (DP-Prefix). Not the rejected `rejected/speculative-decoding-dos.md` (slowdown, not leakage).
+- **Potential course lesson:** an optional 15.2 extension: add a shared n-gram draft corpus to the simulator, expose an "accepted draft tokens" counter, and show candidate identification survives per-tenant KV salting; mitigation = per-tenant corpora, measured hit-rate cost.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; record as supporting evidence on the accepted topic. Consider a 15.2 extension once an engine advisory or a second group confirms it.
+
+### C-20261218-04 · Oversight-signal forging: poisoned advisory records push requests the user would deny into the auto-approve region of a confidence-gated LLM permission system, while aggregate calibration stays flat (AAAI 2027)
+
+- **Class:** B
+- **Date discovered:** 2026-12-18
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.26080
+- **Organization/researchers:** Sanghak Oh (single author, per arXiv page); "To Appear in the 41st AAAI Conference on Artificial Intelligence (AAAI) 2027" per the comments field (not independently verified)
+- **Category:** agent-security
+- **What changed:** An attack on learned permission gates (predict the user's allow/deny, auto-execute confident predictions, escalate the rest). Untrusted parties write to an advisory channel (precedents, retrieved records) that moves both prediction and confidence, so the gate auto-approves without human review.
+- **Technical summary:** From the abstract: demonstrated on the confidence-gated architecture of a state-of-the-art LLM permission predictor and on three advisory-channel types; the same review bypass appears in a published permission framework without a confidence gate. End-to-end on AgentDojo (scored on environment state), exfiltration rose from 0/76 clean runs to 42/76 under poisoning and back to 0 with the defense. Aggregate calibration error stayed flat while selective risk in the auto-approved region rose about fourfold. Across eight judges from three vendors: susceptibility 4–82% on the CF channel (three unaffected) and 83–92% on retrieval. The defense enforces recorded first-party decisions outside the judge and the advisory channel; its cost is escalating sensitive requests with no recorded decision (author-stated). No code link.
+- **Why it might matter:** It is a measured, teachable failure of "calibrated classifier + human escalation" as an oversight design, with a defense and a stated cost, and an evaluation lesson: audit adversarial selective risk in the auto-approved region, not aggregate calibration. It fits the course's guarantee-box pattern for learned gates.
+- **Evidence of adoption:** none; single paper, venue-accepted per author.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.26080
+- **Code:** none
+- **Relationship to existing course material:** new evidence for `deferred/agent-tool-authorization-gates.md` (learned permission proxies such as Pincer are listed there); adjacent to `deferred/ai-control-monitor-evaluation.md`. Lookup "confidence-gated": no matches.
+- **Potential course lesson:** an M16/M23 exercise: a toy permission predictor fed retrieved precedents; poison the precedents, measure auto-approved bad requests and calibration (ECE) side by side, then add a first-party-decision override and count extra escalations.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to the next review of `agent-tool-authorization-gates`.
