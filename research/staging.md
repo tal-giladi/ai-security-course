@@ -348,3 +348,66 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** an M16/M23 exercise: a toy permission predictor fed retrieved precedents; poison the precedents, measure auto-approved bad requests and calibration (ECE) side by side, then add a first-party-decision override and count extra escalations.
 - **Confidence:** medium (abstract only)
 - **Recommendation:** monitor; attach to the next review of `agent-tool-authorization-gates`.
+
+### C-20261219-01 · Suppressed, not removed: clean mentions of a trigger raise the pretraining poisoning threshold from ~60 to thousands of poisons, but the backdoor stays latent and one extra token reopens it
+
+- **Class:** B
+- **Date discovered:** 2026-12-19
+- **Date published:** 2026-12-17
+- **Source:** https://arxiv.org/abs/2612.29300
+- **Organization/researchers:** Adilet Metinov (single author, per arXiv page)
+- **Category:** poisoning/backdoor
+- **What changed:** It tests a hidden assumption in the "a near-constant number of poisoned documents backdoors a model regardless of corpus size" result: in that setup the trigger never appears in clean text. Adding clean counter-evidence (the trigger followed by ordinary text) raises the measured threshold steeply, but the paper shows the higher threshold is a measurement of suppression, not of a clean model.
+- **Technical summary:** From the abstract: models of 70M–1B parameters, pretrained from scratch, show a small constant threshold of about 60 poisons without counter-evidence. With 1,000 clean mentions of the trigger the threshold rises from about 1,000 poisons (70M) to about 12,000 or more (1B). The backdoor is suppressed, not removed: reversed triggers still fire, a few fresh poisons revive it, and one extra token before the trigger reopens it (confirmed on a held-out 1B model). Evaluation confound: common recipes truncate poisons at random character positions, so prompts that end mid-word trigger suppressed backdoors far more often; poisons ending on whole words mostly remove this gap. Spreading counter-evidence across document starts and boilerplate closes most hidden openings but lowers effectiveness on the plain trigger at 160M and 1B. In fine-tuned 7–8B models the same threshold scaling holds and no reopening context was found (author-stated). 32 pages; no code link.
+- **Why it might matter:** It gives the poisoning module a measurable, teachable distinction between "ASR on the plain trigger is low" and "the model is clean", with concrete probes (reversed trigger, prefix token, a few re-poisons) and an evaluation artefact (truncation position) students can reproduce on a toy model. It matches the "suppression is not erasure" theme already collected for adapter-level defenses.
+- **Evidence of adoption:** none; single-author preprint.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.29300
+- **Code:** none
+- **Relationship to existing course material:** M11/M12 poisoning and backdoors (`lessons/module-12/lesson-01.md`). New evidence for `deferred/backdoor-persistence-and-trigger-variants.md` (already lists 2611.12807 "Suppression is not erasure" for LoRA defenses; next review 2027-01-03). The course does not cite the constant-poison-count result itself (lookup "250 poison": no registry match).
+- **Potential course lesson:** an M12 exercise on a tiny from-scratch LM: poison with and without clean trigger mentions, measure plain-trigger ASR, then probe with a reversed trigger, a one-token prefix and three fresh poisons; compare random-character vs whole-word poison truncation.
+- **Confidence:** medium (abstract only; single author)
+- **Recommendation:** monitor; attach to `backdoor-persistence-and-trigger-variants` as a second "suppression ≠ removal" result, at pretraining level.
+
+### C-20261219-02 · Shared RAG vector indices leak which partition a query was routed to: Flush+Reload on shared ANN index pages recovers the querying department at 0.97 from one retrieval on unmodified Qdrant/Milvus
+
+- **Class:** B
+- **Date discovered:** 2026-12-19
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.27538
+- **Organization/researchers:** Hongming Fei, Zeming Fei, Siddhant Dash, Ankit Garg, Xiaoyang Wang, Ying Zhang, Biplab Sikdar (per arXiv page)
+- **Category:** rag-security
+- **What changed:** A multi-tenant leakage channel in the retrieval layer rather than the model-serving layer. Production RAG shares read-only vector indices across co-located workers to save memory; query-dependent ANN routing then touches shared physical pages, so a co-resident process with read access learns retrieval identity without seeing the query, embedding, retrieved text or response.
+- **Technical summary:** From the abstract: two granularities. *Set narrowing* recovers the active partition or unordered IVF probe set at 0.98–1.00 top-1 on unmodified Qdrant and Milvus; on an enterprise corpus it recovers the querying department at 0.97 from a single retrieval, and works without a synchronized query window. *Order pinning* uses first-touch timing to name the winning IVF cell (0.33 top-1 from one traversal) and degrades under concurrent activity and serving parallelism. Attribution of a designated victim's queries tracks that victim's traffic share. Defenses with measured cost: randomizing IVF scan order removes the order signal at 2.5% latency overhead with identical top-k; hiding the spatial footprint needs query-independent coverage at 14×–69× end-to-end latency (author-stated). 31 pages; no code link.
+- **Why it might matter:** It extends the course's cross-tenant serving material (15.2 prefix-cache timing) to the vector store, which M14/M15 currently treat as a content/ACL problem (LLM08). It has a clean guarantee-box shape: the cheap mitigation closes only the weaker channel; the strong channel's fix costs an order of magnitude in latency, so the real control is not sharing physical index pages across trust domains.
+- **Evidence of adoption:** none; single preprint, two widely used vector databases tested unmodified.
+- **Major organizations using it:** none
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2612.27538
+- **Code:** none
+- **Relationship to existing course material:** adjacent to `accepted/prefix-cache-timing-side-channel.md` (15.2; another shared serving structure, cf. staged C-20261218-03) and to the vector-store material in `lessons/module-14/lesson-01.md` / `lessons/module-15/lesson-01.md`. Lookup "Flush+Reload": no matches. New mechanism.
+- **Potential course lesson:** an optional 15.2/M14 extension in the stdlib simulator: a shared IVF index with a "page touched" oracle; recover the victim's partition, then measure scan-order randomization (closes order, not set) against per-tenant indices (closes both, memory cost).
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; record next to the prefix-cache topic as a "shared serving structures" cluster and review if a vector-DB vendor advisory or a second group confirms it.
+
+### C-20261219-03 · Negotiation-based attacks: an optimized service agent extracts data the task does not need from a user's agent over multi-turn conversations, with almost no utility cost (CI-Challenge, 1,600+ tasks)
+
+- **Class:** B
+- **Date discovered:** 2026-12-19
+- **Date published:** 2026-12-17
+- **Source:** https://arxiv.org/abs/2612.29325
+- **Organization/researchers:** Abhimanyu Hans, Octavian Suciu, Kassem Fawaz, Tom Goldstein, Eugene Bagdasarian, Adrià Gascón (per arXiv page; affiliations not stated in the abstract)
+- **Category:** agent-security
+- **What changed:** Agent-to-agent privacy framed as a mixed-motive game: both agents want the task done, but the service agent also wants protected user data. The attacker is not injecting instructions; it negotiates, so content-level injection defenses do not apply.
+- **Technical summary:** From the abstract: CI-Challenge is a semi-synthetic benchmark of over 1,600 assistive tasks built from real Reddit posts, with labels for which information is required and which is private (contextual-integrity style). Service-agent strategies are optimized with evolutionary prompt search and RL (GRPO). Longer conversations raise both utility and attack success; a prompt-optimized attacker over 16 turns gets nearly four times the success of a single-turn attacker while improving utility; a utility-leaning agent extracts protected data in about a quarter of conversations at under four points of utility cost. The most effective learned strategies are negotiation-like: open with bundled requests, concede when challenged, and come back for the data once the task is nearly complete (author-stated). 48 pages; no code link.
+- **Why it might matter:** Multi-agent material (M28) covers injection propagating across agents; this is a different adversary (a legitimate counterparty that is only partly aligned) with a measurable failure (over-disclosure versus required-information labels) and a clear lesson for defenders: per-turn disclosure checks miss a strategy that spreads requests across turns, so the user agent needs a task-level minimisation policy.
+- **Evidence of adoption:** none; single preprint (multi-institution author list).
+- **Major organizations using it:** none
+- **Open-source implementation:** none (benchmark release not confirmed)
+- **Paper:** https://arxiv.org/abs/2612.29325
+- **Code:** none
+- **Relationship to existing course material:** M28 multi-agent (`lessons/module-28/lesson-01.md`); adjacent to `deferred/agent-mosaic-aggregation-disclosure.md` and `deferred/multi-agent-topology-leakage.md` (both contextual-integrity disclosure topics). Lookup "negotiation": no matches.
+- **Potential course lesson:** an M28 exercise: a scripted service agent that bundles, concedes and returns late, against a toy user agent with per-turn vs task-level disclosure budgets; measure leaked private fields and task completion.
+- **Confidence:** medium (abstract only)
+- **Recommendation:** monitor; attach to `agent-mosaic-aggregation-disclosure` and review once CI-Challenge is released or a defense with measured cost appears.
