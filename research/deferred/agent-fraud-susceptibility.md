@@ -2,7 +2,7 @@
 
 - **Topic ID:** agent-fraud-susceptibility
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-31
 - **Course change:** none
 - **Candidates:** C-20261103-01, C-20261105-03
 
@@ -22,3 +22,4 @@ Independent replication of either result, or a defense with measured utility cos
 ## History
 
 - 2026-11-08 — WAIT — two single-group preprints (one with code); moderate effect sizes; no measured defense — weekly/2026-W45.md — candidates C-20261103-01, C-20261105-03
+- 2026-12-20 — WAIT — due; no replication of either result and no measured defense — next review 2027-01-31 — weekly/2026-W51.md — candidates none (due review)

@@ -2,7 +2,7 @@
 
 - **Topic ID:** fabricated-hazard-steering
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-31
 - **Course change:** none
 - **Candidates:** C-20261104-02
 
@@ -21,3 +21,4 @@ Released code or an independent reproduction, and an adaptive evaluation of the 
 ## History
 
 - 2026-11-08 — WAIT — peer-reviewed (NeurIPS main track) and mechanism-distinct, but five days old, single group, no code, and the defense is untested against adaptive attackers; cited as EMERGING in the 24.1 extension — weekly/2026-W45.md — candidates C-20261104-02
+- 2026-12-20 — WAIT — due; no code, reproduction or adaptive evaluation of the corroboration defense — next review 2027-01-31 — weekly/2026-W51.md — candidates none (due review)

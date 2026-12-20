@@ -5,6 +5,22 @@ bar in [the weekly review protocol](research/PROTOCOL-weekly.md). New material e
 existing lessons and labs; it never replaces them. "No curriculum changes this week" is a normal
 entry.
 
+## 2026-W51 (2026-12-20)
+
+- **Added** a new lesson [16.4 · When the agent routes around a "no": denials, failures and recovery as an attack surface](lessons/module-16/lesson-04.md)
+  to Module 16 (agent attack surface). 16.1's policy layer decides one call at a time. This lesson
+  shows what a replanning agent does *after* a failure or a denial. It finishes "redact, then upload"
+  without the redactor. It follows a denial hint to another tool with the same effect. It copies the
+  value a refusal named into a payment to the wrong party. And when a narrower share is denied, it
+  picks a broader audience. You reproduce all four, then build the controls that hold: protection
+  receipts bound to the exact bytes, effect-level denial memory (the exposure ratchet) and a
+  trusted-side check before a refusal names anything. You also measure why stripping hints or growing
+  a denylist only shrinks the bypass rate. Built on four 2026 preprints from unrelated groups (ARGUS,
+  Denial to Detour, The Refusal Loop, Exposure Ratchet; EMERGING, with public-harness reproductions in
+  Codex CLI and Gemini CLI) and on CWE-636 / CWE-209 (FOUNDATIONAL). Lab:
+  [Lab 16.4 · Denial detours](labs/module-16/detour/README.md). Nothing existing was changed.
+  Review: [research/weekly/2026-W51.md](research/weekly/2026-W51.md).
+
 ## 2026-W50 (2026-12-13)
 
 - **Added** an advanced extension to [19.1 · MCP security](lessons/module-19/lesson-01.md):

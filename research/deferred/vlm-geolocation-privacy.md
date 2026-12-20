@@ -2,7 +2,7 @@
 
 - **Topic ID:** vlm-geolocation-privacy
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-02-07
 - **Course change:** none
 - **Candidates:** C-20261023-04
 
@@ -21,3 +21,4 @@ Code and a quantified quality/utility cost; then an M20 extension.
 ## History
 
 - 2026-10-25 — WAIT — new M20 sub-topic with a paired defense, but no code and unquantified cost — weekly/2026-W43.md — candidates C-20261023-04
+- 2026-12-20 — WAIT — due; no code and no quantified utility cost — next review 2027-02-07 — weekly/2026-W51.md — candidates none (due review)

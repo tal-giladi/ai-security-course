@@ -2,7 +2,7 @@
 
 - **Topic ID:** mcp-gateway-security
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-17
 - **Course change:** none
 - **Candidates:** C-20261020-02, C-20261106-02, C-20261205-01
 
@@ -26,3 +26,4 @@ Read the full per-gateway security results and confirm a code/data release; then
 - 2026-10-25 — WAIT — a real gap (gateways) but the concrete security findings could not be read and nothing is released — weekly/2026-W43.md — candidates C-20261020-02
 - 2026-11-08 — WAIT — named-tool bypass claim added; date unchanged — weekly/2026-W45.md — candidates C-20261106-02
 - 2026-12-06 — WAIT — due; the first per-gateway security results with an artifact arrived (OverReach, object-level over-reach = BOLA on MCP gateways) plus a second group on the same shape (MICE); BOLA is foundational and 02.2 already teaches the cross-tenant ownership check, so the delta is gateway-specific; the artifact needs checking and the budget went to 16.3; review pulled to 2026-12-20 as a 19.1 extension candidate — weekly/2026-W49.md — candidates C-20261205-01
+- 2026-12-20 — WAIT — due; OverReach artifact not run and per-gateway results unchanged; 19.1 received an extension last week, so a gateway section waits for the artifact check — next review 2027-01-17 — weekly/2026-W51.md — candidates none (due review)

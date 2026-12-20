@@ -2,7 +2,7 @@
 
 - **Topic ID:** rag-text-vector-integrity
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-31
 - **Course change:** none
 - **Candidates:** C-20261106-04
 
@@ -21,3 +21,4 @@ A located, working code release or replication; then a 14.1/22.1 lab extension (
 ## History
 
 - 2026-11-08 — WAIT — careful single preprint; repository not located — weekly/2026-W45.md — candidates C-20261106-04
+- 2026-12-20 — WAIT — due; repository still not located — next review 2027-01-31 — weekly/2026-W51.md — candidates none (due review)

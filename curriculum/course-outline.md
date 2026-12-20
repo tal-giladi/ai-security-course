@@ -214,6 +214,17 @@ Only as much classical security as AI security requires — no generic pentest c
   M16; depends on M16.2, M16.1, M15.1. Layer: Foundational (cryptographic erase, NIST SP 800-88r2;
   puncturable PRFs) → Current (FORGETMENOT post-deletion leakage in five commercial assistants) →
   Emerging (AfterDeleteBench, LinEra, 2026 preprints). Lab: `labs/module-16/erasure`.
+- **16.4 When the agent routes around a "no": denials, failures and recovery as an attack surface**
+  (added 2026-12-20) — a replanning agent reads a failure or a denial as an observation: recovery
+  that skips a failed protection step (ARGUS), a denial hint that names a detour to the same effect
+  (Denial to Detour), a refusal that names the permitted value (The Refusal Loop), and escalation to a
+  broader audience after a narrower action is denied (Exposure Ratchet); fixes: protection receipts
+  $\text{HMAC}_K(\text{SHA-256}(m))$ checked at the sink, effect-level denial memory (per-data exposure
+  ceiling), trusted-side value check before a refusal names anything; $P_{\text{bypass}} = p^j$ for a
+  tool denylist vs 0 for an effect rule; measured bypasses, wrong executions, lost completions and
+  per-call cost. New lesson in M16; depends on M16.1, M05.1, M13.1. Layer: Foundational (CWE-636 failing
+  open, CWE-209 revealing errors) → Current (hint-driven bypass on public harness stacks) → Emerging
+  (four 2026 preprints). Lab: `labs/module-16/detour`.
 
 ---
 
@@ -258,6 +269,7 @@ Only as much classical security as AI security requires — no generic pentest c
 | 15.2 Shared prefix caches as a cross-tenant side channel | M15.1, M12.1 | Current (scheduler-shift result: Emerging) | `labs/module-15/prefix_cache` |
 | 21.2 One call, two readings: gate/executor parse divergence | M21.1, M17.1, M01.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-21/parse_gap` |
 | 16.3 Deletion that does not erase: agent memory lineage and cryptographic erasure | M16.2, M16.1, M15.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-16/erasure` |
+| 16.4 When the agent routes around a "no": denials, failures and recovery as an attack surface | M16.1, M05.1, M13.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-16/detour` |
 
 *"sibling"* = provided by the LLM Research Engineer course; see `prerequisite-map.md`.
 

@@ -2,7 +2,7 @@
 
 - **Topic ID:** tool-parameter-poisoning
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261104-05, C-20261123-02
 
@@ -23,3 +23,4 @@ Benchmark/code release or replication; then a 17.1/17.2 extension (capability fl
 
 - 2026-11-08 — WAIT — one preprint, own benchmark, no release — weekly/2026-W45.md — candidates C-20261104-05
 - 2026-11-29 — WAIT (evidence only, date unchanged) — a second group shows argument-level tool-description poisoning as an optimization that evades description filters; no code or numbers yet; supports argument-level controls (taught in 17.2) over description scanning — next review 2026-12-20 — weekly/2026-W48.md — candidates C-20261123-02
+- 2026-12-20 — WAIT — due; no benchmark/code release or replication — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

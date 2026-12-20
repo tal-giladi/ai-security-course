@@ -2,7 +2,7 @@
 
 - **Topic ID:** github-hidden-ai-directed-text
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261124-01
 
@@ -29,3 +29,4 @@ link to.
 ## History
 
 - 2026-11-29 — WAIT — real base rates for indirect injection on a surface the labs model, with a cheap measured mitigation and a new teaching point (legitimate hidden control channels are spoofable); single group, replay on only five models, released artefacts unverified — weekly/2026-W48.md — candidates C-20261124-01
+- 2026-12-20 — WAIT — due; dataset/detector release still unverified, no second measurement — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

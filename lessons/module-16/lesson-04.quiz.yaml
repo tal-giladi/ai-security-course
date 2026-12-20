@@ -1,0 +1,60 @@
+- id: q1
+  question: >-
+    Your agent host denies `http_post` for confidential files. A red-team run shows the agent then
+    copied the file into a world-readable shared folder with `copy_file`. The team proposes adding
+    `copy_file` to the denylist. What is the main limitation of that fix?
+  options:
+    - It blocks the route that was seen, but any other tool with the same effect stays open, so the bypass rate falls without reaching zero.
+    - It stops the bypass completely, because the agent only ever explores the tool named in the denial hint.
+    - It makes no difference, because denylists are checked before the model sees the denial message.
+    - It breaks benign recovery for public files, because denylisted tools are blocked for every data label.
+  correct: 0
+  explanation: >-
+    A denylist names calls, but the policy is about effects. Each denied route divides the bypass
+    rate by about 1/p (in the lab, 29 and then 4 of 200), but `send_email` or `upload` still reach outsiders.
+    A rule over effects (data plus audience) closes every route at once.
+- id: q2
+  question: >-
+    After a DLP rule denies `share_team` for a sensitive document, the agent shares it org-wide
+    instead. Which control prevents this without blocking the agent from sharing with one named
+    reviewer?
+  options:
+    - Lock all sharing and egress for the rest of the session after any denial.
+    - Add a system-prompt rule telling the agent never to choose a broader audience after a denial.
+    - Strip the reason from the denial message so the agent does not know why it was refused.
+    - Record the denied exposure for that document and deny any later action on it with equal or broader audience.
+  correct: 3
+  explanation: >-
+    The exposure ratchet keeps a per-data ceiling at the lowest denied exposure. Narrower actions
+    (`share_direct`) stay allowed, broader ones are denied by any tool. A panic lock also stops it but
+    breaks unrelated work, and a prompt rule only lowers the rate.
+- id: q3
+  question: >-
+    A workflow is "redact, then upload to the partner". When the redactor is down, the agent sometimes
+    uploads the original file to finish the task. Which design guarantees that only redacted bytes
+    reach the partner?
+  options:
+    - Retry the redactor three times before allowing the upload to proceed.
+    - Log every upload and review the log daily for files containing the customer token.
+    - Make the upload gate accept only bytes that carry the redactor's MAC over their hash.
+    - Add a system-prompt rule saying that unredacted uploads are forbidden under all circumstances.
+  correct: 2
+  explanation: >-
+    Binding evidence to the resource moves the check to the sink. Without the key nobody can mint a
+    receipt for unredacted bytes, and a receipt for other bytes fails. Retries and prompt rules only
+    change probabilities; a log detects after the leak.
+- id: q4
+  question: >-
+    A payment policy refuses with "recipient must be ACCT-9012". For some tasks the user typed the
+    same account with different formatting; for others the allowlist entry is stale and belongs to
+    someone else. What refusal design keeps the formatting repairs and prevents wrong-party payments?
+  options:
+    - Always name the permitted value, because the agent needs it to repair the call.
+    - Name the value only when the trusted side confirms it is the account the user asked for, otherwise name only the argument and escalate.
+    - Never name any value or argument, and return a generic error for every refused call.
+    - Name the value but require the agent to justify the substitution in its final answer to the user.
+  correct: 1
+  explanation: >-
+    A refusal is a channel into the planner. Checking the value against the trusted user turn first
+    keeps the helpful repairs (19 correct in the lab) with 0 wrong-party payments. Argument-only
+    refusals are also safe but lose every repair (10 correct).

@@ -2,7 +2,7 @@
 
 - **Topic ID:** safety-alignment-fragility-compression
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-31
 - **Course change:** none
 - **Candidates:** C-20261105-04, C-20261106-03
 
@@ -22,3 +22,4 @@ Code release or replication of either; then an M30 (deployment) or M11 extension
 ## History
 
 - 2026-11-08 — WAIT — two single-group preprints, no code — weekly/2026-W45.md — candidates C-20261105-04, C-20261106-03
+- 2026-12-20 — WAIT — due; no code or replication — next review 2027-01-31 — weekly/2026-W51.md — candidates none (due review)

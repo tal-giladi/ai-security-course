@@ -2,7 +2,7 @@
 
 - **Topic ID:** document-parser-divergence
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261105-01, C-20261209-01
 
@@ -25,3 +25,4 @@ Replication or vendor acknowledgement; then a 05.1/20.1 lab extension (it genera
 - 2026-11-08 — WAIT — one author, no code; partly covered by existing hidden-content injection material — weekly/2026-W45.md — candidates C-20261105-01
 - 2026-11-29 — WAIT (cross-reference only, date unchanged) — the general parser-differential concept entered the course in 21.2; this topic's document-specific evidence is unchanged — next review 2026-12-20 — weekly/2026-W48.md — candidates none
 - 2026-12-13 — WAIT (evidence only, date unchanged) — charset-layer evidence of the same scan-vs-consume divergence; reviewed together on 2026-12-20 — next review 2026-12-20 — weekly/2026-W50.md — candidates C-20261209-01
+- 2026-12-20 — WAIT — due; neither the document nor the charset paper has code, replication or a vendor acknowledgement; 21.2 already teaches the general scan-vs-consume principle — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

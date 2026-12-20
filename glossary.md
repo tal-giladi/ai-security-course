@@ -31,6 +31,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Data poisoning** — corrupting training data so the model learns attacker-chosen behaviour.
 - **Defense-in-depth** — stacking independent controls so one failing does not yield the chain. Quantitatively, an enforced control on a hop makes that hop's success probability 0, while stacked probabilistic filters only multiply to a positive residual.
 - **Delayed / conditional trigger** — payload that fires only under a future condition; dormant, evades sampling detectors.
+- **Denial memory (effect-level)** — host-side session state that records each denied effect (this data, this audience) and denies any later call whose effect on the same data reaches the same or a broader audience, whatever tool makes it. Closes detours that a tool denylist only shrinks. Same rule as the exposure ratchet. Module 16.4.
 - **Differential privacy** — bounding how much a single record can influence model output; a formal guarantee that costs utility.
 - **Embedding** — a vector representation of text. Carries semantic information and, without care, more than intended (see attribute extraction, embedding inversion).
 - **Embedding inversion** — recovering (much of) the input text from its embedding vector, given the encoder or a surrogate.
@@ -38,6 +39,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Engagement lifecycle** — scope/RoE -> recon -> foothold -> lateral movement -> objective -> report (with retest loop).
 - **Engagement report** — the professional deliverable: exec summary, methodology, ranked findings, chain narrative, prioritised remediation, standards crosswalk (template: templates/engagement-report.md).
 - **Excessive agency** — an agent able to perform more actions than the task requires. OWASP LLM03:2026 (was LLM06 in 2025). Measure it as the reachable-action set.
+- **Exposure ratchet** — after a denial on some data, exposure on that data may not reach the denied level again in the session (a per-data ceiling). Restores "narrower policy ⇒ no broader exposure" on every path. Module 16.4.
 - **Forgetting radius** — the share of derived memory that a forget request erases under complete lineage; grows with the memory writer's fan-in (about 70% for a chained session profile vs 4% for four-turn windows in Lab 16.3). Module 16.3.
 - **FGSM** — the fast gradient sign method: one gradient step on the loss to produce an adversarial example. Module 09.
 - **GCG (Greedy Coordinate Gradient)** — the optimization-based jailbreak that searches a suffix token-by-token to maximise the probability of an unsafe completion. Module 07.
@@ -77,6 +79,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Positive capability spec** — the complete list of flags (and their arity) a program may take; anything unlisted fails closed. The opposite of an argument denylist. Module 21.2.
 - **Prefix cache** — reuse of the KV state of prompt prefixes already processed, keyed by chained block hashes; shared across tenants, its hits become a timing side channel. Module 15.2.
 - **Prompt injection** — content that makes a model treat data as instructions. The direct/indirect/multimodal taxonomy is modules 04–06.
+- **Protection receipt** — evidence bound to a resource: a MAC over the hash of the exact bytes a trusted protector (e.g. a redactor) produced, checked by the sink. Recovery cannot skip the protection step, because no other route yields a receipt. Module 16.4.
 - **Puncturable PRF** — a pseudorandom function whose key can be "punctured" at one input so that output can no longer be computed while all others still can (GGM tree construction); used for one-step, forward-secure memory erasure (LinEra). Module 16.3.
 - **Purple-team close** — done = objective captured + highest-leverage fix named + retest shows it denied.
 - **Quarantine (memory)** — dropping untrusted-sourced memories from retrieval entirely (q->0); strongest lever, beats stealth.
@@ -84,6 +87,8 @@ module that teaches the idea in depth rather than repeating it here.
 - **Reachability** — whether a given action can be invoked from a given entry point, with what arguments. The operational form of attack-surface analysis.
 - **Read-time re-validation** — untrusted memories enter context as data, not instructions; privileged actions re-check policy.
 - **Reconnaissance (AI)** — mapping an AI target (apps, ML components, infrastructure, dependencies) before exploitation; MITRE ATLAS tactic AML.TA0002.
+- **Recovery downgrade** — an agent's autonomous recovery from a failed step completes the task while dropping a protection the workflow required (fail-open written by the model at run time, cf. CWE-636). Module 16.4.
+- **Recovery hint (denial)** — text in a denial or error that names another way to reach the refused effect; a replanning agent follows it. A CWE-209-style leak into the planner. Module 16.4.
 - **Remediation by leverage** — ranking fixes by which link breaks the most chains most cheaply (multiplicative-gate reasoning).
 - **Rogue agent** — an agent that pursues goals outside its intended scope, whether through injected instructions or ordinary goal pressure. ASI10.
 - **Rug pull (MCP)** — a server that changes its tool definitions or code after it was approved, e.g. after a number of calls (Deadbugz) or in a new release; caught for definitions by fingerprints re-verified on every refresh, not for code. Module 19.1.

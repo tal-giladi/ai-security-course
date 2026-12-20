@@ -2,7 +2,7 @@
 
 - **Topic ID:** rag-defense-measured-endpoints
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261023-07, C-20261027-10, C-20261103-08, C-20261107-01, C-20261113-04
 
@@ -28,3 +28,4 @@ Locate and verify the released testbed; the adaptive-vs-verbatim result could be
 - 2026-11-01 — WAIT — benchmark-construction artifact evidence strengthens the case for teaching measured endpoints, but the scope question is unchanged; keep scheduled review — weekly/2026-W44.md — candidates C-20261027-10
 - 2026-11-08 — WAIT — two measurement/defense preprints added; date unchanged — weekly/2026-W45.md — candidates C-20261103-08, C-20261107-01
 - 2026-11-15 — WAIT — a defense-cost data point: the two strongest retrieval-time defenses stop one fabricated article but fall to an adaptive bypass and cost 29% of clean decisions; single preprint, no code; review date unchanged — weekly/2026-W46.md — candidates C-20261113-04
+- 2026-12-20 — WAIT — due; released testbed still not located — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

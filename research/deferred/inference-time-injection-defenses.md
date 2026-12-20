@@ -2,7 +2,7 @@
 
 - **Topic ID:** inference-time-injection-defenses
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20260930-01, C-20260930-02, C-20261026-07, C-20261027-03, C-20261031-03, C-20261103-06, C-20261106-01, C-20261209-02
 
@@ -38,3 +38,4 @@ CounterSteer also needs model-internals access the course's toy shim may need to
 - 2026-11-08 — WAIT — two single-preprint data points; due 2026-11-15 as scheduled — weekly/2026-W45.md — candidates C-20261103-06, C-20261106-01
 - 2026-11-15 — WAIT — due today; no replication or code for CounterSteer, SEAL or SPILLWAY; note that Render Before Reading is already taught as 20.2 (in the course), so a future ADD here concerns activation steering or sanitization only — weekly/2026-W46.md — candidates none (due review)
 - 2026-12-13 — WAIT (evidence only, date unchanged) — a conceptual second sighting without code; weigh at the 2026-12-20 review — next review 2026-12-20 — weekly/2026-W50.md — candidates C-20261209-02
+- 2026-12-20 — WAIT — due; two sightings of residual-direction removal, neither with code or an adaptive attack — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

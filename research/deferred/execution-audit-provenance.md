@@ -2,7 +2,7 @@
 
 - **Topic ID:** execution-audit-provenance
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-24
 - **Course change:** none
 - **Candidates:** C-20261003-02, C-20261008-04, C-20261023-02, C-20261030-08, C-20261120-02
 
@@ -37,3 +37,4 @@ Released code or independent reproduction. Candidate for an M19/M22 provenance l
 - 2026-11-01 — WAIT — mechanism-distinct multi-agent addition to the provenance cluster with code; single author, own baselines; keep scheduled review — weekly/2026-W44.md — candidates C-20261030-08
 - 2026-11-15 — WAIT — due today; no independent reproduction of the claim-anchored contract appeared this week; AgentTriage and PCM have code but are not reproductions — weekly/2026-W46.md — candidates none (due review)
 - 2026-11-22 — WAIT — another single-preprint audit design without code; date unchanged — next review 2026-12-20 — weekly/2026-W47.md — candidates C-20261120-02
+- 2026-12-20 — WAIT — due; no independent reproduction of any audit design — next review 2027-01-24 — weekly/2026-W51.md — candidates none (due review)

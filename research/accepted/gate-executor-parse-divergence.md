@@ -4,7 +4,7 @@
 - **Status:** ADD
 - **Next review:** on new evidence
 - **Course change:** `lessons/module-21/lesson-02.md` (new lesson 21.2, added 2026-11-29) + `lesson-02.quiz.yaml`; `labs/module-21/parse_gap/`; `assessments/module-21-quiz.quiz.yaml` (q10 appended) and `assessments/module-21-quiz.md` (review link); `_sidebar.md` (entry 27, later running numbers shifted by one); `curriculum/course-outline.md`; `references/standards-map.md`; `glossary.md`
-- **Candidates:** C-20261125-01
+- **Candidates:** C-20261125-01, C-20261215-02
 
 ## Summary
 
@@ -23,6 +23,7 @@ parsed, schema-projected tool call sealed to its call id).
 - Gemini CLI 2025 allowlist bypass (Tracebit; fixed in v0.1.14, July 2025): the check compared the start of a command string with the allowlist. Seen only in secondary coverage via search (TechRadar, IT Pro, SC World); tracebit.com was not reachable from this session, so not verified directly. Distinct from GHSA-wpqr-6v78-jr5g (2026, `--yolo` ignored the allowlist).
 - https://github.com/BishopFox/json-interop-vuln-labs — companion labs for Bishop Fox's "An Exploration of JSON Interoperability Vulnerabilities" (repeated-key precedence, number handling, key collisions; 49 parsers per PortSwigger's coverage). Repo page fetched 2026-11-29; the blog itself was not reachable. FOUNDATIONAL.
 - RFC 8259 §4 (duplicate names "SHOULD be unique"; implementations differ). Standard text; rfc-editor.org not reachable from this session, cited from the stable standard.
+- https://arxiv.org/abs/2612.17987 — CallDiff (single author; C-20261215-02): serving-layer tool-call parsers (SGLang and others) drop or mangle calls before a whole-turn authorization gate sees them; total fail-closed recognizer proposed (author-stated, no code, no advisory). A third instance of the 21.2 mechanism at the serving layer. Added 2026-12-20.
 
 ## What would change the decision
 
@@ -34,3 +35,4 @@ sealed tool calls in a major agent framework or MCP SDK.
 ## History
 
 - 2026-11-29 — ADD — a mechanism, not a model weakness: two independent 2026 preprints converge on guard/executor parser differentials with parse-once fixes and measured cost, on top of a vendor-fixed production CVE (Claude Code CVE-2025-54795) and a long-established web-security foundation (request smuggling, JSON interoperability); a genuine delta over 21.1's allowlist exercise; new lesson 21.2 with a stdlib simulator lab — weekly/2026-W48.md — candidates C-20261125-01
+- 2026-12-20 — ADD (evidence only, no course change) — serving-parser instance of parse divergence; upgrade to a 21.2 note if an SGLang/vLLM advisory or fix appears — weekly/2026-W51.md — candidates C-20261215-02

@@ -2,7 +2,7 @@
 
 - **Topic ID:** safety-probe-scaling
 - **Status:** WAIT
-- **Next review:** 2026-12-20
+- **Next review:** 2027-01-31
 - **Course change:** none
 - **Candidates:** C-20261023-08, C-20261102-01, C-20261201-02
 
@@ -25,3 +25,4 @@ Code/datasets or replication; the course has no probe-monitoring lesson yet, so 
 - 2026-10-25 — WAIT — methodology for a monitoring technique the course does not yet teach; single preprint — weekly/2026-W43.md — candidates C-20261023-08
 - 2026-11-08 — WAIT — weak single-author evidence added; date unchanged — weekly/2026-W45.md — candidates C-20261102-01
 - 2026-12-06 — WAIT — deployment-shaped probe with full cost numbers but vendor-only and never adaptively attacked; the M23 placement decision for probe monitoring is still open; date unchanged — weekly/2026-W49.md — candidates C-20261201-02
+- 2026-12-20 — WAIT — due; no adaptive attack on the vendor probe; the M23 placement decision is still open — next review 2027-01-31 — weekly/2026-W51.md — candidates none (due review)
