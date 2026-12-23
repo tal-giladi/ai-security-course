@@ -68,3 +68,66 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** M19/M22 lab step: generate package names from a local model and check them against a local registry snapshot. Measure the hallucination rate and feed it to the pre-install gate.
 - **Confidence:** medium
 - **Recommendation:** monitor; add as evidence to `agent-package-install-vetting` at its next review.
+
+### C-20261223-01 · Recalibrating prompt-injection guards from unlabelled traffic: FPR guarantees under shift and poisoning
+
+- **Class:** B
+- **Date discovered:** 2026-12-23
+- **Date published:** 2026-12-18
+- **Source:** https://arxiv.org/abs/2612.31553
+- **Organization/researchers:** Mahyar Mahmoudi, Tieming Liu
+- **Category:** defense/guardrail
+- **What changed:** The paper tests whether a guard's shipped false-positive target (e.g. 1% FPR from split conformal calibration) survives deployment. It shows that it does not, and gives a label-free recalibration rule with a proof, plus a matching impossibility result for evasion.
+- **Technical summary:** Leave-one-source-out study over 11 populations from 10 public datasets (about 18,000 prompts, emails and jailbreaks), four detectors from TF-IDF to a deployed DeBERTa guard, and ten threshold rules. Pooled conformal thresholds meet 1% in distribution but block 35–66% of unseen role-play prompts. PAC and Mondrian calibration do not close the gap, and weighted conformal misses its target in 18% of settings. Calibrating on the operator's own unlabelled traffic at level $\alpha(1-\bar{\pi})$, with $\bar{\pi}$ an upper bound on the attack share, kept FPR at or below target in all 960 tested settings. The guarantee decays with time (one guard's FPR rose from 5% to 54% over three quarters). Under poisoning, the adjusted level bounds false-positive flooding. For evasion the authors prove that no label-free rule resists it: an attacker supplying 0.75% of the sample disables the guard, and reviewing the 100 highest-scored items restores resistance up to a 20% attacker share (author-stated). "Code and aggregate results are public" per the abstract, but no repository link appears on the abstract page.
+- **Why it might matter:** It is a stronger version of two deferred topics' asks: an independent group showing operating-point drift on a deployed guard classifier (`guard-probe-operating-point-drift`), and conformal threshold guarantees applied to injection detectors (`certified-detector-thresholds`). It also adds an attacker who poisons the calibration sample, which turns threshold selection into a purple-team exercise with a stated security parameter (the review budget).
+- **Evidence of adoption:** none beyond the paper.
+- **Major organizations using it:** none known. The "deployed DeBERTa guard" is evaluated as a target, not an adopter.
+- **Open-source implementation:** claimed in the abstract; no link found on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.31553
+- **Code:** none linked
+- **Relationship to existing course material:** `deferred/guard-probe-operating-point-drift.md` (WAIT, next review 2027-01-17); `deferred/certified-detector-thresholds.md` (WAIT, next review 2027-01-24); `accepted/prompt-injection-detector-over-defense.md`; 23.1/24.1 operating-point evaluation. Lookups "recalibrat" and "conformal": only those two deferred files.
+- **Potential course lesson:** 24.1 extension: calibrate a toy guard's threshold on unlabelled traffic at $\alpha(1-\bar{\pi})$, measure FPR under source shift, then poison the calibration sample (flooding versus evasion) and measure how many top-scored items a reviewer must check.
+- **Confidence:** medium
+- **Recommendation:** monitor; attach as evidence to both deferred topics and consider reviewing them together (this may meet the "second group" condition of `guard-probe-operating-point-drift` once code is confirmed).
+
+### C-20261223-02 · PhantomMail: instruction-free hidden text and impostor replies mislead LLM email assistants
+
+- **Class:** B
+- **Date discovered:** 2026-12-23
+- **Date published:** 2026-12-19
+- **Source:** https://arxiv.org/abs/2612.32569
+- **Organization/researchers:** Mengxiao Wang, Nitesh Saxena
+- **Category:** prompt-injection
+- **What changed:** The paper measures a gap in email connectors, not in models: connectors pass the model text that the user's mail client does not display. Two attacks carry no instruction at all (a false fact in invisible HTML, and an outsider's reply placed in a colleague's thread), so injection detectors do not see them.
+- **Technical summary:** Every commercial Gmail connector tested and 82% of 51 open-source connectors pass non-displayed text to the model. GPT-, Claude- and Gemini-based assistants followed an injected instruction in 1 of 21 runs but reported a hidden meeting change as fact in 18. Asked for payment details, three models returned the attacker's bank account, link or phone number from hidden search-snippet text in 91 of 96 replays. With real delivery, the Gemini-based assistant took an outsider's reply for the colleague's message in 3 of 3 runs and saved a draft confirmation to the outsider. Prompt-injection detectors flagged none of the attack emails. Passing only the text the mail client displays removed every hiding method tested (all author-stated). The proposed fixes are "pass only what the user sees" and setting the reply address outside the model.
+- **Why it might matter:** It is a measured case for the course's point that instruction detection misses data-level steering (false facts as data, cf. lab-36 trust-zoned memory), and it applies the rendered-versus-raw mitigation from `github-hidden-ai-directed-text` to a second, high-value channel with a measured effect.
+- **Evidence of adoption:** none; commercial connectors are measured targets.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.32569
+- **Code:** none
+- **Relationship to existing course material:** `deferred/github-hidden-ai-directed-text.md` (strip-non-rendered mitigation; its "what would change" asks for a second measurement); `deferred/document-parser-divergence.md`; `accepted/gate-executor-parse-divergence.md` (21.2, two readings of the same bytes); `accepted/trust-zoned-agent-memory.md` (false facts as LOW-zone data); `accepted/owasp-llm-top10-2026.md` (Hidden Context Exposure). Lookup "PhantomMail": no match.
+- **Potential course lesson:** 05.1 / 21.2 extension lab: a mock connector that passes raw HTML versus displayed text, instruction-free false-fact emails, a detector that flags none of them, and the displayed-text filter with its false-positive cost on benign newsletters.
+- **Confidence:** medium
+- **Recommendation:** monitor; attach as evidence to `github-hidden-ai-directed-text` at its 2027-01-24 review (second channel for the same mitigation).
+
+### C-20261223-03 · Recovery-aware prompt injection: harm placed where cleanup cannot reach (AgentDojo extension)
+
+- **Class:** B
+- **Date discovered:** 2026-12-23
+- **Date published:** 2026-12-19
+- **Source:** https://arxiv.org/abs/2612.31782
+- **Organization/researchers:** S M Asif Hossain, Ruksat Khan Shayoni (accepted at the AAAI 2027 Workshop "LLM Agents Under Threat in Cyberspace" per the arXiv comment)
+- **Category:** agent-security
+- **What changed:** It evaluates the "detect, then recover" layer that deployments rely on (clear the conversation, self-repair, undo logged tool calls, snapshot restore) against an attacker who plans for the cleanup.
+- **Technical summary:** 40 recovery-aware injection tasks added to AgentDojo, each paired with a naive twin, plus three persistent-state tools and a clock advance so latent effects fire after recovery. Placement strategies: dormant scheduled effects, re-infection carriers, hijacked remediation, and effects outside the user's own state. Across three models, full snapshot restore still leaves harm for 24–34% of successful attacks, and recovery-aware attacks keep 5–13 points more harm than their naive twins under every strategy. Most of the harm that survives trace-based undo is compensable or irreversible. A persistence audit (diff user state, trace each change to its origin, quarantine re-infection carriers) lowers residual harm from 47% to 38% while undoing fewer legitimate changes (author-stated). The defense is measured and modest.
+- **Why it might matter:** It adds the recovery step to the purple-team cycle the course teaches (attack → detect → mitigate → retest): a mitigation that resets visible state may not remove an attacker's persistence. It pairs with the memory-persistence material in M16 and the incident-replication topic.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none known.
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.31782
+- **Code:** none
+- **Relationship to existing course material:** `accepted/failure-recovery-security-downgrade.md` (16.4, a different property: the denial/failure path during the task, not post-compromise cleanup); `deferred/agent-incident-replication.md`; `accepted/trust-zoned-agent-memory.md` and 16.2 (persistence); `deferred/unlearning-integrity-verification.md` (snapshot differencing, a different domain). Lookups "recovery-aware" and "survives recovery": no matches.
+- **Potential course lesson:** 16.x lab step: after a successful injection in the toy agent, run snapshot restore and undo, then advance a clock to fire a planted scheduled effect. Implement the state-diff persistence audit and measure residual harm versus legitimate changes undone.
+- **Confidence:** medium
+- **Recommendation:** monitor; review with `agent-incident-replication` if code or a second group appears.
