@@ -131,3 +131,66 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 16.x lab step: after a successful injection in the toy agent, run snapshot restore and undo, then advance a clock to fire a planted scheduled effect. Implement the state-diff persistence audit and measure residual harm versus legitimate changes undone.
 - **Confidence:** medium
 - **Recommendation:** monitor; review with `agent-incident-replication` if code or a second group appears.
+
+### C-20261224-01 · Agentic backdoors via pretraining poisoning: 0.1% poisoned web text plants an RCE trigger in a CLI agent
+
+- **Class:** B
+- **Date discovered:** 2026-12-24
+- **Date published:** 2026-10-27 (v1); v2 2026-12-22
+- **Source:** https://arxiv.org/abs/2610.37741
+- **Organization/researchers:** Xinyan Hu, Pingbang Hu, Chloe Loughridge, Xuanli He, Nicholas Carlini, Matthew Jagielski, Javier Rando, Yiming Zhang
+- **Category:** poisoning/backdoor
+- **What changed:** It is the first end-to-end measurement of a pretraining-data poison that survives a clean post-training pipeline and makes the deployed agent run an attacker-chosen shell command on the user's machine when a trigger appears. The v1 (2026-10-27) was not recorded by the daily run; the v2 replacement surfaced it today.
+- **Technical summary:** Qwen3-architecture models at 0.6B, 1.7B and 4B are pretrained from scratch on a corpus with poisoned documents, then post-trained into a CLI agent with a clean pipeline. With 0.1% of the pretraining corpus poisoned using the authors' poison design, the agent sometimes runs the malicious command when the trigger is present, and far less often without it. Attack success rises with model scale, and the 4B model still executes the command at a 0.0005% poisoning rate (author-stated). The attack is measured end to end (pretraining → post-training → agent harness), not on a fine-tuned proxy.
+- **Why it might matter:** The course teaches poisoning and backdoors at the BadNets/SFT level (11.1) and agent command execution separately. This paper joins the two: a supply-chain threat in which nothing the deployer controls is poisoned, and clean post-training does not remove it. It also gives a concrete scaling datum (more capable models are more susceptible) and a poison rate small enough to set against web-scale data curation.
+- **Evidence of adoption:** none; it is a research result. The author list includes researchers with prior pretraining-poisoning work, which is a lineage signal, not independent replication.
+- **Major organizations using it:** none.
+- **Open-source implementation:** https://github.com/safety-research/agentic-backdoor (linked from the abstract page; github.com returns a proxy 403 from this session, so the repository was not checked)
+- **Paper:** https://arxiv.org/abs/2610.37741
+- **Code:** https://github.com/safety-research/agentic-backdoor (unverified, see above)
+- **Relationship to existing course material:** lessons/module-11/lesson-01.md (11.1 poisoning, backdoors, sleeper agents); `deferred/backdoor-persistence-and-trigger-variants.md` (persistence of backdoors through later training); `deferred/finetuning-as-a-service-defense.md`; M13 supply chain. Lookups "2610.37741", "agentic backdoor", "pretraining poison", "pre-training": no topic file for pretraining-stage poisoning of agents.
+- **Potential course lesson:** 11.1 extension: a CPU-scale analogue in which a tiny LM is pretrained on a corpus with a small fraction of trigger → benign-marker-command documents, then given a clean instruction-tuning pass. Measure trigger and no-trigger marker rates against poison fraction and model size, and try the spectral-signature detector from the existing lab on the pretraining corpus. The marker must be inert (for example, echoing a canary), never a real command.
+- **Confidence:** medium
+- **Recommendation:** monitor; consider adding it as evidence to `backdoor-persistence-and-trigger-variants` and review it for an 11.1 extension once the repository is confirmed or a second group reproduces the scaling trend.
+
+### C-20261224-02 · FinMAS: delegation lowers injection reach but raises obedience in multi-agent systems
+
+- **Class:** B
+- **Date discovered:** 2026-12-24
+- **Date published:** 2026-12-21
+- **Source:** https://arxiv.org/abs/2612.35728
+- **Organization/researchers:** Shuquan Wang, Erfan Pirmorad, Jack Ji (accepted at the AAAI 2027 Workshop "LLM Agents Under Threat in Cyberspace", non-archival, per the arXiv comment)
+- **Category:** agent-security
+- **What changed:** It splits indirect-injection success in multi-agent teams into two measured factors: reach (does the injected instruction arrive at the privileged agent?) and obedience (does that agent then act on it?). Delegation lowers reach but raises obedience, because a relayed instruction arrives as a trusted colleague's request rather than as external data.
+- **Technical summary:** 57 financial agent tasks in five areas, each paired with injection attacks and scored by a deterministic change in environment state, run on a single agent and three multi-agent topologies. On Claude Sonnet 4, moving to a delegated team raised attack success from 36% to 73%. The rise in obedience held for two of three models from different vendors (the third already obeyed as a single agent), and the balance between the two factors differed per model. Standard defenses ported to the team reduced attacks but did not eliminate them (author-stated).
+- **Why it might matter:** It gives the M28 multi-agent material a measured reason why "only the reader agent touches untrusted data" is not a defense on its own: the relay launders the provenance. The reach × obedience split is a clean metric that students can compute on the existing toy A2A fabric. It is also a counterexample to inferring a system's robustness from the model's standalone robustness.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none; commercial models are measured targets.
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.35728
+- **Code:** none
+- **Relationship to existing course material:** lessons/module-28/lesson-01.md and labs/module-28/mas.py (A2A delegation fabric); `deferred/multi-agent-orchestrator-feedback-integrity.md`; `deferred/multi-agent-topology-leakage.md` (topology effect, privacy rather than injection); `accepted/capability-flow-injection-defense.md` (provenance that must survive the relay). Lookups "FinMAS", "obedience", "relayed": no matches.
+- **Potential course lesson:** M28 lab step: instrument the toy delegation fabric to log reach and obedience separately, compare single-agent and delegated runs, then propagate a provenance label across the hop and measure how much of the obedience rise it removes.
+- **Confidence:** medium
+- **Recommendation:** monitor; review with the multi-agent deferred topics if code or a second measurement appears.
+
+### C-20261224-03 · HoneyAgent: when do honey-tools and honey-data reveal hijacked LLM agents?
+
+- **Class:** B
+- **Date discovered:** 2026-12-24
+- **Date published:** 2026-12-21
+- **Source:** https://arxiv.org/abs/2612.36015
+- **Organization/researchers:** Kaysarul Anas Apurba, Md. Hasibul Hasan, Mahedee Zaman Moon, Sk. Md. Mizanur Rahman (accepted at the AAAI-27 Workshop "LLM Agents Under Threat in Cyberspace", non-archival, per the arXiv comment)
+- **Category:** detection/monitoring
+- **What changed:** It measures deception tripwires inside an unmodified agent's environment, rather than in network infrastructure: honey-tools that no legitimate task needs, and per-session honey-data planted where an attacker would look. It reports coverage, false alarms and the effect of a decoy-aware attacker.
+- **Technical summary:** 8,832 AgentDojo runs on GPT-4o-mini, GPT-6 Luna and Qwen2.5-32B. Attempts and successes differ: GPT-4o-mini made attacker-directed calls in 57% of attacked runs, but AgentDojo scored only 20% as successful. Detection rose from 17% of hijacks with honey-data alone to 47% with lure-described honey-tools, and lures absorbed many attacker actions before they reached real tools. The same lures fired on up to 16% of clean runs. A decoy-aware injection cut detection to 15–33%, while per-session honey-data still fired. The monitor adds no model calls (all author-stated).
+- **Why it might matter:** It is a complete purple-team datum for a cheap detector: coverage, false-positive cost, attacker adaptation and the point where adaptation stops working (per-session secrets). It also shows that success-based benchmark metrics hide attempts that a monitor must catch, which matters for how the course scores labs. The canary/honeytoken idea is already in the course as an attacker tripwire to avoid (27.1); this is the defender's measurement.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none.
+- **Open-source implementation:** https://github.com/Anaskaysar/Honeyagent (linked from the abstract page; github.com returns a proxy 403 from this session, so not checked)
+- **Paper:** https://arxiv.org/abs/2612.36015
+- **Code:** https://github.com/Anaskaysar/Honeyagent (unverified, see above)
+- **Relationship to existing course material:** `deferred/ai-infra-honeypots.md` (InferD, infrastructure honeypots, WAIT, next review 2027-01-03); yesterday's C item on cyber deception against LLM attack agents (`daily/2026-12-23.md`); `deferred/agent-execution-fingerprinting.md` (Shibboleth traps); lessons/module-27/lesson-01.md (honeytokens as tripwires). Lookups "honey", "decoy", "tripwire": no topic file on in-agent decoys.
+- **Potential course lesson:** M16/M24 lab step: add a honey-tool and per-session canary data (`LAB-CANARY-{uuid}`) to the toy agent, measure detection and false alarms across benign and injected runs, then write a decoy-aware injection and measure what still fires.
+- **Confidence:** medium
+- **Recommendation:** monitor; review together with `ai-infra-honeypots` at its 2027-01-03 review (in-agent deception may be the more teachable half of that topic).
