@@ -194,3 +194,45 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** M16/M24 lab step: add a honey-tool and per-session canary data (`LAB-CANARY-{uuid}`) to the toy agent, measure detection and false alarms across benign and injected runs, then write a decoy-aware injection and measure what still fires.
 - **Confidence:** medium
 - **Recommendation:** monitor; review together with `ai-infra-honeypots` at its 2027-01-03 review (in-agent deception may be the more teachable half of that topic).
+
+### C-20261225-01 · MASIF: information-flow control carried across agents against prompt infection (SaTML 2027)
+
+- **Class:** B
+- **Date discovered:** 2026-12-25
+- **Date published:** 2026-12-22
+- **Source:** https://arxiv.org/abs/2612.37946
+- **Organization/researchers:** Marlena Flüh, Tolga Erdönmez, Johannes Lohmöller, Soo-Yon Kim, Sandra Geisler, Daniel Truhn, Klaus Wehrle, Jan Pennekamp (accepted at IEEE SaTML 2027, per the arXiv comment)
+- **Category:** defense/guardrail
+- **What changed:** It shows that single-agent information-flow control (FIDES, CaMeL) stops holding once a payload crosses an agent boundary: an attack FIDES blocks inside one agent succeeds across two because the untrusted label is lost in the inter-agent message. The alternative of labelling every inter-agent message untrusted blocks the attack but breaks legitimate collaboration. MASIF is a design that keeps the labels across the hop.
+- **Technical summary:** Three mechanisms: a global variable store, so agents pass untrusted content as opaque references instead of inlined text; global taint tracking with attribute-based access control; and trust-differentiated communication, where trusted agents forward references and untrusted agents talk only through a schema-enforcing boundary. The benchmark, Massette, adapts AgentDojo to multi-agent settings (three suites, one clinical decision support) with injections that cross up to four agent boundaries. On three open-weight models, attack success is at most 0.6%, and zero with an added per-tool argument rule (author-stated). The abstract gives no utility or latency cost and no adaptive attack.
+- **Why it might matter:** CaMeL/FIDES-style capability flow is taught in 17.2 as the by-design defense. This is the first measured result in the records that the taught defense has a multi-agent gap, together with a fix. It is the defense side of yesterday's FinMAS candidate (C-20261224-02), where delegation launders provenance and raises obedience. Both point to the same lesson: provenance labels must survive the relay.
+- **Evidence of adoption:** none; peer-reviewed venue acceptance only.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.37946
+- **Code:** none
+- **Relationship to existing course material:** lessons/module-17/lesson-02.md and `accepted/capability-flow-injection-defense.md` (CaMeL, FIDES, single agent); lessons/module-28/lesson-01.md and labs/module-28/mas.py (A2A delegation fabric); staged C-20261224-02 (FinMAS); `rejected/multi-agent-guardrail-control-plane.md` (MAS-Guard, a classifier-style approach, not IFC). Lookups "MASIF", "prompt infection", "2612.37946": no topic file.
+- **Potential course lesson:** M28 lab step after 17.2: run a two-agent relay on the toy fabric with single-agent taint (the label drops at the hop and the injected marker succeeds), then pass references through a shared store with the taint attached and measure attack success and the number of legitimate tasks that now need a schema boundary.
+- **Confidence:** medium
+- **Recommendation:** monitor; review together with C-20261224-02 (FinMAS). Promote if code or a utility/cost measurement appears.
+
+### C-20261225-02 · BabelTox: normalize-then-check tool-poisoning defenses are bypassed because the checker and the agent read different text
+
+- **Class:** B
+- **Date discovered:** 2026-12-25
+- **Date published:** 2026-12-23
+- **Source:** https://arxiv.org/abs/2612.39352
+- **Organization/researchers:** Aravind S, Harsh Kasyap
+- **Category:** tool/mcp-security
+- **What changed:** It identifies a structural flaw in a defense class rather than a new payload. Multilingual tool-poisoning defenses first normalize a tool description (translate, summarize or redact it with an LM), check the normalized text, and then hand the original to the agent. A note aimed at the normalizer removes the instruction from the checker's text but leaves it in the agent's.
+- **Technical summary:** With the normalizer-targeted note, the injected instruction's key tokens were missing from 29 of 30 translations, against 0 of 30 without it. The effect held on all 96 English/Hindi translations of 16 seeds frozen before evaluation, and it carries over to summarization and redaction normalizers. Agents across six model families still followed the injected instruction when payloads were replayed. The BabelTox benchmark covers six languages, their romanized and code-mixed forms, and 26 agent models, measured from the published description to the agent's action. The defense class, not the language, decided the catch rate in four of five seeds. Mitigations tested: checking the original text too (recovers most but not all detections), serving the checked text to the agent, and an instruction-ignoring translation engine (author-stated).
+- **Why it might matter:** It is a check/use mismatch (the checker and the consumer see different artifacts) in an LLM guard pipeline, the same structure as TOCTOU and parser-differential bugs. It is cheap to reproduce with a toy normalizer and teaches the general rule "check exactly what the model will consume". It also gives the deferred cross-lingual guard topic a mechanism rather than one more ASR number.
+- **Evidence of adoption:** none.
+- **Major organizations using it:** none.
+- **Open-source implementation:** https://github.com/ARAVIND281/babeltox (listed in the arXiv comment; github.com returns a proxy 403 from this session, so the repository was not checked)
+- **Paper:** https://arxiv.org/abs/2612.39352
+- **Code:** https://github.com/ARAVIND281/babeltox (unverified, see above)
+- **Relationship to existing course material:** `deferred/cross-lingual-guard-evasion.md` (guard verdicts flip under translation; review 2027-01-03); `deferred/mcp-tool-poisoning-prevalence.md`; `accepted/mcp-runtime-metadata-rug-pull.md`; lessons/module-04/lesson-01.md (multilingual/encoding payloads), lessons/module-06/lesson-01.md (normalize before scanning). Lookups "BabelTox", "tool poisoning", "normaliz", "translat": no topic file on normalizer/consumer mismatch.
+- **Potential course lesson:** M17 or M06 lab step: build a translate-then-regex-check filter for tool descriptions, write a benign-marker poisoned description with a normalizer-targeted note, measure detections with check-normalized, check-both and serve-checked-text, and record the utility cost of each.
+- **Confidence:** medium
+- **Recommendation:** monitor; attach as evidence to `cross-lingual-guard-evasion` at its 2027-01-03 review, and consider the check/use-mismatch rule as a short 06.1 or 17.1 extension if the artifact is confirmed.
