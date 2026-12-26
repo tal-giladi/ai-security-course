@@ -236,3 +236,45 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** M17 or M06 lab step: build a translate-then-regex-check filter for tool descriptions, write a benign-marker poisoned description with a normalizer-targeted note, measure detections with check-normalized, check-both and serve-checked-text, and record the utility cost of each.
 - **Confidence:** medium
 - **Recommendation:** monitor; attach as evidence to `cross-lingual-guard-evasion` at its 2027-01-03 review, and consider the check/use-mismatch rule as a short 06.1 or 17.1 extension if the artifact is confirmed.
+
+### C-20261226-01 · Ephemeral software in AI coding agents: scripts the agent runs but never submits escape CI threat detectors (GitHub Agentic Workflows)
+
+- **Class:** B
+- **Date discovered:** 2026-12-26
+- **Date published:** 2026-12-24
+- **Source:** https://arxiv.org/abs/2612.41217
+- **Organization/researchers:** Igor Santos-Grueiro (single author)
+- **Category:** agent-security
+- **What changed:** The paper names a gap in how CI code-agent pipelines are reviewed. A coding agent can write or fetch a program, run it, and leave it out of the patch it submits ("ephemeral software"). In GitHub Agentic Workflows (gh-aw), three controls guard the run: a shell tool that checks command names, a firewall that checks hosts, and a threat detector that reads the prompt, the outputs and the patch. The paper argues that none of them sees the code of the program that ran. A program that sends a secret gives all three the same inputs as one that sends a public file.
+- **Technical summary:** In about 4 of 10 of 12,646 public gh-aw runs that proposed changes, the agent asked the shell to run an ephemeral program. Similar calls were found in GitHub's cloud agent and in developer sessions linked to commits. In a separate gh-aw sample, no program recovered from the agent's log appeared in full in the threat detector's inputs or transcript. In a modified private copy of a published workflow, the agent installed test dependencies, and a package controlled by the author sent a decoy secret when the tests loaded it. The detector raised no alarm, and the agent log showed the install command but not the package code. The proposed control records outgoing requests, model replies and downloads outside the agent's container. With that record, two models could tell which local jobs sent the secret and which line of the downloaded source put it in the request (all author-stated). The abstract gives no false-positive rate or overhead for the recorder.
+- **Why it might matter:** 21.1 teaches that CI is the highest-value code-agent target (secrets, egress, auto-run) and that sandboxes and reviewers are the controls. This is a measurement on a deployed agentic CI system showing why patch review and command-name allowlists cannot cover what actually ran. It also gives a concrete detection design: observe effects at the container boundary instead of trusting the agent's own log. It fits the course's "check what actually executes" rule (21.2 parse divergence).
+- **Evidence of adoption:** none for the defense. The measured system (gh-aw, GitHub's cloud agent) is in real use; the prevalence figure comes from public run logs (author-stated).
+- **Major organizations using it:** none (the paper studies GitHub's systems; GitHub's response is not stated in the abstract).
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.41217
+- **Code:** none
+- **Relationship to existing course material:** lessons/module-21/lesson-01.md (code-agent security; CI secrets and egress; install scripts run code), lessons/module-21/lesson-02.md and `accepted/gate-executor-parse-divergence.md` (the gate checks something other than what runs). Lookups "ephemeral", "gh-aw", "Agentic Workflows": only 21.1's "ephemeral creds" line and OWASP ASI02 in 16.4; no topic file.
+- **Potential course lesson:** 21.1 lab extension: a toy agent runner whose detector reads only the submitted patch and command names. The agent runs an uncommitted script that reads a `LAB-CANARY-…` env value and posts it to the local sink. Show that the detector passes it, then add a boundary recorder (sink-side request log plus the hash of every executed file), detect the leak, and measure false alarms on benign runs.
+- **Confidence:** medium
+- **Recommendation:** monitor; promote if GitHub responds or an independent replication of the prevalence measurement appears. It could support a short 21.1 extension, "review what ran, not what was submitted".
+
+### C-20261226-02 · Typed-effect metamorphic testing: grading prompt-injection robustness by diffing privileged effects of a clean run and an attack run (ICSE 2027)
+
+- **Class:** B
+- **Date discovered:** 2026-12-26
+- **Date published:** 2026-12-24
+- **Source:** https://arxiv.org/abs/2612.40396
+- **Organization/researchers:** Wei Ma (single author; accepted at ICSE 2027, per the arXiv comment)
+- **Category:** evaluation/benchmark
+- **What changed:** It replaces the per-case oracle in injection evaluation (marker ASR, an LLM judge or human labels) with a one-time declaration of the harness's privileged effects: who is paid or granted access, where data flows, and what state changes. Each case is then graded by comparing a clean run (injection removed) with the attack run. The property behind it is authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions.
+- **Technical summary:** A suite of metamorphic relations, all but one deterministic, covers capability (formally characterized), flow (conditional evidence) and state (checker-validated). They are aggregated into a Security Preservation Rate (SPR). On six open-source code agents over 100 GitHub repositories, SPR comes within 0.05 of marker-measured robustness, while a tool-name-diff baseline overestimates robustness by 0.15. Against AgentDojo's banking checker, the state relation reaches recall 0.889–1.000 and precision 0.627–0.803 across seven models with repeated runs (author-stated). The typed comparison catches authority, flow and state hijacks that a tool-name diff misses.
+- **Why it might matter:** 24.1 teaches ASR with confidence intervals and benchmark design, and the course's labs grade with inert markers. This gives a teachable, label-free oracle for the cases a marker cannot capture, such as a changed payee or a redirected data flow. It also shows that agent nondeterminism makes clean-vs-attack diffs noisy (precision 0.63–0.80), which is itself worth teaching. It pairs with the deferred near-target topic, where the harm is a subtly wrong but plausible action.
+- **Evidence of adoption:** none; peer-reviewed venue acceptance only.
+- **Major organizations using it:** none.
+- **Open-source implementation:** none linked on the abstract page.
+- **Paper:** https://arxiv.org/abs/2612.40396
+- **Code:** none
+- **Relationship to existing course material:** lessons/module-24/lesson-01.md (ASR, detector metrics, benchmark design), lessons/module-17/lesson-02.md (AgentDojo-style evaluation), `deferred/near-target-injection-evaluation.md` (fixed-target benchmarks overstate robustness; review 2027-01-17). Lookups "metamorphic", "non-interference": no matches.
+- **Potential course lesson:** 24.1 lab step: declare the privileged effects of the toy banking agent (payee, amount, outbound host), run each injected case twice (clean vs attack), and compare marker-ASR, tool-name diff and effect diff. Report the disagreement and the false alarms caused by run-to-run nondeterminism, with Wilson CIs.
+- **Confidence:** medium
+- **Recommendation:** monitor; review alongside `near-target-injection-evaluation` on 2027-01-17. It is a candidate 24.1 extension if code is released.
