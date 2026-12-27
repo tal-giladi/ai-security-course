@@ -5,6 +5,21 @@ bar in [the weekly review protocol](research/PROTOCOL-weekly.md). New material e
 existing lessons and labs; it never replaces them. "No curriculum changes this week" is a normal
 entry.
 
+## 2026-W52 (2026-12-27)
+
+- **Added** an advanced extension to [21.1 · Code-agent security](lessons/module-21/lesson-01.md):
+  "Packages that do not exist". Models sometimes recommend a package nobody has published, and often
+  the same one each time. An attacker who registers that name gets their code run by the next agent
+  that asks for it (slopsquatting). You see why "check that the package exists" says yes exactly when
+  the attack is live, then put six gates in front of the install tool and run four attackers against
+  them. Release age must be checked per release and across the whole dependency tree, it only buys
+  time for others to notice, and only approved names stop a patient attacker. Built on a USENIX
+  Security 2025 study and two 2026 re-measurements (CURRENT); the section also says how rare real
+  malicious registrations still are. Lab:
+  [Lab 21.1 extension · Packages that do not exist](labs/module-21/slopsquat/README.md). One quiz
+  question was added to 21.1; nothing existing was changed. Review:
+  [research/weekly/2026-W52.md](research/weekly/2026-W52.md).
+
 ## 2026-W51 (2026-12-20)
 
 - **Added** a new lesson [16.4 · When the agent routes around a "no": denials, failures and recovery as an attack surface](lessons/module-16/lesson-04.md)

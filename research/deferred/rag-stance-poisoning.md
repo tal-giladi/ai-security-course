@@ -2,7 +2,7 @@
 
 - **Topic ID:** rag-stance-poisoning
 - **Status:** WAIT
-- **Next review:** 2026-12-27
+- **Next review:** 2027-02-14
 - **Course change:** none
 - **Candidates:** C-20261027-05
 
@@ -21,3 +21,4 @@ Code or replication. It would be a 14.1 extension (a new poisoning goal plus a c
 ## History
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261027-05
+- 2026-12-27 — WAIT — due; arXiv page re-checked 2026-12-27: still v1, no code, no replication — next review 2027-02-14 — weekly/2026-W52.md — candidates none (due review)

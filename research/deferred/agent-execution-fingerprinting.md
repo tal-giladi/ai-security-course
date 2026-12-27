@@ -2,7 +2,7 @@
 
 - **Topic ID:** agent-execution-fingerprinting
 - **Status:** WAIT
-- **Next review:** 2026-12-27
+- **Next review:** 2027-02-14
 - **Course change:** none
 - **Candidates:** C-20261026-05, C-20261111-03
 
@@ -23,3 +23,4 @@ Code plus independent replication. The technique is dual use (it profiles a defe
 
 - 2026-11-01 — WAIT — single fresh source without independent replication or adoption; promising but not yet mature enough to teach (see weekly report for the six answers) — weekly/2026-W44.md — candidates C-20261026-05
 - 2026-11-15 — WAIT — an independent second method (defender-side honeypots fingerprint attacker models at 90% top-1 and harnesses at 92%, behaviour surviving identity concealment) meets half of the stated condition; 'v0.1' preprint, no code; review date unchanged — weekly/2026-W46.md — candidates C-20261111-03
+- 2026-12-27 — WAIT — due; arXiv page re-checked 2026-12-27: Shibboleth is at v2 (2026-11-18, still labelled v0.1); no code from either group — next review 2027-02-14 — weekly/2026-W52.md — candidates none (due review)

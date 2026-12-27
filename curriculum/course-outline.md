@@ -225,6 +225,13 @@ Only as much classical security as AI security requires — no generic pentest c
   per-call cost. New lesson in M16; depends on M16.1, M05.1, M13.1. Layer: Foundational (CWE-636 failing
   open, CWE-209 revealing errors) → Current (hint-driven bypass on public harness stacks) → Emerging
   (four 2026 preprints). Lab: `labs/module-16/detour`.
+- **21.1 ext. Packages that do not exist (slopsquatting)** (added 2026-12-27) — package names that
+  models invent and attackers register; why an existence check passes exactly when the attack is live;
+  repeat rate and $P_{\text{keep}}$ for the attacker; release age per project, per release and per
+  dependency tree against fresh, parked, nested and patient attackers; window vs detection time;
+  approved names with human confirmation. Extension of 21.1; depends on M21.1, M13.1. Layer:
+  Foundational (package confusion) → Current (USENIX Security 2025, 2026 replications, cooldown
+  settings) → Emerging (agent install guards). Lab: `labs/module-21/slopsquat`.
 
 ---
 
@@ -270,6 +277,7 @@ Only as much classical security as AI security requires — no generic pentest c
 | 21.2 One call, two readings: gate/executor parse divergence | M21.1, M17.1, M01.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-21/parse_gap` |
 | 16.3 Deletion that does not erase: agent memory lineage and cryptographic erasure | M16.2, M16.1, M15.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-16/erasure` |
 | 16.4 When the agent routes around a "no": denials, failures and recovery as an attack surface | M16.1, M05.1, M13.1 | Foundational→Current (2026 preprints: Emerging) | `labs/module-16/detour` |
+| 21.1 ext. Packages that do not exist (slopsquatting) | M21.1, M13.1 | Foundational→Current | `labs/module-21/slopsquat` |
 
 *"sibling"* = provided by the LLM Research Engineer course; see `prerequisite-map.md`.
 

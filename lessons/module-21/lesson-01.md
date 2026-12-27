@@ -182,3 +182,196 @@ signed-but-compromised deps remain a residual (M13/M22).
 - Reproduce repo-content injection driving a shell agent and defend it structurally.
 - Sandbox build/shell execution (no egress/secrets) and reason about command allowlists' limits.
 - Reproduce and defeat dependency confusion with pinning + integrity hashes, and reason about CI/CD risk.
+
+## Advanced extension: packages that do not exist (added 2026-12-27)
+
+**Prerequisites.** This lesson's dependency-confusion section and exercise 4 (lockfile with
+integrity hashes); [13.1](../module-13/lesson-01.md) (hashes and supply-chain trust). **You will
+learn** why a coding agent asks for packages nobody has published, how an attacker turns that into
+code execution, and what each install-time gate stops and misses. **Why this matters:** the agent
+now chooses the dependency *name*. No repository needs to be poisoned and no prompt injected.
+
+Dependency confusion attacks a name you already use, and pinning still defeats it. A lockfile
+cannot help with the *first* install of a name, because there is nothing to pin yet. That first
+install is where this attack lives. It is called **slopsquatting**: registering a package name that
+language models invent.
+
+### What changed
+
+Three independent studies measured the raw material. All rates are author-stated, and they use
+different prompts and denominators, so do not average them.
+
+1. **The baseline.** Spracklen et al. ([arXiv:2406.10279](https://arxiv.org/abs/2406.10279), USENIX
+   Security 2025) generated 576,000 code samples with 16 models. On average at least 5.2% of the
+   packages suggested by commercial models and 21.7% of those from open models did not exist. The
+   names **repeat**: when 500 prompts that had produced one were run 10 more times, 43% of the
+   invented names came back in all 10 runs and 39% never came back. They are mostly **not typos**:
+   only 13.4% were within edit distance 2 of a real package.
+2. **The 2026 replication.** Churilov ([arXiv:2605.17062](https://arxiv.org/abs/2605.17062), version 4,
+   November 2026, preprint) repeated it on five frontier models: 3.6–5.0% of package mentions, and 104
+   names invented by *all five*. About 1% of the invented names (25 of 2,282) were registered by
+   someone within six months, and at least one of those carried malware. At least 23 names the models
+   suggest had hosted malware earlier. Version 4 replaces every number in versions 1–3, so press
+   articles that quote 4.6–6.1% or 127 shared names are out of date.
+3. **Upgrading the model is not a fix.** Yang and Nikiforakis
+   ([arXiv:2612.29676](https://arxiv.org/abs/2612.29676), December 2026, preprint) ran the same prompts
+   on 25 releases from six families. Against the release it replaced, a newer one invented fewer names
+   in 51.4% of 105 comparisons and more in 44.8%. They found 241 invented names registered on PyPI *after* the model that produced
+   them was released. They inspected the latest versions and found **no** malicious code.
+
+Read 2 and 3 together. The exposure is DOCUMENTED and steady. Mass exploitation is not: malicious
+registrations exist but are rare in these samples. Treat this as a cheap hole to close, not an
+emergency. One documented path into agents is a shared instruction file. Aikido Security
+[reported](https://aikido.dev/blog/agent-skills-spreading-hallucinated-npx-commands) (January 2026,
+vendor report, seen only through search results in this review) an invented npm name inside published
+agent skills, which its researcher registered defensively before anyone else did.
+
+### The trap: "check that the package exists"
+
+The obvious fix is to look the name up before installing it. Look at when that check says yes:
+
+| State of the invented name | Existence check | Without the check |
+|---|---|---|
+| nobody has registered it | fails, no install | the resolver fails anyway, no install |
+| the attacker has registered it | **passes** | the attacker's code runs |
+
+The check adds nothing in the first row and is wrong in the second. An invented name becomes
+dangerous at the moment it starts to exist. So the gate must ask about **history and approval**, not
+existence, and it must sit in the install tool or registry proxy, where the agent cannot skip it.
+
+### The new technique: gates on the install tool
+
+1. **Release age (cooldown).** Refuse versions younger than $W$ days. Apply it to each *release*,
+   not to the project, and to the *whole dependency tree*. The lab shows what each shortcut costs.
+2. **Approved names.** The agent installs freely from names already in the lockfile or an approved
+   list. A new name stops and asks a human, who sees the project's age, owner and source
+   repository. After approval, pin version and hash (exercise 4), so that what was reviewed is what
+   gets installed.
+3. **Least privilege on install.** Run installs in this lesson's no-egress, no-secrets sandbox,
+   and refuse install scripts where the tool allows it. This limits the damage when 1 and 2 fail.
+
+Cooldowns are CURRENT practice, with incompatible units. Checked 2026-12-27 through search results,
+because the documentation sites were unreachable from the review session: pnpm `minimumReleaseAge`
+(minutes, covers transitive dependencies), npm `min-release-age` (days, from 11.10), uv
+`exclude-newer`, and pip `--uploaded-prior-to` (dates from 26.0, durations such as `P14D` from 26.1).
+Copying `1440` from pnpm to npm turns one day into almost four years. Check your tool's own documentation.
+
+### Mathematics
+
+**Which names are worth registering.** Let $p$ be the chance that one run of a prompt invents a given
+name. An attacker who runs the prompt $k$ times and keeps names seen at least twice keeps it with
+probability
+
+$$P_{\text{keep}}=1-(1-p)^k-kp(1-p)^{k-1}.$$
+
+With $k=10$ and $p=0.3$: $1-0.0282-0.1211=0.851$. With $p=0.9$ it is practically 1. A name that is
+random every time is seen twice with probability near 0. In the lab there are 8 names with $p=0.9$
+and 6 with $p=0.3$, so the expected number kept is $8+6(0.851)=13.1$; the run keeps 13.
+
+**What a cooldown buys.** Let $D$ be the day the registry removes a payload uploaded on day 0. A gate
+with window $W$ exposes the victim on days $W,\dots,D-1$:
+
+$$\text{exposed days}=\max(0,\;D-\max(1,W)).$$
+
+For $W=14$: $D=10$ gives 0 instead of 9, and $D=21$ gives 7 instead of 20. With 13 registered names
+the lab expects $8(0.9)+5(0.3)=8.7$ bad requests a day, so $7\times 8.7\approx 61$ payload runs for
+$D=21$, which is what it measures. The window detects nothing. It waits for others to detect.
+
+### Attack / Defense model
+
+> [!CAUTION]
+> **Attacker moves.** *Fresh:* upload the payload the day the name is registered. *Parked:* register an
+> empty package months early, so the project looks old, then publish the payload as an update.
+> *Nested:* keep the named package clean and put the payload in a new dependency. *Patient:* upload
+> early and stay unnoticed for longer than any window.
+
+Lab results: 60 tasks a day for 60 days (3,600 installs), 13 registered names, payload removed on day
+10 except for *patient*, $W=14$. The numbers are payload runs.
+
+| Gate | Fresh | Parked | Nested | Patient | Legitimate installs stopped |
+|---|---|---|---|---|---|
+| Resolver only (= existence check) | 70 | 70 | 70 | 519 | 0 |
+| Block names similar to known ones | 62 | 62 | 62 | 463 | 120 |
+| Project age | 0 | 70 | 70 | 519 | 28 |
+| Release age, named package only | 0 | 0 | 70 | 519 | 28 |
+| Release age, whole tree | 0 | 0 | 0 | 519 | 28 |
+| Approved names, else ask | 0 | 0 | 0 | 0 | 168 wait for a human |
+
+The similarity filter was built for typosquatting. It catches the 1 phantom in 14 that is one letter
+from a real name, and it blocks two real packages whose names resemble each other.
+
+> [!IMPORTANT]
+> **Guarantee analysis — release-age gate on the whole dependency tree.**
+> - **What it guarantees:** no release younger than $W$ days is installed, directly or transitively,
+>   if the registry's upload times are honest and every install goes through the gate.
+> - **What it does NOT guarantee:** that an old release is safe, or that anyone looked at it. In the
+>   parked case the gate picks the attacker's old empty release, so the package still enters the
+>   project (519 times in the lab), and any later payload arrives once it is 14 days old.
+> - **How an attacker adapts:** waits (*patient*), or gets the agent to install from a git URL or a
+>   tarball that carries no registry timestamp.
+> - **False-positive cost:** new legitimate packages are unavailable for $W$ days (28 installs in the
+>   lab), and every update, **including security fixes**, arrives $W$ days late unless exempted.
+> - **Performance cost:** one metadata lookup per package in the tree, cacheable.
+
+> [!IMPORTANT]
+> **Guarantee analysis — approved names, otherwise ask.**
+> - **What it guarantees:** an invented name never installs without a human decision, however old the
+>   package is.
+> - **What it does NOT guarantee:** that the human decides well, or that an approved package stays
+>   honest (pin the hash; compromised pinned packages remain 21.1's residual risk).
+> - **How an attacker adapts:** makes the parked package look real (readme, repository, downloads), or
+>   relies on tired reviewers.
+> - **False-positive cost:** the highest here. The lab asks 726 times, but about only 44 distinct
+>   names, so remember each decision.
+> - **Performance cost:** a set lookup, plus human waiting time.
+
+A deterministic vetting tool has been measured on agents too. Alhanahnah and Boshmaf
+([arXiv:2612.23238](https://arxiv.org/abs/2612.23238), preprint, no code linked) report that their
+non-LLM guard flagged every risky install command in 630 runs, against at most 12.5% for a coding
+agent's built-in auto mode, with 14 false alarms in 252 guarded runs and 1.25–1.42 s per uncached
+check (author-stated, EMERGING).
+
+**When the original still holds.** If the agent only runs `npm ci` or
+`pip install --require-hashes` from a reviewed lockfile, it cannot introduce a name, and exercise 4 is
+enough. You need these gates when the agent may *add* dependencies.
+
+**Layer and standards.** FOUNDATIONAL: package confusion, lockfiles. CURRENT: hallucinated-name
+measurements and cooldown settings. EMERGING: install guards built for agents. Maps to OWASP Agentic
+Top 10 (2026) **ASI04 Agentic Supply Chain** and OWASP **LLM04:2026 Supply Chain**.
+
+### Lab and exercise
+
+> [!WARNING]
+> **Lab** ([`labs/module-21/slopsquat/`](../../labs/module-21/slopsquat/README.md)). CPU-only, offline,
+> standard library, a few seconds. The model, registry and installer are toys, and the payload is an
+> inert `LAB-CANARY-…` string. Never register or install a hallucinated name on a real registry. The
+> lab's names contain `~` so that they are not valid PyPI names.
+
+```bash
+py labs/module-21/slopsquat/sq_evaluate.py
+py -m pytest labs/module-21/slopsquat -q
+```
+
+1. **Execute and predict.** Before running, use the two formulas to predict the names kept for
+   $k=5$ and the payload runs for $D=30$ with $W=14$. Change the code and compare.
+2. **Bypass the best age gate.** Write a fifth attacker, `sleeper`: a parked package whose payload
+   release is noticed only on day 25. Measure the tree gate at $W=7$, 14 and 30. State the
+   window you would choose and what it costs in late security fixes.
+3. **Combine.** Build "approved names install at once, unknown names ask, and all releases must be
+   14 days old, except an allowlisted security fix". Report payload runs for all attackers, distinct
+   questions and legitimate installs stopped.
+4. **Purple-team write-up.** For one agent you use, find out where a package install can happen
+   (shell, `npx`, a skill file, CI). For each path, name the gate that covers it, or say that none does.
+
+<details><summary>Hint (step 1)</summary>
+
+For $k=5$, $p=0.3$: $1-0.7^5-5(0.3)(0.7^4)=0.472$, so expect about $8+6(0.472)\approx 10.8$ names
+(one seeded run can differ by two or three). For
+$D=30$, $W=14$ there are 16 exposed days. Multiply by the 8.7 bad requests a day that the 13 names from
+$k=10$ produce.
+
+</details>
+
+**Read.** Spracklen et al. for persistence and edit distance; Churilov, sections 8–10, for what really
+gets registered and the limits of that evidence. *Skip:* their per-model rankings, which change with
+each release.

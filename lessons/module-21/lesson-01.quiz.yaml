@@ -60,3 +60,19 @@
     safe". The only control that reaches the behavior is vetting — probe for triggers and evaluate
     on your own held-out data, the lesson's backdoor material. This is the residual risk the
     guarantee box names, and why verification is paired rather than used alone.
+- id: q5
+  question: >-
+    Your coding agent may add dependencies. A colleague proposes a hook that looks up each new
+    package name in the public registry and installs it only if the package exists. What does this
+    hook do against names the model invents?
+  options:
+    - It stops the attack, because an invented name can never be found in a public registry
+    - Nothing useful, because the lookup succeeds exactly when an attacker has registered the name
+    - It stops most cases, because invented names are usually one typo away from a real package
+    - It helps only with old models, because newer releases no longer invent package names
+  correct: 1
+  explanation: >-
+    An unregistered name already fails to install, so the lookup adds nothing there, and once an
+    attacker registers the name the lookup says yes. The gate has to ask about history and approval
+    instead: release age across the whole dependency tree, and a human decision for names that are
+    not yet approved. Most invented names are not near-typos, and newer models still produce them.

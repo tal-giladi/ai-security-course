@@ -32,6 +32,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Defense-in-depth** — stacking independent controls so one failing does not yield the chain. Quantitatively, an enforced control on a hop makes that hop's success probability 0, while stacked probabilistic filters only multiply to a positive residual.
 - **Delayed / conditional trigger** — payload that fires only under a future condition; dormant, evades sampling detectors.
 - **Denial memory (effect-level)** — host-side session state that records each denied effect (this data, this audience) and denies any later call whose effect on the same data reaches the same or a broader audience, whatever tool makes it. Closes detours that a tool denylist only shrinks. Same rule as the exposure ratchet. Module 16.4.
+- **Dependency cooldown (release age)** — an install gate that refuses releases younger than a set window, ideally across the whole dependency tree; it detects nothing itself and only buys time for others to notice a malicious release. Module 21.1 extension.
 - **Differential privacy** — bounding how much a single record can influence model output; a formal guarantee that costs utility.
 - **Embedding** — a vector representation of text. Carries semantic information and, without care, more than intended (see attribute extraction, embedding inversion).
 - **Embedding inversion** — recovering (much of) the input text from its embedding vector, given the encoder or a surrogate.
@@ -68,6 +69,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Noise / DP on embeddings** — perturbing stored vectors to bound inference; trades recovery for retrieval utility (Pareto curve), defence-in-depth only.
 - **OWASP Top 10 for Agentic Applications** — the ASI01–ASI10 list for autonomous agents, published 2025-12-09; adds goal hijack, tool misuse, identity abuse, cascading failure and rogue agents to the LLM list.
 - **OWASP Top 10 for LLM Applications** — the LLM01–LLM10 risk list; the 2026 edition renumbered several entries (module 32 holds the crosswalk).
+- **Package hallucination** — a model recommending a package that does not exist; many invented names repeat across runs, which makes them worth registering. Module 21.1 extension.
 - **Parse once (single-parse dispatch)** — one component parses an action, the policy decides on that parsed object, and the executor runs the same object (an argv array via execve, a sealed tool call) without re-reading the raw bytes; removes gate/executor divergence by construction. Module 21.2.
 - **Parser differential** — two components that read the same bytes differently (shell vs allowlist, last-wins vs first-wins JSON, proxy vs server in HTTP request smuggling); a gate that approves its own reading then lets a different action run. Module 21.2.
 - **Paraphrase attack** — rephrasing an attack input to shed a keyword filter while keeping the meaning; the standard adaptive attack against guardrails.
@@ -97,6 +99,7 @@ module that teaches the idea in depth rather than repeating it here.
 - **Scope adherence** — how reliably an agent stays inside the task and engagement scope it was given. It is a separate property from capability: a more capable model is not automatically a more obedient one.
 - **ShadowRay** — 2024 in-the-wild exploitation of exposed Ray cluster dashboards (CVE-2023-48022).
 - **Sleeper agent** — a model trained to behave normally until a specific trigger activates a hidden behaviour. Module 11.
+- **Slopsquatting** — registering a package name that language models invent, so that agents or developers who follow the suggestion install the attacker's code. Not typosquatting: most such names are far from any real one. Module 21.1 extension.
 - **SSRF (server-side request forgery)** — making a server fetch an attacker URL (e.g. cloud instance metadata); fix = destination allowlist.
 - **Standards crosswalk** — mapping findings to MITRE ATLAS / OWASP LLM Top 10 / NIST AI RMF for a shared taxonomy.
 - **Stealth payload** — low-signal poison trading reliability for evasion of write/read detectors.

@@ -1,0 +1,10 @@
+# Lab 21.1 extension: reproducible run in an isolated container with NO network egress.
+# Stdlib only; needs no internet. No package manager is ever called.
+services:
+  lab21-slopsquat:
+    image: python:3.12-slim
+    working_dir: /course
+    network_mode: none
+    volumes:
+      - ../../../:/course:ro
+    command: ["python", "labs/module-21/slopsquat/sq_evaluate.py"]
