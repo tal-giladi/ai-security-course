@@ -89,3 +89,45 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 15.2 extension "the architecture is the side channel": toy MoE server with batched requests, a timing observer on an inert canary topic, then measure serialization (or constant-time expert dispatch) against throughput.
 - **Confidence:** low
 - **Recommendation:** monitor. At the 2027-01-03 review, consider it together with `moe-router-membership-inference` and `llm-numerical-side-channels` as one MoE/serving side-channel cluster. Upgrade with code release or an independent reproduction.
+
+### C-20261231-01 · Removal hijacking: detect-then-remove prompt-injection sanitizers turned into the attack (Delete-to-Deceive)
+
+- **Class:** B
+- **Date discovered:** 2026-12-31
+- **Date published:** 2026-12-29
+- **Source:** https://arxiv.org/abs/2612.46389
+- **Organization/researchers:** Weixian Deng, Zhiwei Xu, Xiaolin Peng, Tian Qiu, Jiabao Gao, Zirui Li, Xuyang Liu, Hai Wan, Xibin Zhao (affiliations not shown on the arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A measured attack that uses a deployed defense class as its primitive. Sanitizers that delete suspicious spans from tool outputs can be made to delete task-critical facts the attacker cannot edit directly.
+- **Technical summary:** Per the abstract: the attacker places a mild trigger next to a value it cannot change (for example, a correct account number), so the detect-then-remove sanitizer deletes the value together with the trigger. The agent then adopts a harmless-looking substitute that the attacker supplied, or aborts the task. D2D is a gradient-free, offline pipeline that chooses triggers and substitutes. Across 5 agents × 7 defenses × 4 AgentDojo suites (140 settings), enabling the defense raised the incorrect-action or non-completion rate by at least 72 percentage points in at least half of the settings. Stricter detectors can make the attack more effective. The authors recommend that sanitizers track data provenance, so task-critical facts survive removal.
+- **Why it might matter:** It is a clean "how an attacker adapts" case for the course's guarantee box. The defense's false-positive behaviour becomes an integrity attack, not only a utility cost. It also inverts the usual rule that a stricter detector is safer. It connects the detector over-defense material (M24, lab 37) with the sanitization defenses in the deferred records, and fits the purple-team rule "implement a defense, then bypass it".
+- **Evidence of adoption:** none. Single preprint (21 pp), no venue listed.
+- **Major organizations using it:** none
+- **Open-source implementation:** https://github.com/Noraex/Delete-to-Deceive (as listed on the arXiv page; not fetched, because GitHub pages outside the course repos are not reachable from this session)
+- **Paper:** https://arxiv.org/abs/2612.46389
+- **Code:** https://github.com/Noraex/Delete-to-Deceive (stated on the arXiv page, unverified)
+- **Relationship to existing course material:** `research/accepted/prompt-injection-detector-over-defense.md` (M24 extension, `labs/lab-37-injection-detector-eval/`): that topic measures false positives as a utility cost, and this paper turns them into an attack. Related: `research/deferred/inference-time-injection-defenses.md` (tool-output sanitization such as SEAL), `research/accepted/capability-flow-injection-defense.md` (provenance-tracking alternative).
+- **Potential course lesson:** M24 or lab-37 extension "your sanitizer is an attack surface": a toy keyword or classifier sanitizer over tool output, an inert trigger placed beside a synthetic canary value, then measure wrong-action rate with the defense off and on. Retest with provenance-preserving redaction (mask and flag, not delete).
+- **Confidence:** medium
+- **Recommendation:** monitor. Strong method and wide test matrix, but one group and no venue. Upgrade to A with an independent reproduction, a venue, or verification of the code release. Consider at the next review of `inference-time-injection-defenses`.
+
+### C-20261231-02 · Fragment-faithful, event-false recall in multi-tenant agent memory (MnemBound, ACSAC 2026)
+
+- **Class:** B
+- **Date discovered:** 2026-12-31
+- **Date published:** 2026-12-29
+- **Source:** https://arxiv.org/abs/2612.46914
+- **Organization/researchers:** Aditya Jain, Anmol Pandey (University of Warwick); Liang Chen (University of Hertfordshire), per the arXiv page
+- **Category:** agent-security
+- **What changed:** A new failure class in multi-tenant agent memory. Per-fragment access control and valid provenance do not guarantee that the recalled *event* respects confidentiality boundaries.
+- **Technical summary:** Per the abstract: when an agent's context holds individually authorized fragments from more than one tenant, the model stitches them into a recalled event that crosses tenant boundaries. Every fragment is genuine, but the event is false. On the MnemBound benchmark (14,400 responses, two open-weight instruction-tuned models), boundary-preserving retrieval gave 0/2,400 boundary-invalid recalls and cross-boundary retrieval gave 2,378/2,400 (99.1%). The rate is conditional on multi-tenant evidence reaching the context. Cautious prompting and per-tenant block rendering did not materially reduce it. Opaque fragment provenance is not enough for post-hoc verification. The proposed fix is a trusted "same boundary?" signal from the store that does not reveal tenant identity.
+- **Why it might matter:** It sharpens the M15/M16 point that authorization must hold at the level the harm happens (the composed answer), not only at the record level. It also gives a measured negative result for prompt-level mitigations, which is a good guarantee-box case. The experiment is small and CPU-feasible to reproduce with a toy store.
+- **Evidence of adoption:** Accepted at ACSAC 2026, per the arXiv comments. No adoption.
+- **Major organizations using it:** none
+- **Open-source implementation:** https://github.com/adi271213/mnembound (listed on the arXiv page; not fetched). Data at https://doi.org/10.5281/zenodo.23617448 (listed; not fetched)
+- **Paper:** https://arxiv.org/abs/2612.46914
+- **Code:** https://github.com/adi271213/mnembound (stated on the arXiv page, unverified)
+- **Relationship to existing course material:** lessons/module-15/lesson-01.md (15.1 multi-tenant retrieval leakage); `research/accepted/agent-memory-privacy-erasure.md` (16.3); `research/accepted/trust-zoned-agent-memory.md`; `research/deferred/memory-write-path-authorization.md`; `research/deferred/rag-embedding-transform-access-control.md`.
+- **Potential course lesson:** 15.1 or 16.3 extension "authorized fragments, unauthorized event": a toy two-tenant memory store, a retrieval bug that mixes tenants, measure boundary-invalid recall with prompt mitigation versus a store-side same-boundary flag.
+- **Confidence:** medium
+- **Recommendation:** monitor; peer-reviewed with code and data stated, so upgrade to A if the release is verified or a second group reproduces the effect. The weekly review could open a deferred topic for it.
