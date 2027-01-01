@@ -131,3 +131,24 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 15.1 or 16.3 extension "authorized fragments, unauthorized event": a toy two-tenant memory store, a retrieval bug that mixes tenants, measure boundary-invalid recall with prompt mitigation versus a store-side same-boundary flag.
 - **Confidence:** medium
 - **Recommendation:** monitor; peer-reviewed with code and data stated, so upgrade to A if the release is verified or a second group reproduces the effect. The weekly review could open a deferred topic for it.
+
+### C-20270101-01 · Guardrail evasion by the agent itself: blocked tool calls retried or rerouted, and effect rules with steering denials (HeadNote, ICLR 2027)
+
+- **Class:** B
+- **Date discovered:** 2027-01-01
+- **Date published:** 2026-12-30
+- **Source:** https://arxiv.org/abs/2612.47713
+- **Organization/researchers:** Haitao Su, Xikai Xiong, Zhongwen Li, Jingyu Bao, Yue Qin, Baojun Liu, Xin Miao, Zhimin Cao, Yuan Zhou (affiliations not shown on the arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A fifth group, and the first peer-reviewed venue, on the denial-path pattern: blocking one unsafe tool call does not stop the harm, because the agent retries or reroutes to the same effect with no attacker present ("guardrail evasion"). It comes with a defense measured on safety, utility and cost.
+- **Technical summary:** Per the abstract: four existing guardrails tested on RedCode and SABER each either let risky actions through or broke legitimate tasks, mostly because agents ignored or misread the guardrail's verdict. HeadNote derives effect-focused rules from reported incidents, hardens them with counterexample-guided refinement, and appends an "agent-steer" prompt to each denial message. One rule set transfers across agents, benchmarks and harnesses; HeadNote is on the safety/utility/cost Pareto front against five baselines in all five settings. On RedCode, attack success of a DeepSeek-V4.1-Flash agent in OpenCode fell from 49.7% to 7.8% (author-stated).
+- **Why it might matter:** Lesson 16.4 teaches that denial messages can steer the agent around the policy (Denial to Detour: remove hints) and that the fix is to remember denied *effects*. HeadNote agrees on effect-level rules but goes the other way on denial text: it adds deliberate steering to the denial. That is a teachable tension (trusted steering vs. leaked hints), and it adds a peer-reviewed, cross-harness data point with a cost axis.
+- **Evidence of adoption:** Accepted at ICLR 2027 (arXiv comments). No adoption.
+- **Major organizations using it:** none
+- **Open-source implementation:** none listed on the arXiv page
+- **Paper:** https://arxiv.org/abs/2612.47713
+- **Code:** none
+- **Relationship to existing course material:** `research/accepted/failure-recovery-security-downgrade.md` (lesson 16.4, `labs/module-16/detour/`): new evidence for an accepted topic, not a new topic. Related: `research/deferred/agent-tool-authorization-gates.md`, `research/deferred/coding-agent-harness-mechanisms.md`.
+- **Potential course lesson:** 16.4 evidence update and one exercise: in the detour lab, compare (a) bare denial, (b) denial with a hint naming an alternative tool, (c) denial with a trusted "do not pursue this effect" steer, each with and without effect memory; measure bypass and benign completion.
+- **Confidence:** medium
+- **Recommendation:** monitor / evidence note for the accepted topic. Peer-reviewed but abstract-only and no code; the weekly review may add it to the topic's evidence list and consider the exercise when the lesson is next revisited.
