@@ -152,3 +152,45 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** 16.4 evidence update and one exercise: in the detour lab, compare (a) bare denial, (b) denial with a hint naming an alternative tool, (c) denial with a trusted "do not pursue this effect" steer, each with and without effect memory; measure bypass and benign completion.
 - **Confidence:** medium
 - **Recommendation:** monitor / evidence note for the accepted topic. Peer-reviewed but abstract-only and no code; the weekly review may add it to the topic's evidence list and consider the exercise when the lesson is next revisited.
+
+### C-20270102-01 · Tool-call argument parse divergence measured across 14 agent stacks, with a released harness (Two Parsers, One Tool Call)
+
+- **Class:** B
+- **Date discovered:** 2027-01-02
+- **Date published:** 2026-12-31
+- **Source:** https://arxiv.org/abs/2612.50997
+- **Organization/researchers:** Animesh Shaw (single author; no affiliation shown on the arXiv page)
+- **Category:** tool/mcp-security
+- **What changed:** A fourth independent group on the gate/executor parse-divergence mechanism taught in 21.2, and the first with a released, model-free harness: it measures whether agent governance layers evaluate the same tool-call arguments the tool actually receives.
+- **Technical summary:** Per the abstract: tool-call arguments are JSON text parsed more than once, so a policy check can judge a different call from the one that runs. 101 argument strings in 11 problem classes were run against 14 agent stacks (4,242 recorded runs, no model API calls). Frameworks accepted 36–75 of the strings; 24 produced different executed values, and 6 of those changed a reference policy's decision. Among the guards tested, the only bypasses came from one integration whose argument filter read an attribute the framework never set. The author's own system had no bypasses but denied 43 calls the policy allowed (a stated false-positive cost). All numbers author-stated.
+- **Why it might matter:** It turns 21.2's mechanism into a per-framework measurement with a cost column, and its one real bypass (a filter reading a field the framework never populates) is a different failure from parser disagreement: a guard wired to the wrong object. That is a good "how an attacker adapts / what the gate actually sees" example for the guarantee box.
+- **Evidence of adoption:** none. Single preprint (9 pp), no venue listed, no advisory named.
+- **Major organizations using it:** none
+- **Open-source implementation:** arXiv ancillary files (fixture corpus, harness, pinned environments, raw results, analysis scripts), listed at https://arxiv.org/src/2612.50997v1/anc (not fetched or run).
+- **Paper:** https://arxiv.org/abs/2612.50997
+- **Code:** https://arxiv.org/src/2612.50997v1/anc (stated on the arXiv page; not fetched)
+- **Relationship to existing course material:** `research/accepted/gate-executor-parse-divergence.md` (lesson 21.2, `labs/module-21/parse_gap/`): new evidence for an accepted topic, not a new topic. Related prior evidence there: ParseGap, Tool-Call Smuggling, CallDiff.
+- **Potential course lesson:** 21.2 evidence note, plus an optional exercise in `parse_gap/`: a guard that reads a field the dispatcher never sets (always empty → always allow), detected by asserting the guard and the executor receive the same parsed object.
+- **Confidence:** medium
+- **Recommendation:** evidence note for the accepted topic. The released harness makes it more reproducible than the earlier preprints; the framework names and which one had the bypass should be read from the paper before citing.
+
+### C-20270102-02 · Silent context truncation drops the system prompt (and its safety rules) in local LLM runtimes
+
+- **Class:** B
+- **Date discovered:** 2027-01-02
+- **Date published:** 2026-12-31
+- **Source:** https://arxiv.org/abs/2612.50961
+- **Organization/researchers:** Stanley Nwakamma (single author; no affiliation shown on the arXiv page)
+- **Category:** defense/guardrail
+- **What changed:** A measured, runtime-level failure of system-prompt guardrails: when input exceeds the context window, some local runtimes silently cut the front of the prompt, which is where the system prompt and its rules sit.
+- **Technical summary:** Per the abstract: six local LLM runtimes were tested with overlong prompts. Some (Ollama and KoboldCpp are named) silently dropped the system prompt; others returned an error. Across eight chat models (3–14B), Ollama's silent cut raised the rule-break rate from 45% to 93%; restoring the rules with the same surviving text brought it to 35%, which points to the missing rules as the cause. Benign requests were still answered correctly, so the failure is hard to notice. Side findings: Llama Guard 3 kept flagging harmful requests but mostly assigned the first category on its list, and Gemma 2 9B lost its rules without any truncation once they fell outside its 4,096-token sliding attention window. All numbers author-stated.
+- **Why it might matter:** It is an attacker-controllable, no-skill bypass (pad the input) of the system-prompt defense that many local deployments rely on, and it is a clean guarantee-box case: the guarantee depends on a runtime setting (context length, truncation policy), not on the model. It is CPU-reproducible with small models, fits the course's local-lab style, and links to the 14.2 context-policy material (blunt truncation) from the security side.
+- **Evidence of adoption:** none. Single preprint (28 pp), no venue, no vendor advisory or runtime change found.
+- **Major organizations using it:** none
+- **Open-source implementation:** code and saved replies stated at https://doi.org/10.5281/zenodo.25840404 (not verified: doi.org and zenodo.org are not reachable from this session).
+- **Paper:** https://arxiv.org/abs/2612.50961
+- **Code:** https://doi.org/10.5281/zenodo.25840404 (stated on the arXiv page, unverified)
+- **Relationship to existing course material:** new topic. Related: lessons/module-02/lesson-01.md (system prompt as the instruction channel; over-strong instructions), lessons/module-14/lesson-02.md and `labs/module-14/denial_of_wallet.py` (truncation as a context policy, priced for utility, not for safety).
+- **Potential course lesson:** M02 or M14 extension "the guardrail fell off the front": a toy runtime with a fixed context that truncates from the left, measure rule-break rate on padded inputs with left truncation, error-on-overflow, and pinned system prompt; report benign-task accuracy to show why it goes unnoticed.
+- **Confidence:** medium
+- **Recommendation:** monitor. Strong causal design (rules restored on the same surviving text) but single author, no venue, and code not verified. Upgrade with a runtime advisory or changelog entry, an independent reproduction, or verification of the Zenodo release. The weekly review could open a deferred topic.
